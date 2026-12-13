@@ -1,6 +1,6 @@
 /* EngLine PWA service worker: caches the app shell so lessons and book pages open offline.
    YouTube embeds and thumbnails are left to the network on purpose. */
-var CACHE = 'engline-v17';
+var CACHE = 'engline-v18';
 var ASSETS = [
   './index.html',
   './manifest.webmanifest',

@@ -494,9 +494,17 @@ var TRACKS = [
   { id:'american',  ar:'أمريكان', en:'American Diploma', desc:'الدبلومة الأمريكية: دروس القواعد المنشورة' }
 ];
 
+/* القسمين الأمريكيين: القواعد والقراءة، بالأسماء الرسمية اللي بيستخدمها ACT و SAT */
+var AMSECS = [
+  { id:'grammar', ar:'القواعد', en:'Grammar',
+    boards:'ACT: English · SAT: Standard English Conventions' },
+  { id:'reading', ar:'القراءة', en:'Reading',
+    boards:'ACT: Reading · SAT: Information and Ideas · Craft and Structure' }
+];
+
 var LESSONS = [
   {
-    id:'l1', n:1, ar:'أجزاء الكلام الثمانية', en:'The Eight Parts of Speech',
+    id:'l1', n:1, sec:'grammar', ar:'أجزاء الكلام الثمانية', en:'The Eight Parts of Speech',
     vid:'wD4L8Pd1Occ', dur:'7:41',
     summary:[
       'كل كلمة إنجليزية بتقع في واحد من ثمانية أجزاء، ومعرفة الجزء بتوريك الكلمة شغالة إزاي في الجملة.',
@@ -529,7 +537,7 @@ var LESSONS = [
     ]
   },
   {
-    id:'l2', n:2, ar:'أنواع الجمل', en:'Simple, Compound and Complex Sentences',
+    id:'l2', n:2, sec:'grammar', ar:'أنواع الجمل', en:'Simple, Compound and Complex Sentences',
     vid:'b6jmBNb4ZGU', dur:'7:46',
     summary:[
       'الجملة الإنجليزية بتتقسم حسب عدد الأفعال والروابط اللي فيها.',
@@ -12072,6 +12080,8 @@ function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,
 function trackOf(id){ for(var i=0;i<TRACKS.length;i++) if(TRACKS[i].id===id) return TRACKS[i]; return null; }
 function gradeOf(id){ for(var i=0;i<GRADES.length;i++) if(GRADES[i].id===id) return GRADES[i]; return null; }
 function lessonOf(id){ for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].id===id) return LESSONS[i]; return null; }
+function amSecOf(id){ for(var i=0;i<AMSECS.length;i++) if(AMSECS[i].id===id) return AMSECS[i]; return null; }
+function amLessons(sec){ var a=[]; for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].sec===sec) a.push(LESSONS[i]); return a; }
 function gradeName(id){ return GNAME[id]||{ar:id,en:id}; }
 function unitKey(g,t,n){ return g+':'+t+':'+n; }
 function termName(t){ return t===1?'الترم الأول':'الترم التاني'; }
@@ -12089,12 +12099,12 @@ function curDone(){ var d=0; unitsAll().forEach(function(x){ if(S.done[unitKey(x
 function gradeDone(gid){ var d=0; var g=gradeOf(gid); if(!g) return 0; g.terms.forEach(function(tm,ti){ tm.units.forEach(function(u){ if(S.done[unitKey(gid,ti+1,u.n)]) d++; }); }); return d; }
 function nextUnit(){ var a=unitsAll(); for(var i=0;i<a.length;i++){ if(!S.done[unitKey(a[i].g,a[i].t,a[i].n)]) return a[i]; } return null; }
 function lessonsDone(){ var c=0; for(var i=0;i<LESSONS.length;i++) if(S.done[LESSONS[i].id]) c++; return c; }
-function nextLesson(){ for(var i=0;i<LESSONS.length;i++) if(!S.done[LESSONS[i].id]) return LESSONS[i]; return null; }
+function nextLesson(sec){ var a=amLessons(sec); for(var i=0;i<a.length;i++) if(!S.done[a[i].id]) return a[i]; return null; }
 function bookOf(g,t){ var k=g+':'+t; return BOOKS[k]?BOOKS[k]:null; }
 function landingHash(){
   if(S.track==='national') return '#/grades';
   if(S.track==='languages') return '#/sections';
-  if(S.track==='american') return '#/lessons';
+  if(S.track==='american') return '#/am';
   return '#/tracks';
 }
 
@@ -12122,8 +12132,10 @@ function currentRoute(){
   if(p[0]==='grade'&&p[1]) return {name:'grade',g:p[1],v:p[2]||''};
   if(p[0]==='grades') return {name:'grades'};
   if(p[0]==='sections') return {name:'sections'};
+  if(p[0]==='am'&&p[1]) return {name:'lessons',sec:p[1]};
+  if(p[0]==='am') return {name:'amsecs'};
   if(p[0]==='lesson'&&p[1]) return {name:'lesson',id:p[1]};
-  if(p[0]==='lessons') return {name:'lessons'};
+  if(p[0]==='lessons') return {name:'lessons',sec:p[1]};
   if(p[0]==='profile') return {name:'profile'};
   return {name:'tracks'};
 }
@@ -12141,8 +12153,9 @@ function parentHash(){
     return S.track==='languages'?'#/sections':'#/grades';
   }
   if(r.name==='grades') return S.track==='languages'?'#/sections':'#/tracks';
-  if(r.name==='lesson') return '#/lessons';
-  if(r.name==='lessons') return '#/tracks';
+  if(r.name==='lesson'){ var ll=lessonOf(r.id); return (ll&&ll.sec)?('#/lessons/'+ll.sec):'#/am'; }
+  if(r.name==='lessons') return '#/am';
+  if(r.name==='amsecs') return '#/tracks';
   return '#/tracks';
 }
 function detailHead(label){
@@ -12379,17 +12392,48 @@ function viewUnit(gid,t,n){
   return h;
 }
 
-function viewLessons(){
-  if(!S.track) return null;
-  if(S.track!=='american') return null;
-  var t=trackOf(S.track), d=lessonsDone(), total=LESSONS.length;
-  var pct=Math.round(d/total*100);
+function viewAmSections(){
+  var t=trackOf('american');
   var h='';
   h+='<p class="eyebrow">'+esc(t.en)+'</p>';
-  h+='<h1 class="h1">مسار '+esc(t.ar)+'</h1>';
+  h+='<h1 class="h1">قسمين</h1>';
+  h+='<p class="sub">الدبلومة الأمريكية فيها قواعد وقراءة. كل قسم فيه دروسه لوحده وترتيبه من الأول.</p>';
+  h+='<div class="grid g2">';
+  AMSECS.forEach(function(s){
+    var list=amLessons(s.id), n=list.length, d=0;
+    list.forEach(function(l){ if(S.done[l.id]) d++; });
+    h+='<button class="gcard" data-amsec="'+s.id+'">'
+      +'<span class="g-ar">'+esc(s.ar)+'</span>'
+      +'<span class="g-en">'+esc(s.en)+'</span>'
+      +'<span class="g-meta">'+esc(s.boards)+'</span>'
+      +'<span class="g-meta">'+(n?('عدد الدروس '+n+' · خلصت '+d):'لسه فاضي — مفيش دروس هنا لحد ما تتحط')+'</span>'
+      +'<span class="chev">'+SVG_CHEV+'</span>'
+      +'</button>';
+  });
+  h+='</div>';
+  h+='<p class="note">أسماء القسمين زي ما بتظهر في ACT و SAT</p>';
+  return h;
+}
+
+function viewLessons(sec){
+  if(!S.track) return null;
+  if(S.track!=='american') return null;
+  var s=amSecOf(sec);
+  if(!s) return null;
+  var list=amLessons(s.id), total=list.length, d=0;
+  list.forEach(function(l){ if(S.done[l.id]) d++; });
+  var h='';
+  h+='<p class="eyebrow">'+esc(trackOf('american').en)+' · '+esc(s.en)+'</p>';
+  h+='<h1 class="h1">'+esc(s.ar)+'</h1>';
+  h+='<p class="sub">'+esc(s.boards)+'</p>';
+  if(!total){
+    h+='<div class="empty"><b>القسم ده لسه فاضي</b><p>مفيش دروس هنا لحد ما تتحط. دروس القواعد موجودة في قسم '+esc(amSecOf('grammar').ar)+'.</p></div>';
+    return h;
+  }
+  var pct=Math.round(d/total*100);
   h+='<div class="pbar"><div class="pbar-track"><div class="pbar-fill" style="width:'+pct+'%"></div></div>'
     +'<span class="pbar-txt">خلصت '+d+' من '+total+'</span></div>';
-  var nx=nextLesson();
+  var nx=nextLesson(s.id);
   if(nx){
     h+='<button class="cont" data-lesson="'+nx.id+'">'
       +'<span class="play">'+SVG_PLAY+'</span>'
@@ -12397,14 +12441,14 @@ function viewLessons(){
       +'<span class="c-t">الدرس '+nx.n+' · '+esc(nx.ar)+'</span></span>'
       +'</button>';
   } else {
-    h+='<button class="cont" data-lesson="'+LESSONS[0].id+'">'
+    h+='<button class="cont" data-lesson="'+list[0].id+'">'
       +'<span class="play">'+SVG_PLAY+'</span>'
       +'<span class="c-body"><span class="c-lbl">كل الدروس خلصت</span>'
       +'<span class="c-t">راجع الدرس الأول تاني</span></span>'
       +'</button>';
   }
   h+='<div class="grid g2">';
-  LESSONS.forEach(function(l){
+  list.forEach(function(l){
     var dn=!!S.done[l.id];
     h+='<button class="row '+(dn?'done':'')+'" data-lesson="'+l.id+'">'
       +'<span class="num">'+(dn?'✓':l.n)+'</span>'
@@ -12579,9 +12623,12 @@ function render(){
     html=viewSections(); tab='lessons';
   } else if(r.name==='lesson'){
     html=viewLesson(r.id); tab='lessons'; detail=true;
-    if(!html){ go('#/lessons'); return; }
+    if(!html){ go('#/am'); return; }
   } else if(r.name==='lessons'){
-    html=viewLessons(); tab='lessons';
+    html=viewLessons(r.sec); tab='lessons';
+    if(!html){ go(S.track==='american'?'#/am':'#/tracks'); return; }
+  } else if(r.name==='amsecs'){
+    html=viewAmSections(); tab='lessons';
     if(!html){ go('#/tracks'); return; }
   } else if(r.name==='profile'){
     html=viewProfile(); tab='profile';
@@ -12641,6 +12688,9 @@ function bind(){
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-sect]'),function(el){
     el.addEventListener('click',function(){ go('#/grades'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-amsec]'),function(el){
+    el.addEventListener('click',function(){ go('#/lessons/'+el.getAttribute('data-amsec')); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-grade]'),function(el){
     el.addEventListener('click',function(){ go('#/grade/'+el.getAttribute('data-grade')); });

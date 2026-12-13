@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "EngLine | With Mr Shady",
+  "short_name": "EngLine",
+  "description": "تطبيق EngLine - شرح الإنجليزي مع مستر شادي: وحدات المنهج، دروس مرئية، وصفحات الكتاب. English lessons with Mr Shady.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F3EC",
+  "theme_color": "#1B2A41",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

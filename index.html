@@ -395,6 +395,10 @@ main.detail{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .bmv-x{width:44px;height:44px;border-radius:12px;background:rgba(247,243,236,.12);color:var(--cream);font-size:17px;display:grid;place-items:center;flex:0 0 auto}
 .bmv-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
 .bmv-scroll img{display:block;width:100%;max-width:900px;margin:0 auto;background:#fff;border-radius:8px}
+/* mistake rows: red for the wrong sentence, green for the right one */
+.ut-bad{background:#FBF0EF;border-right:3px solid #B03A34;border-radius:8px;padding:7px 9px;margin:2px 0 5px}
+.ut-good{background:#EFF6F1;border-right:3px solid #267850;border-radius:8px;padding:7px 9px}
+.ut-mk{font-family:var(--en);font-weight:800;font-size:14px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -557,6 +561,1031 @@ var LESSONS = [
     ]
   }
 ];
+
+/* ---------------- written explanations for curriculum units ---------------- */
+var UNITEACH = {
+"prep1:1:1": {
+"key": "prep1:1:1",
+"n": "1",
+"ar": "ظروف التكرار مع المضارع البسيط",
+"en": "Adverbs of frequency with the Present Simple",
+"lead": "الدرس ده بيعلّمك تقول الحاجة بتحصل قد إيه: دايمًا، غالبًا، أحيانًا، ولا أبدًا. وإزاي تحط الكلمة دي في مكانها الصح في الجملة.",
+"summary": [
+"ظروف التكرار <span class='term'>adverbs of frequency</span> كلمات بتقول لنا الجملة بتحصل قد إيه: <span class='eg'>always</span> و<span class='eg'>usually</span> و<span class='eg'>often</span> و<span class='eg'>sometimes</span> و<span class='eg'>rarely</span> و<span class='eg'>never</span>.",
+"الكلمات دي بتيجي مع المضارع البسيط <span class='term'>Present Simple</span>، لأنه بيحكي عن حاجة متكررة أو عادة، مش عن لحظة بتحصل دلوقتي. لو عايز تتكلم عن دلوقتي، ده شغل المضارع المستمر.",
+"مكانها ثابت ومش بيتغيّر: قبل الفعل الأساسي، وبعد فعل <span class='eg'>be</span>. مش قبل الفاعل ومش في آخر الجملة.",
+"الفعل مع <span class='eg'>he / she / it</span> بياخد <span class='eg'>s</span>، والظرف مش بيغيّر القاعدة دي. الظرف بيتحط قبله وخلاص.",
+"لو الجملة فيها <span class='eg'>be</span> (<span class='eg'>am / is / are</span>) مفيش فعل تاني، فالظرف بييجي بعد <span class='eg'>be</span> على طول.",
+"<span class='eg'>never</span> بتنفي الجملة لوحدها، فمش بنحط معاها <span class='eg'>don't / doesn't</span>. لو حطيت الاتنين، النفي بيتلغى.",
+"وعايز تسأل عن التكرار؟ تسأل بـ <span class='eg'>How often</span> وبعدها سؤال عادي بالمضارع البسيط."
+],
+"points": [
+"<b>المعنى</b> <span class='eg'>always</span> 100%، <span class='eg'>usually</span> تقريبًا كل مرة، <span class='eg'>often</span> كتير، <span class='eg'>sometimes</span> ساعات، <span class='eg'>rarely</span> نادرًا، <span class='eg'>never</span> ولا مرة.",
+"<b>قبل الفعل الأساسي</b> <span class='eg'>I always do my homework.</span> الظرف قبل <span class='eg'>do</span>، مش بعده.",
+"<b>بعد فعل be</b> <span class='eg'>She is always late.</span> مش <span class='eg'>She always is late.</span>",
+"<b>مع he / she / it</b> الفعل بياخد <span class='eg'>s</span> زي ما هو: <span class='eg'>He usually walks to school.</span>",
+"<b>never بتنفي لوحدها</b> <span class='eg'>I never eat fast food.</span> مفيش <span class='eg'>don't</span> معاها.",
+"<b>في النفي العادي</b> الظرف بييجي بعد <span class='eg'>don't / doesn't</span> وقبل الفعل: <span class='eg'>I don't usually watch TV.</span>",
+"<b>السؤال</b> <span class='eg'>How often do you play football?</span> و<span class='eg'>How often does she study?</span>"
+],
+"form": [
+{
+"k": "قبل الفعل",
+"v": "<span class='eg'>I always check my email.</span> — أنا دايمًا بفتح إيميلي.<br><span class='eg'>He usually studies at night.</span>"
+},
+{
+"k": "بعد be",
+"v": "<span class='eg'>They are often online.</span> — هما كتير بيكونوا أونلاين.<br><span class='eg'>I am never late.</span>"
+},
+{
+"k": "نفي عادي",
+"v": "<span class='eg'>She doesn't often use her phone.</span> — الظرف بعد <span class='eg'>doesn't</span> وقبل الفعل."
+},
+{
+"k": "سؤال",
+"v": "<span class='eg'>How often do you change your password?</span> — بتغيّر الباسورد كل قد إيه؟"
+},
+{
+"k": "الترتيب",
+"v": "الفاعل + الظرف + الفعل + باقي الجملة. أو الفاعل + be + الظرف."
+}
+],
+"mistakes": [
+{
+"bad": "I am always go to school by bus.",
+"good": "I always go to school by bus.",
+"why": "الجملة فيها فعل عادي <span class='eg'>go</span>، فمفيش <span class='eg'>am</span>. الظرف بيتحط قبل الفعل وخلاص."
+},
+{
+"bad": "He always go to the club.",
+"good": "He always goes to the club.",
+"why": "الفعل مع <span class='eg'>he</span> لازم ياخد <span class='eg'>s</span>. وجود الظرف مش بيعفيه من القاعدة."
+},
+{
+"bad": "I don't never use my phone at night.",
+"good": "I never use my phone at night.",
+"why": "<span class='eg'>never</span> بتنفي لوحدها. لو حطيت <span class='eg'>don't</span> معاها بيبقى نفي في نفي، والجملة بتبقى غلط."
+},
+{
+"bad": "She reads always her messages in the morning.",
+"good": "She always reads her messages in the morning.",
+"why": "الظرف مكانه قبل الفعل، مش بين الفعل والمفعول."
+},
+{
+"bad": "He never is late.",
+"good": "He is never late.",
+"why": "مع <span class='eg'>be</span> الظرف بييجي بعده، مش قبله."
+}
+],
+"examples": [
+{
+"en": "She always checks her messages in the morning.",
+"ar": "هي دايمًا بتفتح رسايلها الصبح.",
+"note": "الظرف قبل الفعل <span class='eg'>checks</span>، والفعل واخد <span class='eg'>s</span>."
+},
+{
+"en": "We are usually online after eight.",
+"ar": "إحنا عادةً بنكون أونلاين بعد التمانية.",
+"note": "في <span class='eg'>are</span>، فالظرف جاي بعده."
+},
+{
+"en": "He rarely plays games on school days.",
+"ar": "نادرًا ما بيلعب جيمز في أيام الدراسة.",
+"note": "<span class='eg'>rarely</span> نفي خفيف، والجملة فضلت مثبتة."
+},
+{
+"en": "How often do you change your password?",
+"ar": "بتغيّر الباسورد كل قد إيه؟",
+"note": "سؤال بـ <span class='eg'>How often</span> + <span class='eg'>do</span> + الفعل في المصدر."
+},
+{
+"en": "I never share my password with anyone.",
+"ar": "عمري ما بشارك الباسورد بتاعي مع حد.",
+"note": "مفيش <span class='eg'>don't</span>، لأن <span class='eg'>never</span> بتنفي لوحدها."
+}
+],
+"ex": [
+{
+"q": "اختار المكان الصح للظرف.",
+"en": "She ___ checks her email before school.",
+"opts": [
+"always",
+"is always",
+"always is"
+],
+"ok": 0,
+"why": "<span class='a-term'>always</span> قبل الفعل <span class='a-term'>checks</span>. مفيش <span class='a-term'>be</span> في الجملة أصلًا، فمش ينفع <span class='a-term'>is always</span>."
+},
+{
+"q": "اختار الجملة الصح.",
+"en": "My brother ___ late for class.",
+"opts": [
+"is usually",
+"usually is",
+"usually"
+],
+"ok": 0,
+"why": "في فعل <span class='a-term'>be</span> (<span class='a-term'>is</span>)، فالظرف بييجي بعده: <span class='a-term'>is usually</span>."
+},
+{
+"q": "كمّل بالشكل الصح.",
+"en": "He ___ football on Fridays.",
+"opts": [
+"usually plays",
+"plays usually",
+"usually play"
+],
+"ok": 0,
+"why": "الظرف قبل الفعل، والفعل مع <span class='a-term'>he</span> بياخد <span class='a-term'>s</span>: <span class='a-term'>usually plays</span>."
+},
+{
+"q": "اختار النفي الصح.",
+"en": "I ___ use my phone in class.",
+"opts": [
+"don't never",
+"never",
+"not never"
+],
+"ok": 1,
+"why": "<span class='a-term'>never</span> بتنفي لوحدها. <span class='a-term'>don't never</span> نفي في نفي، والجملة بتبقى غلط."
+},
+{
+"q": "كمّل السؤال.",
+"en": "How often ___ she study English?",
+"opts": [
+"do",
+"does",
+"is"
+],
+"ok": 1,
+"why": "الفاعل <span class='a-term'>she</span>، فبنستخدم <span class='a-term'>does</span>، والفعل بعدها بيرجع للمصدر <span class='a-term'>study</span>."
+}
+]
+},
+"prep1:1:2": {
+"key": "prep1:1:2",
+"n": "2",
+"ar": "المضارع المستمر و can",
+"en": "Present Continuous and Can",
+"lead": "الدرس ده فيه حاجتين: المضارع المستمر، اللي بيحكي عن حاجة بتحصل دلوقتي، و<span class='term'>can</span> اللي بتقول أقدر أعمل إيه.",
+"summary": [
+"المضارع المستمر <span class='term'>Present Continuous</span> بيوصف حاجة بتحصل دلوقتي، أو في الفترة دي من حياتك. مش عادة ومش كل يوم.",
+"تكوينه ثابت: <span class='eg'>am / is / are</span> + الفعل + <span class='eg'>ing</span>. فعل <span class='eg'>be</span> هو اللي بيتغيّر مع الفاعل، والفعل الأساسي بيفضل زي ما هو بعد ما نضيف <span class='eg'>ing</span>.",
+"إضافة <span class='eg'>ing</span> ليها تلات قواعد بس: الفعل العادي بياخدها على طول <span class='eg'>study → studying</span>، والفعل اللي آخره <span class='eg'>e</span> بنشيلها الأول <span class='eg'>make → making</span>، والفعل القصير اللي آخره حرف ساكن واحد بنضاعفه <span class='eg'>run → running</span>.",
+"بنستخدمه مع كلمات بتقول إن الوقت دلوقتي: <span class='eg'>now, right now, at the moment, today, these days</span>.",
+"الفرق بينه وبين البسيط في سؤال واحد: بتحصل كل يوم ولا بتحصل دلوقتي؟ كل يوم بسيط، ودلوقتي مستمر.",
+"<span class='eg'>can</span> مش فعل بيتصرف، هي كلمة قدرة بتقف قبل الفعل. بعدها الفعل في المصدر: من غير <span class='eg'>to</span> ومن غير <span class='eg'>s</span>.",
+"نفيها <span class='eg'>can't</span>، وسؤالها بتبدأ بـ <span class='eg'>Can</span>، والإجابة القصيرة <span class='eg'>Yes, I can / No, I can't</span>."
+],
+"points": [
+"<b>التكوين</b> <span class='eg'>I am studying</span> · <span class='eg'>He is studying</span> · <span class='eg'>They are studying</span>. الفعل الأساسي بيفضل في صيغة <span class='eg'>ing</span> مهما كان الفاعل.",
+"<b>إضافة ing</b> عادي: <span class='eg'>read → reading</span> · آخرها e: <span class='eg'>write → writing</span> · ساكن واحد بعد متحرك واحد: <span class='eg'>sit → sitting</span>.",
+"<b>كلمات بتدل عليه</b> <span class='eg'>now, right now, at the moment, look!</span> لو شفت واحدة فيهم، فكر في المستمر.",
+"<b>النفي</b> بنحط <span class='eg'>not</span> بعد <span class='eg'>be</span>: <span class='eg'>She isn't listening.</span>",
+"<b>السؤال</b> بنقدّم <span class='eg'>be</span> على الفاعل: <span class='eg'>Are you listening?</span>",
+"<b>can مع كل الفاعلين</b> <span class='eg'>I can swim. He can swim. They can swim.</span> مفيش <span class='eg'>s</span> ومفيش <span class='eg'>cans</span>.",
+"<b>بعد can</b> الفعل مصدر: <span class='eg'>She can speak English.</span> مش <span class='eg'>can speaks</span> ومش <span class='eg'>can to speak</span>."
+],
+"form": [
+{
+"k": "مستمر +",
+"v": "<span class='eg'>I am doing my homework now.</span> — بعمل واجبي دلوقتي.<br><span class='eg'>They are playing outside.</span>"
+},
+{
+"k": "مستمر −",
+"v": "<span class='eg'>He isn't watching TV.</span> — <span class='eg'>not</span> بتيجي بعد <span class='eg'>be</span> على طول."
+},
+{
+"k": "مستمر ؟",
+"v": "<span class='eg'>Are you listening to me?</span> — <span class='eg'>be</span> قبل الفاعل."
+},
+{
+"k": "can +",
+"v": "<span class='eg'>I can use the dictionary.</span> — أقدر أستخدم القاموس.<br><span class='eg'>She can study alone.</span>"
+},
+{
+"k": "can − / ؟",
+"v": "<span class='eg'>I can't remember the word.</span> — <span class='eg'>Can you help me?</span> — <span class='eg'>Yes, I can.</span>"
+}
+],
+"mistakes": [
+{
+"bad": "I am knowing the answer.",
+"good": "I know the answer.",
+"why": "أفعال زي <span class='eg'>know, like, want, understand, need</span> مش بتاخد <span class='eg'>ing</span>، لأنها حالة مش حركة."
+},
+{
+"bad": "He is can swim.",
+"good": "He can swim.",
+"why": "<span class='eg'>can</span> مش فعل عادي، فمش بتاخد <span class='eg'>is</span> قبلها."
+},
+{
+"bad": "I can to swim.",
+"good": "I can swim.",
+"why": "بعد <span class='eg'>can</span> الفعل بييجي مصدر من غير <span class='eg'>to</span>."
+},
+{
+"bad": "She cans speak English.",
+"good": "She can speak English.",
+"why": "<span class='eg'>can</span> مش بتاخد <span class='eg'>s</span> مع <span class='eg'>he / she / it</span>. هي زي ما هي مع كل الفاعلين."
+},
+{
+"bad": "I am go to school now.",
+"good": "I am going to school now.",
+"why": "المستمر لازم <span class='eg'>be</span> + <span class='eg'>ing</span>. من غير <span class='eg'>ing</span> الجملة ناقصة."
+},
+{
+"bad": "I am study English every day.",
+"good": "I study English every day.",
+"why": "<span class='eg'>every day</span> عادة، والعادة شغل المضارع البسيط، مش المستمر."
+}
+],
+"examples": [
+{
+"en": "Look! The teacher is writing on the board.",
+"ar": "بص! المدرس بيكتب على السبورة دلوقتي.",
+"note": "<span class='eg'>Look!</span> بتقول إن اللحظة دلوقتي، فالمستمر هو الصح."
+},
+{
+"en": "I can't understand this word. Can you help me?",
+"ar": "مش فاهم الكلمة دي. تقدر تساعدني؟",
+"note": "<span class='eg'>can't</span> للنفي و<span class='eg'>Can you</span> للسؤال، والفعل بعدهم مصدر."
+},
+{
+"en": "She is studying for the test these days.",
+"ar": "هي بتذاكر للامتحان الأيام دي.",
+"note": "<span class='eg'>these days</span> فترة مؤقتة، مش عادة دايمة."
+},
+{
+"en": "We usually study in the library, but today we are studying at home.",
+"ar": "إحنا عادةً بنذاكر في المكتبة، بس النهارده بنذاكر في البيت.",
+"note": "الجملة فيها الاتنين: عادة بالبسيط، والنهارده بالمستمر."
+},
+{
+"en": "My sister can read English stories easily.",
+"ar": "أختي بتقدر تقرا قصص إنجليزي بسهولة.",
+"note": "بعد <span class='eg'>can</span> الفعل <span class='eg'>read</span> في المصدر، مع إن الفاعل <span class='eg'>sister</span>."
+}
+],
+"ex": [
+{
+"q": "اختار الزمن الصح.",
+"en": "Be quiet! The baby ___ now.",
+"opts": [
+"sleeps",
+"is sleeping",
+"sleep"
+],
+"ok": 1,
+"why": "<span class='a-term'>now</span> بتقول اللحظة دلوقتي، فالمضارع المستمر: <span class='a-term'>is sleeping</span>."
+},
+{
+"q": "كمّل بالشكل الصح للفعل.",
+"en": "They ___ football at the moment.",
+"opts": [
+"are playing",
+"is playing",
+"play"
+],
+"ok": 0,
+"why": "الفاعل <span class='a-term'>they</span> بياخد <span class='a-term'>are</span>، والفعل بياخد <span class='a-term'>ing</span>: <span class='a-term'>are playing</span>."
+},
+{
+"q": "اختار الجملة الصح.",
+"en": "He ___ swim very well.",
+"opts": [
+"can",
+"cans",
+"is can"
+],
+"ok": 0,
+"why": "<span class='a-term'>can</span> مش بتاخد <span class='a-term'>s</span> ومش بتاخد <span class='a-term'>is</span>. هي زي ما هي مع كل الفاعلين."
+},
+{
+"q": "كمّل بعد can.",
+"en": "I can ___ English and French.",
+"opts": [
+"to speak",
+"speak",
+"speaking"
+],
+"ok": 1,
+"why": "بعد <span class='a-term'>can</span> الفعل مصدر من غير <span class='a-term'>to</span> ومن غير <span class='a-term'>ing</span>."
+},
+{
+"q": "اختار الفعل اللي مينفعش يبقى مستمر.",
+"en": "I am ___ the answer.",
+"opts": [
+"knowing",
+"writing",
+"reading"
+],
+"ok": 0,
+"why": "<span class='a-term'>know</span> فعل حالة، مش بيتحول لـ <span class='a-term'>knowing</span>. الصح: <span class='a-term'>I know the answer</span>."
+}
+]
+},
+"prep1:1:3": {
+"key": "prep1:1:3",
+"n": "3",
+"ar": "الماضي البسيط",
+"en": "The Past Simple",
+"lead": "الدرس ده بيعلّمك تحكي عن حاجة خلصت في الماضي. الفعل المنتظم بياخد <span class='eg'>ed</span>، والفعل الشاذ ليه شكل خاص بيتحفظ.",
+"summary": [
+"الماضي البسيط <span class='term'>Past Simple</span> بيحكي عن حاجة حصلت في وقت معين وخلصت. الوقت ده معروف أو مفهوم من الكلام.",
+"كلمات بتدل عليه: <span class='eg'>yesterday, last week, last year, two days ago, in 2019, when I was young</span>.",
+"الأفعال نوعين. المنتظمة <span class='term'>regular verbs</span> بتاخد <span class='eg'>ed</span> في الآخر. والشاذة <span class='term'>irregular verbs</span> مالهاش قاعدة، ليها شكل تاني لازم تتحفظ.",
+"قواعد <span class='eg'>ed</span> أربعة: الفعل العادي بياخدها على طول، واللي آخره <span class='eg'>e</span> بياخد <span class='eg'>d</span> بس، واللي آخره ساكن + <span class='eg'>y</span> بنحوّل الـ <span class='eg'>y</span> لـ <span class='eg'>ied</span>، والفعل القصير اللي آخره ساكن واحد بنضاعفه.",
+"النفي والسؤال بيتمّوا بـ <span class='eg'>did</span>. و<span class='eg'>did</span> بتشيل الماضي، فالفعل بعدها بيرجع للمصدر.",
+"فعل <span class='eg'>be</span> في الماضي <span class='eg'>was / were</span>، ومالوش علاقة بـ <span class='eg'>did</span>.",
+"لو الجملة فيها كلمة وقت ماضي، والفعل مش واخد <span class='eg'>ed</span> ولا شكله الشاذ، يبقى فيه غلطة."
+],
+"points": [
+"<b>منتظم</b> <span class='eg'>play → played</span> · <span class='eg'>watch → watched</span> · <span class='eg'>visit → visited</span>.",
+"<b>آخره e</b> بياخد <span class='eg'>d</span> بس: <span class='eg'>like → liked</span> · <span class='eg'>live → lived</span>.",
+"<b>ساكن + y</b> الـ <span class='eg'>y</span> بتبقى <span class='eg'>i</span>: <span class='eg'>study → studied</span> · <span class='eg'>carry → carried</span>. لكن <span class='eg'>play → played</span> لأن قبلها متحرك.",
+"<b>مضاعفة الحرف</b> الفعل القصير اللي آخره ساكن واحد: <span class='eg'>stop → stopped</span> · <span class='eg'>plan → planned</span>.",
+"<b>شاذ بيتحفظ</b> <span class='eg'>go → went</span> · <span class='eg'>see → saw</span> · <span class='eg'>have → had</span> · <span class='eg'>make → made</span> · <span class='eg'>take → took</span> · <span class='eg'>write → wrote</span> · <span class='eg'>say → said</span>.",
+"<b>النفي</b> <span class='eg'>didn't</span> + مصدر: <span class='eg'>She didn't go.</span> مش <span class='eg'>didn't went</span>.",
+"<b>السؤال</b> <span class='eg'>Did</span> + فاعل + مصدر: <span class='eg'>Did you see him?</span> الإجابة القصيرة <span class='eg'>Yes, I did / No, I didn't</span>.",
+"<b>be</b> <span class='eg'>I / he / she / it was</span> · <span class='eg'>you / we / they were</span>. النفي <span class='eg'>wasn't / weren't</span>."
+],
+"form": [
+{
+"k": "منتظم +",
+"v": "<span class='eg'>I visited my grandmother yesterday.</span> — زرت تيتي امبارح.<br><span class='eg'>They watched a film last night.</span>"
+},
+{
+"k": "شاذ +",
+"v": "<span class='eg'>He went to the library two days ago.</span> — <span class='eg'>go</span> بقت <span class='eg'>went</span>."
+},
+{
+"k": "−",
+"v": "<span class='eg'>She didn't study for the test.</span> — <span class='eg'>didn't</span> + مصدر <span class='eg'>study</span>."
+},
+{
+"k": "؟",
+"v": "<span class='eg'>Did you finish your homework?</span> — <span class='eg'>Yes, I did. / No, I didn't.</span>"
+},
+{
+"k": "be",
+"v": "<span class='eg'>I was tired. They were at school.</span> — <span class='eg'>We weren't late.</span>"
+}
+],
+"mistakes": [
+{
+"bad": "I go to the museum yesterday.",
+"good": "I went to the museum yesterday.",
+"why": "<span class='eg'>yesterday</span> وقت ماضي، فالفعل لازم يكون ماضي: <span class='eg'>go</span> بقت <span class='eg'>went</span>."
+},
+{
+"bad": "He didn't went to school.",
+"good": "He didn't go to school.",
+"why": "<span class='eg'>didn't</span> هي اللي شالت الماضي، فالفعل بعدها بيرجع مصدر."
+},
+{
+"bad": "Did you saw the film?",
+"good": "Did you see the film?",
+"why": "نفس القاعدة في السؤال: <span class='eg'>Did</span> + فاعل + مصدر، مش ماضي."
+},
+{
+"bad": "She studyed hard for the exam.",
+"good": "She studied hard for the exam.",
+"why": "الفعل آخره ساكن + <span class='eg'>y</span>، فالـ <span class='eg'>y</span> بتبقى <span class='eg'>i</span>: <span class='eg'>studied</span>."
+},
+{
+"bad": "They was happy with the result.",
+"good": "They were happy with the result.",
+"why": "<span class='eg'>they</span> بياخد <span class='eg'>were</span>، و<span class='eg'>was</span> لـ <span class='eg'>I / he / she / it</span>."
+},
+{
+"bad": "I was go to Cairo last week.",
+"good": "I went to Cairo last week.",
+"why": "<span class='eg'>was</span> مش بتقف قبل فعل عادي. لو فيه فعل حركة، الفعل نفسه بيتحول ماضي."
+}
+],
+"examples": [
+{
+"en": "My father worked in a hospital for twenty years.",
+"ar": "بابا اشتغل في مستشفى عشرين سنة.",
+"note": "فعل منتظم: <span class='eg'>work → worked</span>."
+},
+{
+"en": "She wrote three letters last month.",
+"ar": "هي كتبت تلات جوابات الشهر اللي فات.",
+"note": "فعل شاذ: <span class='eg'>write → wrote</span>."
+},
+{
+"en": "We didn't watch the match yesterday.",
+"ar": "إحنا ما اتفرجنا على الماتش امبارح.",
+"note": "<span class='eg'>didn't</span> + مصدر، مفيش <span class='eg'>ed</span> على الفعل."
+},
+{
+"en": "Did they arrive early?",
+"ar": "هما وصلوا بدري؟",
+"note": "سؤال بـ <span class='eg'>Did</span>، والفعل <span class='eg'>arrive</span> في المصدر."
+},
+{
+"en": "The classroom was clean, and the students were ready.",
+"ar": "الفصل كان نضيف، والطلبة كانوا جاهزين.",
+"note": "<span class='eg'>was</span> للمفرد و<span class='eg'>were</span> للجمع."
+}
+],
+"ex": [
+{
+"q": "اختار الشكل الصح للفعل.",
+"en": "We ___ the new teacher yesterday.",
+"opts": [
+"meet",
+"met",
+"meeted"
+],
+"ok": 1,
+"why": "<span class='a-term'>meet</span> فعل شاذ، وماضيه <span class='a-term'>met</span>. مفيش <span class='a-term'>meeted</span>."
+},
+{
+"q": "كمّل النفي.",
+"en": "She ___ her keys this morning.",
+"opts": [
+"didn't find",
+"didn't found",
+"not found"
+],
+"ok": 0,
+"why": "<span class='a-term'>didn't</span> + مصدر: <span class='a-term'>didn't find</span>. الماضي اتحملته <span class='a-term'>didn't</span>."
+},
+{
+"q": "اختار الفعل الصح.",
+"en": "He ___ hard for the test last week.",
+"opts": [
+"studyed",
+"studied",
+"studies"
+],
+"ok": 1,
+"why": "ساكن + <span class='a-term'>y</span>: الـ <span class='a-term'>y</span> بتبقى <span class='a-term'>i</span>، فبتبقى <span class='a-term'>studied</span>."
+},
+{
+"q": "كمّل السؤال.",
+"en": "___ you finish your project?",
+"opts": [
+"Did",
+"Do",
+"Were"
+],
+"ok": 0,
+"why": "سؤال عن حاجة خلصت في الماضي: <span class='a-term'>Did</span> + فاعل + مصدر."
+},
+{
+"q": "اختار فعل be الصح.",
+"en": "The students ___ very quiet in the library.",
+"opts": [
+"was",
+"were",
+"did"
+],
+"ok": 1,
+"why": "<span class='a-term'>students</span> جمع، فبياخد <span class='a-term'>were</span>."
+}
+]
+},
+"prep1:1:4": {
+"key": "prep1:1:4",
+"n": "4",
+"ar": "الشرط الأول و should",
+"en": "The First Conditional and Should",
+"lead": "الدرس ده بيعلّمك تقول: لو حصل كذا، هيحصل كذا. وكمان تقول نصيحة: المفروض تعمل إيه.",
+"summary": [
+"الشرط الأول <span class='term'>First Conditional</span> بيتكلم عن حاجة ممكنة. شرط ممكن يحصل، ونتيجة متوقعة لو الشرط ده حصل.",
+"تكوينه: <span class='eg'>If</span> + مضارع بسيط + <span class='eg'>will</span> + مصدر. الشرط بياخد المضارع البسيط، والنتيجة بس هي اللي بتاخد <span class='eg'>will</span>.",
+"أشهر غلطة: <span class='eg'>will</span> بعد <span class='eg'>if</span>. مفيش <span class='eg'>will</span> بعد <span class='eg'>if</span> خالص. تقول <span class='eg'>If it rains</span>، مش <span class='eg'>If it will rain</span>.",
+"ممكن تبدأ بالنتيجة الأول: <span class='eg'>I will stay home if it rains.</span> لو بدأت بـ <span class='eg'>If</span> بنحط فاصلة قبل النتيجة، ولو بدأت بالنتيجة مفيش فاصلة.",
+"<span class='eg'>unless</span> معناها <span class='eg'>if not</span>: <span class='eg'>I won't go unless you call me.</span> يعني مش هروح لو ماكلمتنيش.",
+"<span class='eg'>should</span> و<span class='eg'>shouldn't</span> للنصيحة. بعدها الفعل مصدر من غير <span class='eg'>to</span>، ومش بتاخد <span class='eg'>s</span> مع <span class='eg'>he / she / it</span>.",
+"النصيحة بتبقى عن الحاضر أو المستقبل، مش عن حاجة خلصت."
+],
+"points": [
+"<b>الشرط</b> <span class='eg'>If + Present Simple</span>: <span class='eg'>If you study, ...</span> — الفعل بعد <span class='eg'>if</span> في المضارع البسيط دايمًا.",
+"<b>النتيجة</b> <span class='eg'>will + مصدر</span>: <span class='eg'>... you will pass.</span> ممكن <span class='eg'>'ll</span> المختصرة.",
+"<b>الترتيب</b> <span class='eg'>If you study, you will pass.</span> أو <span class='eg'>You will pass if you study.</span> نفس المعنى.",
+"<b>الفاصلة</b> بتيجي لو بدأت بـ <span class='eg'>If</span> بس. لو <span class='eg'>if</span> في النص، مفيش فاصلة.",
+"<b>unless</b> = <span class='eg'>if not</span>: <span class='eg'>She will be late unless she leaves now.</span>",
+"<b>should</b> نصيحة: <span class='eg'>You should see a doctor.</span> بعدها مصدر من غير <span class='eg'>to</span>.",
+"<b>shouldn't</b> نصيحة بعدم العمل: <span class='eg'>You shouldn't eat late at night.</span>",
+"<b>مع كل الفاعلين</b> <span class='eg'>I should / he should / they should</span>. مفيش <span class='eg'>shoulds</span>."
+],
+"form": [
+{
+"k": "شرط + نتيجة",
+"v": "<span class='eg'>If you practise every day, you will improve.</span> — لو اتدرّبت كل يوم، هتتحسن."
+},
+{
+"k": "نتيجة + شرط",
+"v": "<span class='eg'>I will call you if I am late.</span> — هكلمك لو اتأخرت. مفيش فاصلة."
+},
+{
+"k": "unless",
+"v": "<span class='eg'>We won't go unless it stops raining.</span> — مش هنروح إلا لو المطر وقف."
+},
+{
+"k": "should +",
+"v": "<span class='eg'>You should revise before the test.</span> — المفروض تراجع قبل الامتحان."
+},
+{
+"k": "should − / ؟",
+"v": "<span class='eg'>He shouldn't stay up late.</span> — <span class='eg'>Should I tell the teacher?</span>"
+}
+],
+"mistakes": [
+{
+"bad": "If it will rain, we will stay home.",
+"good": "If it rains, we will stay home.",
+"why": "مفيش <span class='eg'>will</span> بعد <span class='eg'>if</span>. الشرط في المضارع البسيط، والنتيجة بس هي اللي بتاخد <span class='eg'>will</span>."
+},
+{
+"bad": "If I will be late, I call you.",
+"good": "If I am late, I will call you.",
+"why": "الاتنين اتقلبوا. <span class='eg'>If</span> بتاخد البسيط <span class='eg'>am</span>، والنتيجة بتاخد <span class='eg'>will call</span>."
+},
+{
+"bad": "You should to see a doctor.",
+"good": "You should see a doctor.",
+"why": "بعد <span class='eg'>should</span> الفعل مصدر من غير <span class='eg'>to</span>."
+},
+{
+"bad": "He shoulds study more.",
+"good": "He should study more.",
+"why": "<span class='eg'>should</span> مش بتاخد <span class='eg'>s</span> مع <span class='eg'>he / she / it</span>."
+},
+{
+"bad": "I should study yesterday.",
+"good": "I should study tonight.",
+"why": "<span class='eg'>should</span> نصيحة عن دلوقتي أو بعدين، مش عن حاجة خلصت."
+}
+],
+"examples": [
+{
+"en": "If you save your money, you will buy the phone.",
+"ar": "لو وفّرت فلوسك، هتشتري التليفون.",
+"note": "شرط بالبسيط <span class='eg'>save</span>، ونتيجة بـ <span class='eg'>will buy</span>."
+},
+{
+"en": "I will help you if you ask me.",
+"ar": "هساعدك لو طلبت مني.",
+"note": "النتيجة الأول، والشرط في النص، فمفيش فاصلة."
+},
+{
+"en": "You should tell your teacher the truth.",
+"ar": "المفروض تقول للمدرس الحقيقة.",
+"note": "نصيحة بـ <span class='eg'>should</span> + مصدر."
+},
+{
+"en": "She shouldn't copy her friend's homework.",
+"ar": "المفروض ما تنقلش واجب صاحبها.",
+"note": "<span class='eg'>shouldn't</span> نصيحة بعدم العمل، والفعل مصدر."
+},
+{
+"en": "If you don't revise, you won't remember the rule.",
+"ar": "لو ما راجعتش، مش هتفتكر القاعدة.",
+"note": "النفي في الشرط بـ <span class='eg'>don't</span>، وفي النتيجة بـ <span class='eg'>won't</span>."
+}
+],
+"ex": [
+{
+"q": "اختار الشكل الصح بعد if.",
+"en": "If it ___ tomorrow, we will stay at home.",
+"opts": [
+"rains",
+"will rain",
+"rained"
+],
+"ok": 0,
+"why": "بعد <span class='a-term'>if</span> بنستخدم المضارع البسيط: <span class='a-term'>rains</span>. مفيش <span class='a-term'>will</span> بعد <span class='a-term'>if</span>."
+},
+{
+"q": "كمّل النتيجة.",
+"en": "If you study hard, you ___ the exam.",
+"opts": [
+"pass",
+"will pass",
+"passed"
+],
+"ok": 1,
+"why": "النتيجة في الشرط الأول بتاخد <span class='a-term'>will</span> + مصدر: <span class='a-term'>will pass</span>."
+},
+{
+"q": "اختار النصيحة الصح.",
+"en": "You ___ more water in hot weather.",
+"opts": [
+"should drink",
+"should to drink",
+"shoulds drink"
+],
+"ok": 0,
+"why": "بعد <span class='a-term'>should</span> الفعل مصدر من غير <span class='a-term'>to</span>، ومفيش <span class='a-term'>s</span>."
+},
+{
+"q": "كمّل بـ unless.",
+"en": "We won't go out ___ the rain stops.",
+"opts": [
+"unless",
+"if",
+"when"
+],
+"ok": 0,
+"why": "<span class='a-term'>unless</span> معناها <span class='a-term'>if not</span>، وهي اللي بتناسب المعنى هنا: مش هنخرج إلا لو المطر وقف."
+},
+{
+"q": "اختار الجملة الصح.",
+"en": "If I ___ late, I will call you.",
+"opts": [
+"am",
+"will be",
+"was"
+],
+"ok": 0,
+"why": "الشرط في المضارع البسيط: <span class='a-term'>If I am late</span>. و<span class='a-term'>will</span> مكانها في النتيجة."
+}
+]
+},
+"prep1:1:5": {
+"key": "prep1:1:5",
+"n": "5",
+"ar": "التعبير عن المستقبل بـ going to",
+"en": "Going to for Future Plans",
+"lead": "الدرس ده بيعلّمك تحكي عن خطة عملتها في دماغك، أو حاجة شايف علاماتها إنها هتحصل. الأداة هنا <span class='eg'>going to</span>.",
+"summary": [
+"<span class='eg'>going to</span> بنستخدمها لحاجتين. الأولى خطة أو نية قررت تعملها قبل ما تتكلم، مش في اللحظة. والتانية توقع مبني على علامة شايفها قدامك.",
+"تكوينها: <span class='eg'>am / is / are</span> + <span class='eg'>going to</span> + الفعل في المصدر. فعل <span class='eg'>be</span> هو اللي بيتغيّر مع الفاعل، والباقي ثابت.",
+"مهم جدًا: بعد <span class='eg'>to</span> الفعل بيرجع للمصدر. مفيش <span class='eg'>s</span> ومفيش <span class='eg'>ing</span> ومفيش ماضي.",
+"الفرق بينها وبين <span class='eg'>will</span> بسيط: <span class='eg'>going to</span> لخطة موجودة قبل الكلام، و<span class='eg'>will</span> لقرار بتاخده في اللحظة أو وعد أو عرض.",
+"لو شفت علامة في الدنيا حواليك، زي سحابة سودا أو طالب مش فاهم، التوقع بـ <span class='eg'>going to</span>: <span class='eg'>Look at those clouds. It is going to rain.</span>",
+"النفي بيبقى بـ <span class='eg'>not</span> بعد <span class='eg'>be</span>، والسؤال بنقدّم <span class='eg'>be</span> على الفاعل.",
+"بنستخدم معاها كلمات زي <span class='eg'>tomorrow, next week, this weekend, tonight, after school</span>."
+],
+"points": [
+"<b>التكوين</b> <span class='eg'>I am going to travel.</span> · <span class='eg'>He is going to travel.</span> · <span class='eg'>They are going to travel.</span>",
+"<b>بعد to مصدر</b> <span class='eg'>She is going to study medicine.</span> مش <span class='eg'>to studies</span> ومش <span class='eg'>to studying</span>.",
+"<b>خطة مسبقة</b> <span class='eg'>We are going to visit my uncle on Friday.</span> القرار اتاخد قبل الكلام.",
+"<b>توقع بعلامة</b> <span class='eg'>He is going to fall.</span> شايفه بيتلخبط على السلم.",
+"<b>الفرق عن will</b> <span class='eg'>The phone is ringing. I will answer it.</span> قرار في اللحظة. لكن <span class='eg'>I am going to study tonight.</span> خطة.",
+"<b>النفي</b> <span class='eg'>not</span> بعد <span class='eg'>be</span>: <span class='eg'>I am not going to waste my time.</span>",
+"<b>السؤال</b> <span class='eg'>Are you going to join the club?</span> — <span class='eg'>Yes, I am. / No, I am not.</span>",
+"<b>مش مع كل فعل</b> <span class='eg'>going to</span> بتيجي قبل فعل. لو عايز تقول إنك رايح مكان، <span class='eg'>I am going to school</span> دي حرف جر ومكان، مش مستقبل."
+],
+"form": [
+{
+"k": "+",
+"v": "<span class='eg'>I am going to start a new course.</span> — هبدأ كورس جديد.<br><span class='eg'>They are going to move house.</span>"
+},
+{
+"k": "−",
+"v": "<span class='eg'>She isn't going to buy a new phone.</span> — <span class='eg'>not</span> بعد <span class='eg'>is</span>."
+},
+{
+"k": "؟",
+"v": "<span class='eg'>Are you going to play tomorrow?</span> — <span class='eg'>Yes, I am. / No, I'm not.</span>"
+},
+{
+"k": "خطة",
+"v": "<span class='eg'>We are going to revise this weekend.</span> — الخطة موجودة قبل الكلام."
+},
+{
+"k": "توقع",
+"v": "<span class='eg'>Look at the sky. It is going to rain.</span> — في علامة شايفها."
+}
+],
+"mistakes": [
+{
+"bad": "I am go to travel next week.",
+"good": "I am going to travel next week.",
+"why": "التكوين فيه <span class='eg'>going to</span> كاملة، مش <span class='eg'>go to</span>."
+},
+{
+"bad": "He going to study tonight.",
+"good": "He is going to study tonight.",
+"why": "لازم فعل <span class='eg'>be</span>: <span class='eg'>is</span> مع <span class='eg'>he</span>. من غيره الجملة ناقصة."
+},
+{
+"bad": "She is going to studies medicine.",
+"good": "She is going to study medicine.",
+"why": "بعد <span class='eg'>to</span> الفعل مصدر، والفاعل مش بيأثر على الفعل هنا."
+},
+{
+"bad": "I will going to visit my uncle.",
+"good": "I am going to visit my uncle.",
+"why": "مينفعش نجمع <span class='eg'>will</span> و<span class='eg'>going to</span> في نفس الجملة. اختار واحد."
+},
+{
+"bad": "I am going to finish my homework yesterday.",
+"good": "I am going to finish my homework tonight.",
+"why": "<span class='eg'>going to</span> للمستقبل، ومش ينفع معاها كلمة وقت ماضي زي <span class='eg'>yesterday</span>."
+},
+{
+"bad": "What you are going to do?",
+"good": "What are you going to do?",
+"why": "في السؤال <span class='eg'>be</span> بتيجي قبل الفاعل: <span class='eg'>are you</span>."
+}
+],
+"examples": [
+{
+"en": "I am going to join the science club this year.",
+"ar": "هشترك في نادي العلوم السنة دي.",
+"note": "خطة قررها، فـ <span class='eg'>going to</span>."
+},
+{
+"en": "She is going to be a doctor when she grows up.",
+"ar": "هي هتبقى دكتورة لما تكبر.",
+"note": "نية ثابتة، والفعل بعد <span class='eg'>to</span> هو <span class='eg'>be</span>."
+},
+{
+"en": "Look! The glass is falling. It is going to break.",
+"ar": "بص! الكوباية بتقع. هتتكسر.",
+"note": "توقع بعلامة شايفها، مش خطة."
+},
+{
+"en": "We aren't going to waste the weekend.",
+"ar": "مش هنضيّع الويك إند.",
+"note": "نفي بـ <span class='eg'>aren't</span> + <span class='eg'>going to</span>."
+},
+{
+"en": "Are you going to study for the test tonight?",
+"ar": "هتذاكر للامتحان الليلة؟",
+"note": "سؤال بـ <span class='eg'>Are you</span>، والإجابة <span class='eg'>Yes, I am / No, I'm not</span>."
+}
+],
+"ex": [
+{
+"q": "اختار الشكل الصح.",
+"en": "I ___ visit my grandmother next Friday.",
+"opts": [
+"am going to",
+"am go to",
+"going to"
+],
+"ok": 0,
+"why": "التكوين <span class='a-term'>be</span> + <span class='a-term'>going to</span> + مصدر. مع <span class='a-term'>I</span> بنستخدم <span class='a-term'>am going to</span>."
+},
+{
+"q": "كمّل الجملة.",
+"en": "He ___ going to play football tomorrow.",
+"opts": [
+"is",
+"are",
+"am"
+],
+"ok": 0,
+"why": "الفاعل <span class='a-term'>he</span>، فالفعل <span class='a-term'>is</span>."
+},
+{
+"q": "اختار الفعل الصح بعد to.",
+"en": "They are going to ___ a new language.",
+"opts": [
+"learn",
+"learns",
+"learning"
+],
+"ok": 0,
+"why": "بعد <span class='a-term'>to</span> الفعل مصدر: <span class='a-term'>learn</span>، من غير <span class='a-term'>s</span> ومن غير <span class='a-term'>ing</span>."
+},
+{
+"q": "اختار الجملة اللي فيها توقع بعلامة.",
+"en": "",
+"opts": [
+"It is going to rain. Look at those clouds.",
+"I will answer the phone.",
+"I am going to school now."
+],
+"ok": 0,
+"why": "الجملة الأولى فيها علامة شايفها (السحب) وتوقع بـ <span class='a-term'>going to</span>. التانية قرار في اللحظة، والتالتة مكان مش مستقبل."
+},
+{
+"q": "كمّل السؤال.",
+"en": "What ___ you going to do after school?",
+"opts": [
+"are",
+"do",
+"will"
+],
+"ok": 0,
+"why": "السؤال بـ <span class='a-term'>be</span> قبل الفاعل: <span class='a-term'>are you going to</span>."
+}
+]
+},
+"prep1:1:6": {
+"key": "prep1:1:6",
+"n": "6",
+"ar": "must و mustn't ومراجعة الأزمنة",
+"en": "Must, Mustn't and a Tense Review",
+"lead": "الدرس ده فيه حاجتين: <span class='eg'>must</span> و<span class='eg'>mustn't</span> اللي بيقولوا لازم وممنوع، ومراجعة سريعة للأزمنة اللي خدتها في الترم كله.",
+"summary": [
+"<span class='eg'>must</span> معناها لازم. إلزام قوي، سواء منك أو من قاعدة في المدرسة أو من القانون.",
+"<span class='eg'>mustn't</span> معناها ممنوع. حاجة ممنوعة ومش مسموح تعملها.",
+"خد بالك من فرق بيغلط فيه كتير: <span class='eg'>mustn't</span> مش معناها مش لازم. مش لازم = <span class='eg'>don't have to</span>. يعني مسموح تعملها بس مش مطلوبة منك.",
+"بعد <span class='eg'>must</span> و<span class='eg'>mustn't</span> الفعل بييجي مصدر من غير <span class='eg'>to</span>، ومن غير <span class='eg'>s</span> مع <span class='eg'>he / she / it</span>.",
+"<span class='eg'>must</span> بتتكلم عن دلوقتي أو بعدين. لو عايز تتكلم عن حاجة كانت لازم تحصل في الماضي، بتستخدم <span class='eg'>had to</span>.",
+"المراجعة: المضارع البسيط للعادة، والمضارع المستمر لحاجة بتحصل دلوقتي، والماضي البسيط لحاجة خلصت، و<span class='eg'>going to</span> لخطة في المستقبل.",
+"إزاي تختار الزمن الصح؟ بص على كلمة الوقت في الجملة الأول، وبعدين على المعنى: عادة ولا لحظة ولا حاجة خلصت ولا خطة."
+],
+"points": [
+"<b>must + مصدر</b> <span class='eg'>You must wear a seatbelt.</span> — من غير <span class='eg'>to</span>.",
+"<b>mustn't = ممنوع</b> <span class='eg'>You mustn't smoke here.</span> — مش مسموح خالص.",
+"<b>don't have to = مش لازم</b> <span class='eg'>You don't have to come early.</span> — مسموح، بس مش مطلوب.",
+"<b>السؤال</b> <span class='eg'>Must I finish it today?</span> — <span class='eg'>Yes, you must. / No, you needn't.</span>",
+"<b>الماضي</b> <span class='eg'>had to</span>: <span class='eg'>I had to study last night.</span> مفيش <span class='eg'>musted</span>.",
+"<b>Present Simple</b> عادة: <span class='eg'>I go to school every day.</span>",
+"<b>Present Continuous</b> دلوقتي: <span class='eg'>I am going to school now.</span>",
+"<b>Past Simple</b> خلصت: <span class='eg'>I went to school yesterday.</span> · <b>going to</b> خطة: <span class='eg'>I am going to visit him tomorrow.</span>"
+],
+"form": [
+{
+"k": "must +",
+"v": "<span class='eg'>Students must arrive on time.</span> — الطلبة لازم يوصلوا في الميعاد."
+},
+{
+"k": "mustn't",
+"v": "<span class='eg'>You mustn't run in the corridor.</span> — ممنوع تجري في الكوريدور."
+},
+{
+"k": "؟",
+"v": "<span class='eg'>Must we wear a uniform?</span> — <span class='eg'>Yes, we must. / No, we needn't.</span>"
+},
+{
+"k": "مش لازم",
+"v": "<span class='eg'>You don't have to bring your book.</span> — مش لازم تجيب كتابك، ولو جبته مفيش مشكلة."
+},
+{
+"k": "ماضي",
+"v": "<span class='eg'>She had to leave early yesterday.</span> — كان لازم تمشي بدري امبارح."
+}
+],
+"mistakes": [
+{
+"bad": "You must to wear a seatbelt.",
+"good": "You must wear a seatbelt.",
+"why": "بعد <span class='eg'>must</span> الفعل مصدر من غير <span class='eg'>to</span>."
+},
+{
+"bad": "He musts finish his project today.",
+"good": "He must finish his project today.",
+"why": "<span class='eg'>must</span> مش بتاخد <span class='eg'>s</span> مع <span class='eg'>he / she / it</span>."
+},
+{
+"bad": "You mustn't come if you are busy.",
+"good": "You don't have to come if you are busy.",
+"why": "<span class='eg'>mustn't</span> معناها ممنوع، وأنت قصدك مش لازم. الصح <span class='eg'>don't have to</span>."
+},
+{
+"bad": "Yesterday I must study all night.",
+"good": "Yesterday I had to study all night.",
+"why": "للماضي بنستخدم <span class='eg'>had to</span>، لأن <span class='eg'>must</span> مالهاش ماضي."
+},
+{
+"bad": "I am must go now.",
+"good": "I must go now.",
+"why": "<span class='eg'>must</span> مش بتاخد <span class='eg'>am / is / are</span> قبلها."
+},
+{
+"bad": "She don't must smoke here.",
+"good": "She mustn't smoke here.",
+"why": "النفي جوه الكلمة نفسها: <span class='eg'>mustn't</span>. مفيش <span class='eg'>don't must</span>."
+}
+],
+"examples": [
+{
+"en": "You must turn off your phone during the exam.",
+"ar": "لازم تقفل تليفونك وقت الامتحان.",
+"note": "إلزام من قاعدة الامتحان، والفعل <span class='eg'>turn off</span> مصدر."
+},
+{
+"en": "Visitors mustn't feed the animals.",
+"ar": "ممنوع الزوار يطعّموا الحيوانات.",
+"note": "<span class='eg'>mustn't</span> ممنوع، مش مش لازم."
+},
+{
+"en": "You don't have to bring your own lunch.",
+"ar": "مش لازم تجيب أكل معاك.",
+"note": "مسموح تجيب، بس مش مطلوب. لو قلت <span class='eg'>mustn't</span> يبقى ممنوع."
+},
+{
+"en": "We had to leave the match early because of the rain.",
+"ar": "كان لازم نسيب الماتش بدري بسبب المطر.",
+"note": "ماضي <span class='eg'>must</span> = <span class='eg'>had to</span>."
+},
+{
+"en": "I usually walk to school, but today I am going by bus, and tomorrow I am going to visit my uncle.",
+"ar": "أنا عادةً بروح المدرسة مشي، بس النهارده رايح بالباص، وبكرة هزور عمي.",
+"note": "تلات أزمنة في جملة: عادة، والنهارده، وخطة بكرة."
+}
+],
+"ex": [
+{
+"q": "اختار الكلمة الصح.",
+"en": "You ___ wear a helmet when you ride a motorbike. It is the law.",
+"opts": [
+"must",
+"must to",
+"musts"
+],
+"ok": 0,
+"why": "إلزام قانوني، و<span class='a-term'>must</span> بتاخد مصدر من غير <span class='a-term'>to</span> ومن غير <span class='a-term'>s</span>."
+},
+{
+"q": "اختار المعنى الصح للجملة.",
+"en": "You mustn't use your phone in the exam.",
+"opts": [
+"It is not allowed.",
+"It is not necessary.",
+"It is a good idea."
+],
+"ok": 0,
+"why": "<span class='a-term'>mustn't</span> معناها ممنوع، مش مش لازم. مش لازم = <span class='a-term'>don't have to</span>."
+},
+{
+"q": "كمّل الجملة.",
+"en": "It is optional. You ___ bring a dictionary.",
+"opts": [
+"don't have to",
+"mustn't",
+"must"
+],
+"ok": 0,
+"why": "اختياري يعني مش لازم، والصح <span class='a-term'>don't have to</span>. <span class='a-term'>mustn't</span> كانت هتبقى ممنوع."
+},
+{
+"q": "اختار الزمن الصح.",
+"en": "Look! The teacher ___ at the door.",
+"opts": [
+"is standing",
+"stands",
+"stood"
+],
+"ok": 0,
+"why": "<span class='a-term'>Look!</span> بتقول اللحظة دلوقتي، فالمضارع المستمر <span class='a-term'>is standing</span>."
+},
+{
+"q": "اختار الزمن الصح.",
+"en": "We ___ to the museum last Monday.",
+"opts": [
+"went",
+"go",
+"are going"
+],
+"ok": 0,
+"why": "<span class='a-term'>last Monday</span> وقت ماضي خلص، فالماضي البسيط <span class='a-term'>went</span>."
+}
+]
+}
+};
+
+function uniteachHtml(key, opts){
+  var t=UNITEACH[key]; if(!t) return '';
+  var o=opts||{}, show=!!o.showAnswers;
+  var h='';
+  h+='<div class="sec-t">الشرح</div>';
+  h+='<div class="card"><div class="summary"><p><b>'+t.lead+'</b></p>';
+  t.summary.forEach(function(p){ h+='<p>'+p+'</p>'; });
+  h+='</div></div>';
+  h+='<div class="sec-t">القاعدة في سطور</div><ul class="points">';
+  t.points.forEach(function(p){ h+='<li>'+p+'</li>'; });
+  h+='</ul>';
+  h+='<div class="sec-t">التكوين</div><div class="card">';
+  t.form.forEach(function(f){
+    h+='<div class="fact"><span class="f-k">'+f.k+'</span><span class="f-v">'+f.v+'</span></div>';
+  });
+  h+='</div>';
+  h+='<div class="sec-t">أخطاء الطلبة</div><div class="card">';
+  t.mistakes.forEach(function(m){
+    h+='<div class="fact"><span class="f-k" style="color:#B4453B">غلط</span><span class="f-v">'
+      +'<div class="ut-bad"><span class="eg" style="color:#B03A34">✗ '+esc(m.bad)+'</span></div>'
+      +'<div class="ut-good"><span class="eg" style="color:#267850">✓ '+esc(m.good)+'</span></div>'
+      +'<div style="margin-top:4px;color:#2C3A4E">'+m.why+'</div></span></div>';
+  });
+  h+='</div>';
+  h+='<div class="sec-t">أمثلة متحلّلة</div><ul class="points">';
+  t.examples.forEach(function(x){
+    h+='<li><span class="eg">'+esc(x.en)+'</span><div style="margin-top:3px">'+x.ar+'</div>'
+      +'<div style="margin-top:3px;color:#5B6472;font-size:13px">'+x.note+'</div></li>';
+  });
+  h+='</ul>';
+  h+='<div class="sec-t">تمارين</div>';
+  t.ex.forEach(function(e,i){
+    h+='<div class="ex'+(show?' revealed':'')+'" data-ex="'+i+'">';
+    h+='<div class="ex-q"><span class="ex-num">'+(i+1)+'</span><div class="ex-body">'
+      +'<p class="q-ar">'+e.q+'</p>'
+      +(e.en?'<p class="q-en" dir="ltr">'+e.en+'</p>':'')
+      +'</div></div>';
+    h+='<div class="ex-opts">';
+    e.opts.forEach(function(opt,oi){
+      h+='<button class="opt'+(show&&oi===e.ok?' good':'')+'" data-opt="'+oi+'"><span class="dot"></span><span class="o-t">'+opt+'</span></button>';
+    });
+    h+='</div>';
+    h+='<button class="reveal" data-reveal="'+i+'">'+(show?'إخفاء الإجابة':'إظهار الإجابة')+'</button>';
+    h+='<div class="ans"'+(show?'':' hidden')+'><b>الإجابة: <span class="a-term">'+e.opts[e.ok]+'</span></b><div style="margin-top:4px">'+e.why+'</div></div>';
+    h+='</div>';
+  });
+  return h;
+}
 
 /* ---------------- state ---------------- */
 var KEY='engline.v2';
@@ -878,8 +1907,9 @@ function viewUnit(gid,t,n){
     +'<div class="fact"><span class="f-k">القواعد</span><span class="f-v"><span class="en">'+esc(u.grammar)+'</span></span></div>'
     +'<div class="fact"><span class="f-k">الموضوع</span><span class="f-v"><span class="en">'+esc(u.theme)+'</span></span></div>'
     +'</div>';
+  var teach=UNITEACH[key]?uniteachHtml(key):'';
   var prepHtml='';
-  if(!v){
+  if(!v && !teach){
     prepHtml='<div class="sec-t">الدرس</div><div class="empty"><b>الدرس لسه بيتجهز</b><p>أول ما ينزل هتلاقيه هنا.</p></div>';
   }
 
@@ -891,11 +1921,12 @@ function viewUnit(gid,t,n){
     tail+='<button class="btn" id="doneBtn">'+SVG_TICK+' خلصت الوحدة دي</button>';
   }
   if(!v){
-    h+='<div class="read">'+gHtml+prepHtml+tail+'</div>';
+    h+='<div class="read">'+gHtml+prepHtml+teach+tail+'</div>';
     return h;
   }
   h+='<div class="ugrid"><div class="umain">'+vHtml+'</div>';
   h+='<aside class="uside">'+gHtml+tail+'</aside></div>';
+  if(teach) h+='<div class="read">'+teach+'</div>';
   return h;
 }
 
@@ -1209,7 +2240,9 @@ function bind(){
       if(opened){
         ans.hidden=false;
         el.textContent='إخفاء الإجابة';
-        var l=lessonOf(currentRoute().id);
+        var r2=currentRoute();
+        var l=(r2.name==='unit')?(UNITEACH[unitKey(r2.g,r2.t,r2.n)]||null):lessonOf(r2.id);
+        if(!l) return;
         var e=l.ex[parseInt(el.getAttribute('data-reveal'),10)];
         Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(o,i){
           if(i===e.ok) o.classList.add('good');

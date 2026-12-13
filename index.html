@@ -12275,17 +12275,17 @@ function viewGrade(gid,v){
   var real=(gid==='sec2'&&v==='nat')?'sec2n':gid;
   var g=gradeOf(real); if(!g) return null;
   var n=gradeName(real);
-  var tag=(gid==='sec2'&&v==='bac')?'بكالوريا':((gid==='sec2'&&v==='nat')?'وطني':'');
+  var tag=(gid==='sec2'&&v==='bac')?'Baccalaureate':((gid==='sec2'&&v==='nat')?'National':'');
   var h='';
-  h+=detailHead(n.en+(tag?' · '+tag:''));
-  h+='<h1 class="h1">'+esc(n.ar)+(tag?' · '+esc(tag):'')+'</h1>';
-  h+='<p class="sub">'+esc(n.en)+' · '+gradeUnits(g)+' '+unitWord(gradeUnits(g))+(g.terms.length>1?' على الترمين':'')+'</p>';
+  h+=detailHead('Grades'+(tag?' · '+tag:''));
+  h+='<h1 class="h1" dir="ltr" style="text-align:right">'+esc(n.en)+(tag?' · '+esc(tag):'')+'</h1>';
+  h+='<p class="sub" dir="ltr" style="text-align:right">'+esc(n.en)+' · '+gradeUnits(g)+' '+unitWord(gradeUnits(g))+(g.terms.length>1?' across both terms':'')+'</p>';
   h+='<div class="grid g2">';
   g.terms.forEach(function(tm,i){
     var t=i+1, bk=bookOf(real,t);
     h+='<button class="gcard" data-term="'+real+'/'+t+'">'
       +'<span class="g-ar">'+termName(t)+'</span>'
-      +'<span class="g-meta">'+tm.units.length+' '+unitWord(tm.units.length)+' · '+(bk?'Ministry book available':'Book not published')+'</span>'
+      +'<span class="g-meta" dir="ltr" style="text-align:right">'+tm.units.length+' '+unitWord(tm.units.length)+' · '+(bk?'Ministry book available':'Book not published')+'</span>'
       +'<span class="chev">'+SVG_CHEV+'</span>'
       +'</button>';
   });
@@ -12316,9 +12316,9 @@ function viewTerm(gid,t){
   var n=gradeName(gid);
   var h='';
   var vt=variantTag(gid);
-  h+=detailHead(n.ar+' · '+termName(t)+(vt?' · '+vt:''));
-  h+='<h1 class="h1">'+esc(n.ar)+'</h1>';
-  h+='<p class="sub">'+termName(t)+' · '+tm.units.length+' '+unitWord(tm.units.length)+'</p>';
+  h+=detailHead(n.en+' · '+termName(t)+(variantTagEn(gid)?' · '+variantTagEn(gid):''));
+  h+='<h1 class="h1" dir="ltr" style="text-align:right">'+esc(n.en)+'</h1>';
+  h+='<p class="sub" dir="ltr" style="text-align:right">'+termName(t)+' · '+tm.units.length+' '+unitWord(tm.units.length)+'</p>';
   h+=bookCard(gid,t);
   h+='<div class="empty"><b>الدروس لسه بتتجهز</b><p>الوحدات بترتيبها وقواعدها تحت، وأول ما ينزل درس هيتفتح من هنا.</p></div>';
   h+='<div class="grid">';
@@ -12326,8 +12326,8 @@ function viewTerm(gid,t){
     var dn=!!S.done[unitKey(gid,t,u.n)];
     h+='<button class="row '+(dn?'done':'')+'" data-unit="'+gid+'/'+t+'/'+u.n+'">'
       +'<span class="num">'+(dn?'✓':esc(u.n))+'</span>'
-      +'<span class="r-mid"><span class="r-ar en-t">'+esc(u.title)+'</span>'
-      +'<span class="r-en en-g">'+esc(u.grammar)+'</span></span>'
+      +'<span class="r-mid"><span class="r-ar en-t" dir="ltr" style="text-align:right">'+esc(u.title)+'</span>'
+      +'<span class="r-en en-g" dir="ltr" style="text-align:right">'+esc(u.grammar)+'</span></span>'
       +'<span class="r-end">'+SVG_CHEV+'</span>'
       +'</button>';
   });
@@ -12400,8 +12400,8 @@ function viewAmSections(){
     list.forEach(function(l){ if(S.done[l.id]) d++; });
     h+='<button class="gcard" data-amsec="'+s.id+'">'
       +'<span class="g-ar">'+esc(s.en)+'</span>'
-      +'<span class="g-meta">'+esc(s.boards)+'</span>'
-      +'<span class="g-meta">'+(n?('Lessons: '+n+' · done '+d):'لسه فاضي — مفيش دروس هنا لحد ما تتحط')+'</span>'
+      +'<span class="g-meta" dir="ltr" style="text-align:right">'+esc(s.boards)+'</span>'
+      +'<span class="g-meta" dir="ltr" style="text-align:right">'+(n?('Lessons: '+n+' · done '+d):'لسه فاضي — مفيش دروس هنا لحد ما تتحط')+'</span>'
       +'<span class="chev">'+SVG_CHEV+'</span>'
       +'</button>';
   });

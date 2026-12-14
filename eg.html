@@ -39,6 +39,10 @@ body{background:#12203A;color:#EAF1FA}
 .nav{background:rgba(14,26,48,.97);border-top:1px solid rgba(255,255,255,.08)}
 .nav a{color:#7C90AD}.nav a b{color:#42597C}
 .nav a.on{color:#7FD1C7}.nav a.on b{color:#7FD1C7}
+.soon{background:#182B49;border:1px dashed rgba(127,209,199,.35);border-radius:14px;padding:12px 14px;display:grid;gap:5px;margin-top:10px}
+.soon b{font:700 11px/1 var(--ar);color:#7FD1C7}
+.soon span{font:400 11px/1.75 var(--ar);color:#9FB0C9}
+.btn.book{background:transparent;border:1px solid rgba(127,209,199,.55);color:#7FD1C7;margin-top:8px}
 </style></head><body>
 <div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">المنهج المصري<s>ست سنين · سبعين وحدة</s></div></div>
 <div class="wrap" id="app"></div>
@@ -49,8 +53,25 @@ var q = new URLSearchParams(location.search);
 var s = +(q.get('s')||1);
 var gid = q.get('g') || G[0].id;
 var un = q.get('u');
+var term = q.get('t')||'1';
 function gradeOf(id){ return G.filter(function(g){return g.id===id;})[0] || G[0]; }
 function termAr(label){ return /2/.test(label) ? 'الترم التاني' : 'الترم الأول'; }
+/* كتب الوزارة: نفس لينكات كتاب الوزارة المسجّلة في التطبيق، متأكدين إنها بتفتح PDF. */
+var BOOKS={
+ 'prep1:1':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory1/Term1/StudentBook/English_Prp1_Tr1.pdf',
+ 'prep1:2':'https://drive.google.com/uc?export=download&id=15eeZEQC12UJlDslUkBRCI6-1uOdJ1l6h',
+ 'prep2:1':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory2/Term1/StudentBook/English_Prp2_Tr1.pdf',
+ 'prep2:2':'https://drive.google.com/uc?export=download&id=1EmS0cneia_LYUWOSgCK3eBuTE-MgsdUO',
+ 'prep3:1':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term1/StudentBook/English_Prp3_Tr1.pdf',
+ 'prep3:2':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Prepratory/Prepratory3/Term2/StudentBook/English_Prp3_Tr2.pdf',
+ 'sec1:1':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf',
+ 'sec1:2':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry1/Term2/StudentBook/English_Sec1_Tr2.pdf',
+ 'sec2:1':'https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Eng-L1-EB-Part1.pdf',
+ 'sec2:2':'https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Eng-L1-EB-Part2.pdf',
+ 'sec3:1':'https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf'
+};
+/* دروس المنهج المصري: مفتاحها صف:ترم:وحدة -> صفحة الدرس. فاضية لحد ما الدروس تتنشر. */
+var LESSON={};
 function scr1(){
   var h='<div class="eb">EGYPT · SIX YEARS</div><div class="hh">سنة واحدة<br>من أولى إعدادي<br>لتالتة ثانوي</div>';
   h+='<div class="sub2">امشي على السلم من تحت لفوق، وكل سنة فيها ترمين ووحداتها.</div>';
@@ -68,7 +89,7 @@ function scr2(){
   g.terms.forEach(function(t){
     h+='<div class="tt2">'+termAr(t.label)+'<s>'+t.units.length+' وحدات</s></div><div class="ul">';
     t.units.forEach(function(u,ui){
-      h+='<a class="ui" href="eg.html?s=3&g='+g.id+'&u='+ui+'"><div class="k">'+u.n+'</div><div><div class="t">'+u.title+'</div><div class="g">'+u.grammar+'</div></div></a>';
+      h+='<a class="ui" href="eg.html?s=3&g='+g.id+'&u='+ui+'&t='+(/2/.test(t.label)?'2':'1')+'"><div class="k">'+u.n+'</div><div><div class="t">'+u.title+'</div><div class="g">'+u.grammar+'</div></div></a>';
     });
     h+='</div>';
   });
@@ -76,12 +97,25 @@ function scr2(){
 }
 function scr3(){
   var g = gradeOf(gid);
-  var all=[]; g.terms.forEach(function(t){ all.push({t:t.label,u:t.units}); });
-  var pick = all[0].u[+(un||1)] || all[0].u[0];
-  var h='<div class="eb">UNIT '+pick.n+' · '+g.name+'</div>';
+  var tn = (term==='2')?1:0;
+  var termObj = g.terms[tn] || g.terms[0];
+  var pick = termObj.units[+(un||1)] || termObj.units[0];
+  var termNo = /2/.test(termObj.label) ? '2' : '1';
+  var bk = BOOKS[g.id+':'+termNo];
+  var h='<div class="eb">UNIT '+pick.n+' · '+g.name+' · '+termAr(termObj.label)+'</div>';
   h+='<div class="card"><div class="n">UNIT '+pick.n+'</div><h2>'+pick.title+'</h2><div class="g">'+pick.grammar+'</div></div>';
-  h+='<a class="btn" href="#">افتح الدرس</a>';
-  h+='<div class="sub2" style="margin-top:12px">الوحدة فيها الدرس، وكتاب الوزارة للترم كله.</div>';
+  var lesson = LESSON[g.id+':'+termNo+':'+pick.n];
+  if(lesson){
+    h+='<a class="btn" href="'+lesson+'">افتح الدرس</a>';
+  } else {
+    h+='<div class="soon"><b>الشرح</b><span>شرح الوحدة لسه بيتكتب. أول ما يخلص هتلاقيه هنا، والأمثلة والتدريبات معاه.</span></div>';
+  }
+  if(bk){
+    h+='<a class="btn book" href="'+bk+'" target="_blank" rel="noopener">كتاب الوزارة · '+termAr(termObj.label)+'</a>';
+    h+='<div class="sub2" style="margin-top:10px">الكتاب بيفتح PDF في تاب جديد. لو مش فتح، جرّب من متصفح تاني.</div>';
+  } else {
+    h+='<div class="soon"><b>كتاب الوزارة</b><span>مفيش لينك كتاب مسجّل للصف والترم دول لحد دلوقتي.</span></div>';
+  }
   return h;
 }
 document.getElementById('app').innerHTML = s===1?scr1():(s===2?scr2():scr3());

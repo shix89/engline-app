@@ -136,13 +136,13 @@ function startE(total){
 }
 function finish(byTime){
   var k=gkey(), total=minsFor(), o=exState(), st=(o[k]&&o[k].s)||Date.now();
-  var el=Math.round((Date.now()-st)/1000);
+  var el=Math.min(Math.round((Date.now()-st)/1000), total*60);
   examFinish(k); stopT();
   var G=getGroup();
   location.href=G.base+'&done=1&el='+el+(byTime?'&out=1':'');
 }
 function summary(){
-  var G=getGroup(), grp=G.grp, total=minsFor(), el=+Q.get('el')||0, out=Q.get('out');
+  var G=getGroup(), grp=G.grp, total=minsFor(), el=Math.min(+Q.get('el')||0,total*60), out=Q.get('out');
   var p=prog(), gk=gkey(), dn=0, ok=0;
   grp.items.forEach(function(it){ var st=p[ik(gk,it.n)]; if(st){ dn++; if(st.ok) ok++; } });
   var h='<div class="kick" style="margin:6px 0 4px"><a href="exercises.html" style="color:var(--yellow)">التمارين</a> · '+G.name+'</div>';

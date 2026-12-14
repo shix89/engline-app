@@ -174,6 +174,9 @@ main.detail{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .summary p:last-child{margin:0}
 .term{font-family:var(--en);font-weight:700;color:var(--navy);direction:ltr;unicode-bidi:isolate}
 .eg{font-family:var(--en);direction:ltr;unicode-bidi:isolate;color:var(--rust);font-weight:600}
+.bi-en{display:block;direction:ltr;text-align:left}
+.bi-ar{display:block;direction:rtl;text-align:right;margin-top:5px}
+.summary p .bi-en:first-child,.summary p .bi-ar:first-child,.points li .bi-en:first-child,.points li .bi-ar:first-child{margin-top:0}
 
 .points{list-style:none;margin:0;padding:0}
 .points li{
@@ -196,7 +199,7 @@ main.detail{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .ex-body{flex:1;min-width:0}
 .ex-q p{margin:0;font-size:15px;line-height:1.75}
 .ex-q .q-en{
-  direction:ltr;text-align:center;font-family:var(--en);font-size:15px;font-weight:600;
+  direction:ltr;text-align:left;font-family:var(--en);font-size:15px;font-weight:600;
   color:var(--navy);background:#FAF6EE;border:1px solid #EFE7D9;border-radius:10px;
   padding:10px 12px;margin-top:9px;line-height:1.6;
 }
@@ -11995,20 +11998,37 @@ var UNITEACH = {
 }
 };
 
+function biLines(s){
+  if(s==null) return '';
+  var parts=String(s).split(/<br\s*\/?>/i), out='';
+  for(var i=0;i<parts.length;i++){
+    var t=parts[i].replace(/^\s+|\s+$/g,''); if(!t) continue;
+    var hasAr=/[\u0600-\u06FF]/.test(t), hasEn=/[A-Za-z]/.test(t);
+    if(hasAr&&hasEn){
+      var m=t.match(/^(.*?)\s+[\u2014\u2013]\s+([\s\S]*)$/);
+      if(m && !/[\u0600-\u06FF]/.test(m[1]) && /[\u0600-\u06FF]/.test(m[2])){
+        out+='<span class="bi-en">'+m[1]+'</span><span class="bi-ar">'+m[2]+'</span>'; continue;
+      }
+    }
+    out+='<span class="'+(hasAr?'bi-ar':'bi-en')+'">'+t+'</span>';
+  }
+  return out;
+}
+
 function uniteachHtml(key, opts){
   var t=UNITEACH[key]; if(!t) return '';
   var o=opts||{}, show=!!o.showAnswers;
   var h='';
   h+='<div class="sec-t">Explanation</div>';
-  h+='<div class="card"><div class="summary"><p><b>'+t.lead+'</b></p>';
-  t.summary.forEach(function(p){ h+='<p>'+p+'</p>'; });
+  h+='<div class="card"><div class="summary"><p><b>'+biLines(t.lead)+'</b></p>';
+  t.summary.forEach(function(p){ h+='<p>'+biLines(p)+'</p>'; });
   h+='</div></div>';
   h+='<div class="sec-t">The rule in short</div><ul class="points">';
-  t.points.forEach(function(p){ h+='<li>'+p+'</li>'; });
+  t.points.forEach(function(p){ h+='<li>'+biLines(p)+'</li>'; });
   h+='</ul>';
   h+='<div class="sec-t">Form</div><div class="card">';
   t.form.forEach(function(f){
-    h+='<div class="fact"><span class="f-k">'+f.k+'</span><span class="f-v">'+f.v+'</span></div>';
+    h+='<div class="fact"><span class="f-k">'+f.k+'</span><span class="f-v">'+biLines(f.v)+'</span></div>';
   });
   h+='</div>';
   h+='<div class="sec-t">Common mistakes</div><div class="card">';
@@ -12016,20 +12036,20 @@ function uniteachHtml(key, opts){
     h+='<div class="fact"><span class="f-k" style="color:#B4453B">Wrong</span><span class="f-v">'
       +'<div class="ut-bad"><span class="eg" style="color:#B03A34">✗ '+esc(m.bad)+'</span></div>'
       +'<div class="ut-good"><span class="eg" style="color:#267850">✓ '+esc(m.good)+'</span></div>'
-      +'<div style="margin-top:4px;color:#2C3A4E">'+m.why+'</div></span></div>';
+      +'<div style="margin-top:4px;color:#2C3A4E">'+biLines(m.why)+'</div></span></div>';
   });
   h+='</div>';
   h+='<div class="sec-t">Worked examples</div><ul class="points">';
   t.examples.forEach(function(x){
-    h+='<li><span class="eg">'+esc(x.en)+'</span><div style="margin-top:3px">'+x.ar+'</div>'
-      +'<div style="margin-top:3px;color:#5B6472;font-size:13px">'+x.note+'</div></li>';
+    h+='<li><span class="bi-en eg">'+esc(x.en)+'</span><div class="bi-ar">'+x.ar+'</div>'
+      +'<div class="bi-en" style="margin-top:3px;color:#5B6472;font-size:13px">'+x.note+'</div></li>';
   });
   h+='</ul>';
   h+='<div class="sec-t">Practice</div>';
   t.ex.forEach(function(e,i){
     h+='<div class="ex'+(show?' revealed':'')+'" data-ex="'+i+'">';
     h+='<div class="ex-q"><span class="ex-num">'+(i+1)+'</span><div class="ex-body">'
-      +'<p class="q-ar">'+e.q+'</p>'
+      +'<p class="bi-en" dir="ltr">'+biLines(e.q)+'</p>'
       +(e.en?'<p class="q-en" dir="ltr">'+e.en+'</p>':'')
       +'</div></div>';
     h+='<div class="ex-opts">';
@@ -12038,7 +12058,7 @@ function uniteachHtml(key, opts){
     });
     h+='</div>';
     h+='<button class="reveal" data-reveal="'+i+'">'+(show?'إخفاء الإجابة':'إظهار الإجابة')+'</button>';
-    h+='<div class="ans"'+(show?'':' hidden')+'><b>الإجابة: <span class="a-term">'+e.opts[e.ok]+'</span></b><div style="margin-top:4px">'+e.why+'</div></div>';
+    h+='<div class="ans"'+(show?'':' hidden')+'><b>الإجابة: <span class="a-term">'+e.opts[e.ok]+'</span></b><div style="margin-top:4px">'+biLines(e.why)+'</div></div>';
     h+='</div>';
   });
   return h;
@@ -12537,17 +12557,17 @@ function viewLesson(id){
   h+=bookMatHtml(l.id);
   h+='<div class="sec-t">Summary</div>';
   h+='<div class="card"><div class="summary">';
-  l.summary.forEach(function(p){ h+='<p>'+p+'</p>'; });
+  l.summary.forEach(function(p){ h+='<p>'+biLines(p)+'</p>'; });
   h+='</div></div>';
   h+='<div class="sec-t">Key points</div>';
   h+='<ul class="points">';
-  l.points.forEach(function(p){ h+='<li>'+p+'</li>'; });
+  l.points.forEach(function(p){ h+='<li>'+biLines(p)+'</li>'; });
   h+='</ul>';
   h+='<div class="sec-t">Practice</div>';
   l.ex.forEach(function(e,i){
     h+='<div class="ex" data-ex="'+i+'">';
     h+='<div class="ex-q"><span class="ex-num">'+(i+1)+'</span><div class="ex-body">'
-      +'<p class="q-ar">'+e.q+'</p>'
+      +'<p>'+biLines(e.q)+'</p>'
       +(e.en?'<p class="q-en" dir="ltr">'+e.en+'</p>':'')
       +'</div></div>';
     h+='<div class="ex-opts">';
@@ -12556,7 +12576,7 @@ function viewLesson(id){
     });
     h+='</div>';
     h+='<button class="reveal" data-reveal="'+i+'">إظهار الإجابة</button>';
-    h+='<div class="ans" hidden><b>الإجابة: <span class="a-term">'+e.opts[e.ok]+'</span></b><div style="margin-top:4px">'+e.why+'</div></div>';
+    h+='<div class="ans" hidden><b>الإجابة: <span class="a-term">'+e.opts[e.ok]+'</span></b><div style="margin-top:4px">'+biLines(e.why)+'</div></div>';
     h+='</div>';
   });
   if(dn){

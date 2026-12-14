@@ -1,10 +1,10 @@
 /* EngLine PWA service worker: caches the app shell so lessons and book pages open offline.
    YouTube embeds and thumbnails are left to the network on purpose.
 
-   كل نشرة جديدة لازم تزوّد رقم الكاش (v30 -> v31 -> v32 ...). الرقم الجديد
+   كل نشرة جديدة لازم تزوّد رقم الكاش (v31 -> v32 -> v33 ...). الرقم الجديد
    هو اللي بيخلّي الـSW الجديد يتنصّب، والقديم يمسح كاشه القديم. من غيره
    الموبايل اللي مضيف التطبيق على الشاشة الرئيسية يفضل يفتح النسخة القديمة. */
-var CACHE = 'engline-v30';
+var CACHE = 'engline-v31';
 var ASSETS = [
   './index.html',
   './app.html',

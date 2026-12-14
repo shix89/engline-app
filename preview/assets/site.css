@@ -118,3 +118,19 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;colo
 .toc ol{margin:0;padding-inline-start:20px;font-size:14.5px;color:#E4D8F1}
 .toc li{margin:5px 0}
 .back{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--yellow)}
+
+/* exams growth (coming soon) */
+.growth{background:var(--purple-2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.g-top{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.g-big{font-family:var(--sp);font-size:38px;font-weight:700;color:var(--yellow);line-height:.9}
+.g-lab{font-size:13px;color:var(--muted);line-height:1.45}
+.g-lab i{font-style:normal;color:var(--cream);font-weight:700;font-size:14.5px}
+.g-tag{margin-inline-start:auto;font-family:var(--sp);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--yellow);border:1px solid rgba(247,193,38,.45);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;list-style:none;margin:0;padding:0}
+.slots li{height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px;
+  font-family:var(--sp);font-size:10.5px;letter-spacing:.5px;font-weight:600;
+  border:1px dashed rgba(247,193,38,.30);color:rgba(232,220,244,.40)}
+.slots li.done{background:var(--yellow);border:1px solid var(--yellow);color:#241038;font-weight:700;letter-spacing:1px;font-size:11px}
+.g-note{font-size:13.5px;color:var(--muted);margin:15px 0 14px}
+.g-cta{width:100%;justify-content:center}

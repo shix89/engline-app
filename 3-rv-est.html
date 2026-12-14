@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A41">
+<meta name="robots" content="noindex">
+<title>مفتاح إجابة امتحان EST | EngLine</title>
+<style>
+:root{
+  --navy:#1B2A41; --navy-2:#243752; --rust:#C4562E; --cream:#F7F3EC; --white:#FFFFFF;
+  --grey:#787E88; --line:#D6CEC2; --green:#267850;
+  --ar: system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  --en: "SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--navy);font-family:var(--ar);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--cream);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:560px;margin:0 auto;height:54px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand b{font-family:var(--en);font-size:18px;font-weight:800;letter-spacing:.4px}
+.brand span{font-family:var(--en);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(247,243,236,.62);margin-top:3px}
+.badge{margin-inline-start:auto;font-family:var(--en);font-size:12px;font-weight:800;letter-spacing:1.4px;background:rgba(247,243,236,.14);border-radius:999px;padding:5px 12px}
+main{max-width:560px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.eyebrow{font-family:var(--en);font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rust);font-weight:700;margin:6px 0 6px}
+h1{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:var(--grey);font-size:13px;margin:0 0 16px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.jump a{font-size:12.5px;font-weight:700;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.sec{margin:0 0 18px}
+.sec-h{position:sticky;top:calc(54px + env(safe-area-inset-top));z-index:5;background:var(--cream);
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:8px 0 7px;border-bottom:1px solid var(--line);margin:0 0 10px}
+.sec-t{font-size:14.5px;font-weight:800}
+.sec-r{font-family:var(--en);font-size:11.5px;font-weight:700;color:var(--grey);letter-spacing:.3px;white-space:nowrap}
+.grid{display:grid;direction:ltr;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.cell{direction:ltr;background:var(--white);border:1px solid var(--line);border-radius:12px;
+  min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 3px}
+.cell .n{font-family:var(--en);font-size:11.5px;font-weight:600;color:var(--grey);line-height:1}
+.cell .a{font-family:var(--en);font-size:20px;font-weight:800;color:var(--navy);line-height:1.1;margin-top:3px}
+.empty{background:var(--white);border:1.5px dashed #C9BEB0;border-radius:var(--r);padding:18px;text-align:center}
+.empty b{display:block;font-size:15.5px;font-weight:800;margin-bottom:6px}
+.empty p{margin:0;font-size:13.5px;color:var(--grey);line-height:1.8}
+.applink{display:block;text-align:center;margin-top:20px;font-size:13px;font-weight:700;color:var(--rust)}
+.note{font-size:11.5px;color:var(--grey);text-align:center;margin:14px 0 0}
+@media print{
+  .top{position:static}
+  .sec-h{position:static}
+  body{background:#fff}
+  .applink,.jump,.note{display:none}
+  .cell{border-color:#999}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <span class="brand"><b>EngLine</b><span>With Mr Shady</span></span>
+  <span class="badge">EST</span>
+</div></div>
+<main>
+  <p class="eyebrow">Answer key</p>
+  <h1>امتحان بصيغة EST</h1>
+  <p class="sub">مفتاح الإجابة · دليل القراءة للمفردات والكلمات للامتحانات الثلاثة</p>
+  <div class="jump" id="jump"></div>
+  <div id="key"></div>
+  <a class="applink" href="../">افتح التطبيق</a>
+  <p class="note">EngLine · With Mr Shady</p>
+</main>
+<script>
+/* بيانات المفتاح. الإجابات بتتحط هنا وبس، والصفوف بتترسم أوتوماتيك.
+   كل قسم: en (اسم القسم بالإنجليزي)، ar (اسمه بالعربي)، from (أول رقم سؤال)،
+   to (آخر رقم)، answers (حرف الإجابة لكل سؤال بالترتيب من from لـ to). */
+var KEY = {
+  "exam": "EST",
+  "sections": []
+};
+
+(function(){
+  var key=document.getElementById('key'), jump=document.getElementById('jump');
+
+  var secs=(KEY.sections||[]).filter(function(s){ return s && s.answers && s.answers.length; });
+  if(!secs.length){
+    key.innerHTML='<div class="empty"><b>المفتاح لسه بيتجهز</b><p>الإجابات هتظهر هنا أول ما تتنشر.</p></div>';
+    return;
+  }
+  var h='';
+  secs.forEach(function(s,i){
+    var from=s.from||1, to=(s.to||(from+s.answers.length-1));
+    h+='<section class="sec" id="s'+(i+1)+'">';
+    h+='<div class="sec-h"><span class="sec-t">'+(s.ar||s.en||'')+'</span>'
+      +'<span class="sec-r">Q '+from+'–'+to+'</span></div>';
+    h+='<div class="grid">';
+    for(var q=from;q<=to;q++){
+      var a=s.answers[q-from];
+      h+='<div class="cell"><span class="n">'+q+'</span><span class="a">'+(a?a:'—')+'</span></div>';
+    }
+    h+='</div></section>';
+  });
+  key.innerHTML=h;
+  if(secs.length>1){
+    var j='';
+    secs.forEach(function(s,i){ j+='<a href="#s'+(i+1)+'">'+(s.ar||s.en||('قسم '+(i+1)))+'</a>'; });
+    jump.innerHTML=j;
+  }
+})();
+</script>
+</body>
+</html>

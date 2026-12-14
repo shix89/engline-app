@@ -1,0 +1,618 @@
+[
+ {
+  "ch": 1,
+  "block": "Block One · Chapters 1–3",
+  "en": "Sentence Boundaries",
+  "ar": "حدود الجملة",
+  "idea": [
+   "الجملة الكاملة محتاجة فاعل، وفعل بيحمل زمن، ومفيش أداة في أولها بتخليها مستنية جملة تانية.",
+   "والطول مش مقياس: جملة طويلة ممكن تبقى ناقصة، وجملة قصيرة زي It rained. تبقى كاملة."
+  ],
+  "rule": "جملتين كاملتين مينفعش يتوصلوا بفاصلة لوحدها. الوصل المسموح خمسة: نقطة، أو فاصلة منقوطة، أو فاصلة + and / but / or / nor / for / yet / so، أو نقطتين، أو شرطة.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The archive had never been catalogued, and visitors were not allowed past the first room.",
+    "why": "جملتين كاملتين، والفاصلة مع and وصل سليم."
+   },
+   {
+    "k": "no",
+    "tag": "FRAGMENT",
+    "en": "Because the lab was closed for repairs.",
+    "why": "أداة في الأول خلاها مستنية جملة رئيسية. الحل: شيل الأداة أو ضيف جملة رئيسية — The lab was closed for repairs."
+   },
+   {
+    "k": "no",
+    "tag": "COMMA SPLICE",
+    "en": "The storm knocked out the power, the school closed for two days.",
+    "why": "جملتين كاملتين وفاصلة لوحدها. الحل: فاصلة منقوطة، أو نقطة، أو فاصلة + and."
+   }
+  ],
+  "trap": "الفاصلة لوحدها مش علامة وصل. و however / therefore / moreover شكلهم روابط، لكنهم ظروف: مش بيوصلوا جملتين. الاختيار اللي فيه however بعد فاصلة عادية هو الفخ الأشهر.",
+  "pairs": [
+   {
+    "w": "The exam was moved, however nobody told the students.",
+    "r": "The exam was moved; however, nobody told the students."
+   }
+  ],
+  "qs": [
+   {
+    "q": "The novel that everyone had recommended.",
+    "a": "جملة كاملة ولا ناقصة؟ ناقصة، القطعة ناقصة فعل. الحل: The novel that everyone had recommended was out of print."
+   },
+   {
+    "q": "The exam was moved, however nobody told the students.",
+    "a": "الغلط فين؟ however ظرف مش رابط، فالفاصلة لوحدها مش كفاية. الصح: فاصلة منقوطة قبلها وفاصلة بعدها — …moved; however, nobody…"
+   }
+  ]
+ },
+ {
+  "ch": 2,
+  "block": "Block One · Chapters 1–3",
+  "en": "The Comma",
+  "ar": "الفاصلة",
+  "idea": [
+   "الفاصلة ليها تلات شغلانات بس: بعد المقدمة، وبين العناصر، وحوالين كلام الجملة تقدر تعيش من غيره.",
+   "وفي أي مكان تاني، أو بين جملتين من غير رابط من السبعة، الفاصلة غلط."
+  ],
+  "rule": "بعد المقدمة الفاصلة بتيجي أول ما الجملة الرئيسية تبدأ. وبين تلات عناصر أو أكتر الفاصلة قبل and بتيجي. وقبل for / and / nor / but / or / yet / so اللي بيوصلوا جملتين كاملتين الفاصلة لازمة. وممنوع بين الفاعل والفعل، ولا بين الفعل ومفعوله، ولا قبل that أو than.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "When the bell rang, the hall emptied in under a minute.",
+    "why": "مقدمة جملة كاملة، والفاصلة بتيجي عند بداية الجملة الرئيسية."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "She packed a notebook, two pens, and a folder.",
+    "why": "تلات عناصر، والفاصلة قبل and (serial comma) موجودة، والامتحانات بتستخدمها."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "The archive had never been catalogued and, visitors were kept out.",
+    "why": "الفاصلة مكانها قبل الرابط مش بعده. الصح: …catalogued, and visitors were kept out."
+   }
+  ],
+  "trap": "الفاصلة الواحدة مش بتلفّ حوالين كلام زيادة: يا فاصلتين يا ولا حاجة. ومفيش فاصلة قبل جملة تابعة بتيجي في الآخر.",
+  "pairs": [
+   {
+    "w": "My brother, who lives in Cairo teaches physics.",
+    "r": "My brother, who lives in Cairo, teaches physics."
+   },
+   {
+    "w": "He left, because he was tired.",
+    "r": "He left because he was tired."
+   }
+  ],
+  "qs": [
+   {
+    "q": "They rented a small, bright flat.",
+    "a": "صح: الصفتين متساويتين وبينهم and تنفع (a bright, small flat)، فالفاصلة بتفرقهم. لكن They rented a wooden church. مفيش فاصلة، لأن wooden مش زي church."
+   },
+   {
+    "q": "The students who finished early, were allowed to leave.",
+    "a": "غلط: فاصلة بين الفاعل والفعل. الصح: The students who finished early were allowed to leave."
+   }
+  ]
+ },
+ {
+  "ch": 3,
+  "block": "Block One · Chapters 1–3",
+  "en": "The Other Marks",
+  "ar": "باقي العلامات",
+  "idea": [
+   "الفاصلة المنقوطة بتنوب عن النقطة، وشرطها إن اللي على الشمال واللي على اليمين جملتين كاملتين.",
+   "النقطتين لما اللي بعدها يفسّر اللي قبلها، والشرطة لما يكون فيه لفّة حادة أو قطعة مش جملة كاملة."
+  ],
+  "rule": "فاصلة منقوطة: جملة كاملة على الشمال وجملة كاملة على اليمين ومفيش رابط بينهم. نقطتين: جملة كاملة قبلها، وبعدها قائمة أو تفسير أو اقتباس. شرطة: لفّة حادة أو تفسير، ولو فتحت بشرطة لازم تقفل بشرطة.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The rain stopped; the match resumed.",
+    "why": "جملتين كاملتين، مفيش رابط، والفاصلة المنقوطة هي اللي وصلتهم."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The kitchen needed three things: flour, butter, and time.",
+    "why": "جملة كاملة قبل النقطتين، وبعدها قائمة."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "The tools were: a saw, a rule, a square.",
+    "why": "النقطتين مش بتيجي بين الفعل واللي بيكمّله. الصح: The tools were a saw, a rule, and a square."
+   }
+  ],
+  "trap": "أشهر غلطة: شرطة بتفتح ومش بتقفل، أو فاصلة عادية جنب الشرطة. لو فتحت بشرطة اقفل بشرطة.",
+  "pairs": [
+   {
+    "w": "The results — published in March, surprised the team.",
+    "r": "The results — published in March — surprised the team."
+   },
+   {
+    "w": "The results, published in March — surprised the team.",
+    "r": "The results — published in March — surprised the team."
+   }
+  ],
+  "qs": [
+   {
+    "q": "Delegates came from Alexandria, Egypt, Beirut, Lebanon, and Tunis, Tunisia.",
+    "a": "مش واضح: كل عنصر فيه فاصلة جواه. الحل فاصلة منقوطة بين العناصر — …Alexandria, Egypt; Beirut, Lebanon; and Tunis, Tunisia."
+   },
+   {
+    "q": "The kitchen needed: flour, butter, and time.",
+    "a": "غلط: النقطتين بعد فعل ناقص. لازم جملة كاملة قبلها — The kitchen needed three things: …"
+   }
+  ]
+ },
+ {
+  "ch": 4,
+  "block": "Block Two · Chapters 4–6",
+  "en": "The Apostrophe",
+  "ar": "الفاصلة العليا",
+  "idea": [
+   "الفاصلة العليا ليها شغلتين بس: الملكية، والاختصار اللي اتشال منه حرف.",
+   "فالسؤال قبل ما تحطها: بتاع مين، والملك واحد ولا كتير؟"
+  ],
+  "rule": "ملك واحد: ’s حتى لو الاسم منتهي بـ s (James’s essay). ملكين أو أكتر ومنتهيين بـ s: العلامة لوحدها (the students’ books). جمع عادي مش ملك: مفيش أي علامة (three dogs). والاختصار: it’s = it is، لكن its ملكية من غير علامة.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "the student’s book",
+    "why": "ملك واحد، فالعلامة ومعاها s."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "the students’ books",
+    "why": "ملكين كتير والكلمة أصلاً منتهية بـ s، فالعلامة لوحدها."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "The company raised it’s prices.",
+    "why": "it’s = it is، والجملة مش محتاجة فعل. الصح: its prices."
+   }
+  ],
+  "trap": "its من غير علامة معناها ملكية، ولو كتبت it’s يبقى كتبت it is. والفخ التاني في الأسماء المركبة: العلامة بتيجي في آخر الاسم كله.",
+  "pairs": [
+   {
+    "w": "Its cold today.",
+    "r": "It’s cold today."
+   },
+   {
+    "w": "my mother’s-in-law car",
+    "r": "my mother-in-law’s car"
+   }
+  ],
+  "qs": [
+   {
+    "q": "the children’s toys ولا the childrens’ toys؟",
+    "a": "الأول: children جمع شاذ مش منتهي بـ s، فبياخد ’s. ونفس الحكاية: the men’s room، women’s football."
+   },
+   {
+    "q": "The dog lost it’s collar.",
+    "a": "غلط: it’s = it is. الملكية من غير علامة — The dog lost its collar."
+   }
+  ]
+ },
+ {
+  "ch": 5,
+  "block": "Block Two · Chapters 4–6",
+  "en": "Verbs and Time",
+  "ar": "الأفعال والزمن",
+  "idea": [
+   "الزمن في الجملة بيمشي على علامة وقت واحدة، وكل فعل لازم يطيع العلامة دي.",
+   "ولو الزمن اتغير من غير علامة تشرح التغيير، يبقى ده الغلط اللي الامتحان بيدور عليه."
+  ],
+  "rule": "اقرا علامة الوقت الأول وبعدين راجع كل فعل عليها: in 1950 / last year: ماضي بسيط. by 1950 / by then: past perfect. since 1950 / for ten years / so far: present perfect. next year: مستقبل. وبعد have / has / had الفعل بياخد التصريف التالت.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "She opened the letter and read it twice.",
+    "why": "الزمن ثابت والفعلين على نفس العلامة."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "By 1866 the cable had reached America.",
+    "why": "by + سنة: past perfect، والفعل في تصريفه التالت."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "She opened the letter and reads it twice.",
+    "why": "الفعل التاني اتغير لزمن تاني من غير علامة. الصح: …and read it twice."
+   }
+  ],
+  "trap": "الغلط الأشهر مش في الزمن نفسه، لكن في تصريف الفعل بعد had: had went و had wrote. وبعد have / has / had لازم التصريف التالت. وحاجة مش غلط: الحقيقة الدائمة تفضل مضارع جوه جملة ماضية.",
+  "pairs": [
+   {
+    "w": "had went · had wrote · should of taken · use to start",
+    "r": "had gone · had written · should have taken · used to start"
+   }
+  ],
+  "qs": [
+   {
+    "q": "The study found that the soil is wet today.",
+    "a": "غلط: today علامة وقت بتشد الجملة للحاضر والـ found ماضي. الصح: …the soil was wet that day. لكن الحقيقة الدائمة تفضل مضارع — He explained that water boils at 100 degrees."
+   },
+   {
+    "q": "lie و lay: إيه الفرق؟",
+    "a": "lay بياخد مفعول (lay the book down)، و lie من غير مفعول (lie down). وماضي lie هو lay، ودي الفخ."
+   }
+  ]
+ },
+ {
+  "ch": 6,
+  "block": "Block Two · Chapters 4–6",
+  "en": "Subjects and Verbs",
+  "ar": "الفاعل والفعل",
+  "idea": [
+   "الفاعل هو الاسم اللي الفعل بيرجع له، وكل الكلام اللي بينهم بيتشال قبل ما تختار الفعل.",
+   "ولو عرفت الفاعل واحد ولا كتير، الفعل يبقى معاه؛ والمشكلة إن جمع الاسم ومفرد الفعل الاتنين بيخلصوا بـ s."
+  ],
+  "rule": "شيل كل عبارة تبدأ بـ of / in / on / with / from / by / for، وبعدين اقرا اللي فاضل: The list of items was. والفاعل هو اللي قبل الفعل. ولو الجملة بتبدأ بـ There أو Here الفاعل بيجي بعد الفعل، فاقرا من الآخر. ومع either…or / neither…nor / not only…but also الفعل بيتبع الاسم الأقرب له.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The list of items was pinned to the door.",
+    "why": "الفاعل list مش items، فالفعل مفرد."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "Neither the manager nor the clerks were informed.",
+    "why": "الأقرب للفعل clerks جمع، فالفعل جمع."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "The teacher, along with her students, were late.",
+    "why": "along with مش بتضيف فاعل. الفاعل teacher، فالفعل was."
+   }
+  ],
+  "trap": "الفخ الأشهر إن جمع الاسم ومفرد الفعل الاتنين بيخلصوا بـ s، فالشكل بيخدع. وكمان none / some / all / most بيتوقفوا على الاسم اللي بعدهم، و The number مفرد بينما A number of جمع.",
+  "pairs": [
+   {
+    "w": "There is three reasons.",
+    "r": "There are three reasons."
+   },
+   {
+    "w": "Each of the paintings are signed.",
+    "r": "Each of the paintings is signed."
+   }
+  ],
+  "qs": [
+   {
+    "q": "Under the shelf were three boxes.",
+    "a": "صح: الجملة مقلوبة، والفاعل الحقيقي three boxes بعد الفعل، فالفعل جمع were."
+   },
+   {
+    "q": "The number of applications have doubled.",
+    "a": "غلط: The number مفرد فالفعل has. لكن A number of applications have doubled صح، لأن a number of جمع."
+   }
+  ]
+ },
+ {
+  "ch": 7,
+  "block": "Block Three · Chapters 7–9",
+  "en": "Pronouns and Their Nouns",
+  "ar": "الضمائر والاسم اللي بترجع له",
+  "idea": [
+   "كل ضمير لازم يكون ليه اسم واحد بس بيشاور عليه، والضمير بياخد عدد الاسم ده.",
+   "ولو في اسمين ينفعوا، يبقى الجملة عندها مشكلة إشارة، والحل إنك ترجع الاسم."
+  ],
+  "rule": "اسم الجمع اللي بيعبّر عن جسم واحد (team, committee, government, family, jury, audience) مفرد في الأمريكي: it / its. و each, every, everyone, everybody, someone, nobody, either, neither, one مفرد دايماً، والفعل والضمير الاتنين مفرد. و both, few, many, several جمع. وبعد حرف الجر الضمير بيبقى في صيغة المفعول: between you and me.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The committee published its report.",
+    "why": "اللجنة جسم واحد، فالضمير مفرد its."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "My brother and I went early.",
+    "why": "الفاعل بياخد I مش me. شيل التاني واقرا: I went early."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG",
+    "en": "Between you and I, the plan has a flaw.",
+    "why": "بعد حرف الجر بينفع me بس. الصح: Between you and me."
+   }
+  ],
+  "trap": "each / every / everyone مفرد مرتين: الفعل مفرد والضمير مفرد كمان. والفخ التاني who / whom، وبيتحل بجملة صغيرة: he wrote: who، we studied him: whom.",
+  "pairs": [
+   {
+    "w": "Each of the students handed in their paper.",
+    "r": "Each of the students handed in his or her paper."
+   },
+   {
+    "w": "The person to who I spoke",
+    "r": "The person to whom I spoke"
+   }
+  ],
+  "qs": [
+   {
+    "q": "When Layla met Hana, she was carrying a bag.",
+    "a": "مشكلة إشارة: she ينفع لليلى وينفع لهنا. الحل ترجع الاسم — When Layla met Hana, Layla was carrying a bag."
+   },
+   {
+    "q": "The team and its coach ولا The team and their coach؟",
+    "a": "its: الفريق جسم واحد مفرد في الأمريكي، وده اللي الامتحانات التلاتة بتطلبه."
+   }
+  ]
+ },
+ {
+  "ch": 8,
+  "block": "Block Three · Chapters 7–9",
+  "en": "Modifiers in Place",
+  "ar": "الوصف في مكانه",
+  "idea": [
+   "أي عبارة في أول الجملة لازم اللي بعد الفاصلة يكون هو اللي بيعمل الحركة، وإلا العبارة بتبقى معلقة.",
+   "وأي وصف لازم يلزق في الاسم اللي بيوصفه، والكلمة زي only بتحكم على اللي بعديها."
+  ],
+  "rule": "اقرا العبارة الأولى واسأل: مين اللي عملها؟ الاسم اللي بعد الفاصلة لازم يكون الجواب. ولما الوصف يبقى في النص، لزّقه بالاسم اللي بيوصفه. و only / almost / just / nearly بتتحط قبل الكلمة اللي بتحددها. وبعد أفعال الحواس والربط (taste, feel, seem, look, sound, smell, become) صفة مش ظرف.",
+  "ex": [
+   {
+    "k": "no",
+    "tag": "DANGLING",
+    "en": "Walking to school, the rain soaked us.",
+    "why": "المطر مش هو اللي ماشي. الحل: Walking to school, we were soaked by the rain."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "Having finished the report, she cancelled the meeting.",
+    "why": "she هي اللي خلصت التقرير، فهي اللي بعد الفاصلة."
+   },
+   {
+    "k": "no",
+    "tag": "MISPLACED",
+    "en": "She served cake to the children on paper plates.",
+    "why": "الوصف لزق في الأطفال مش في الكيك. الحل: She served cake on paper plates to the children."
+   }
+  ],
+  "trap": "بعد الفعل الرابط صفة مش ظرف — The soup tastes good مش well. لكن well صفة لما معناها بصحة (She is well again)، و feel badly معناها حسّ اللمس ضعيف مش زعلان.",
+  "pairs": [
+   {
+    "w": "The plan sounds reasonably.",
+    "r": "The plan sounds reasonable."
+   },
+   {
+    "w": "He plays the violin good.",
+    "r": "He plays the violin well."
+   }
+  ],
+  "qs": [
+   {
+    "q": "The manager only approved the plan.",
+    "a": "المعنى: ما عملش حاجة غير إنه وافق. ولو only قبل the manager يبقى محدش تاني وافق. only بتحكم على اللي بعديها."
+   },
+   {
+    "q": "He bought a car from a dealer with a broken engine.",
+    "a": "الوصف لزق في التاجر. الحل: He bought a car with a broken engine from a dealer."
+   }
+  ]
+ },
+ {
+  "ch": 9,
+  "block": "Block Three · Chapters 7–9",
+  "en": "Parallel and Compared",
+  "ar": "التوازي والمقارنة",
+  "idea": [
+   "شكل أول عنصر في القائمة هو القالب، والباقي بياخد نفس الشكل: اسم مع اسم، و-ing مع -ing.",
+   "وفي المقارنة لازم تقارن حاجة بحاجة زيها، مش حاجة بمدينة."
+  ],
+  "rule": "أول عنصر في القائمة بيحدد الشكل. والثنائيات (not only…but also، both…and، either…or، neither…nor، not…but، as…as) لازم نصّينها بنفس الشكل. وفي المقارنة that / those أو الملكية بتقف مكان الاسم المتكرر. و fewer مع اللي بيتعد، less مع اللي بيتقاس. و between لاتنين، among لأكتر. و like + اسم، as + جملة.",
+  "ex": [
+   {
+    "k": "no",
+    "tag": "NOT PARALLEL",
+    "en": "She likes hiking, swimming, and to ride.",
+    "why": "أول عنصرين -ing والتالت مصدر. الحل: …hiking, swimming, and riding."
+   },
+   {
+    "k": "no",
+    "tag": "NOT LIKE FOR LIKE",
+    "en": "The weather in Cairo is hotter than Alexandria.",
+    "why": "الجو اتقارن بمدينة. الحل: …hotter than that of Alexandria."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "He is not only a teacher but also a writer.",
+    "why": "اسم بعد not only واسم بعد but also، فالثنائية سليمة."
+   }
+  ],
+  "trap": "أشهر فخ في المقارنة: حاجة أكبر من نفسها — Cairo is larger than any city in Egypt لازم any other city. والفخ التاني prefer: بتاخد to مش than.",
+  "pairs": [
+   {
+    "w": "The prices here are lower than the shops.",
+    "r": "The prices here are lower than those of the shops."
+   },
+   {
+    "w": "Cairo is larger than any city in Egypt.",
+    "r": "Cairo is larger than any other city in Egypt."
+   }
+  ],
+  "qs": [
+   {
+    "q": "The job needs patience, accuracy, and you must be careful.",
+    "a": "مش متوازي: اسمين وبعدهم جملة. الحل: …patience, accuracy, and care."
+   },
+   {
+    "q": "fewer time ولا less time؟",
+    "a": "less: الوقت بيتقاس مش بيتعد. لكن fewer mistakes صح لأن الأخطاء بتتعد."
+   }
+  ]
+ },
+ {
+  "ch": 10,
+  "block": "Block Four · Chapters 10–12",
+  "en": "Diction and Idiom",
+  "ar": "الكلمة الصح وحرف الجر الصح",
+  "idea": [
+   "في الكلمات اللي بتتشابه في الصوت، الجملة هي اللي بتحدد الكلمة، وحرف الجر بيمشي مع الكلمة نفسها.",
+   "فالطريقة: اقرا الكلمة جوه الجملة الأول، وبعدين قول العبارة بصوت عالي: depend on، capable of."
+  ],
+  "rule": "affect فعل و effect اسم. accept يستقبل و except يستثني. than للمقارنة و then للترتيب. its ملكية و it’s = it is. وكل كلمة ليها حرف جر ثابت: depend on، capable of، prohibited from، object to، responsible for، convinced of، composed of، interested in، comply with، similar to، worried about، afraid of. و different from، superior to، prefer X to Y. و number للي بيتعد، amount للي بيتقاس.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The rain affected the crop.",
+    "why": "فعل: المطر أثّر. ولو اسم يبقى had an effect on the crop."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "She is capable of finishing today.",
+    "why": "capable بتاخد of، مش to."
+   },
+   {
+    "k": "no",
+    "tag": "WRONG PARTNER",
+    "en": "The report is different than the draft.",
+    "why": "different بتاخد from. الصح: different from the draft."
+   }
+  ],
+  "trap": "الفخ الأشهر prefer … than: prefer بتاخد to (prefer walking to driving)، ولو عايز than يبقى would rather walk than drive. والفخ التاني amount of visitors غلط، لأن الزوار بيتعدوا: a large number of visitors.",
+  "pairs": [
+   {
+    "w": "prefer to walk than drive",
+    "r": "prefer walking to driving · would rather walk than drive"
+   },
+   {
+    "w": "a large amount of visitors",
+    "r": "a large number of visitors"
+   }
+  ],
+  "qs": [
+   {
+    "q": "Its late, and the dog lost it’s collar.",
+    "a": "الاتنين مقلوبين: It’s late (it is)، و the dog lost its collar (ملكية)."
+   },
+   {
+    "q": "superior than ولا superior to؟",
+    "a": "to: superior to، inferior to، prior to — التلاتة بياخدوا to مش than."
+   }
+  ]
+ },
+ {
+  "ch": 11,
+  "block": "Block Four · Chapters 10–12",
+  "en": "Concision and Style",
+  "ar": "الاختصار والأسلوب",
+  "idea": [
+   "لما اختيارين يقولوا نفس الحاجة، الأقصر بيكسب؛ ولما الأقصر يشيل معلومة، الأطول بيكسب.",
+   "والقاعدة دي بتحل معظم أسئلة الاختصار لوحدها."
+  ],
+  "rule": "اشيل التكرار (return back: return، past history: history، each and every: every) واشيل المقدمات الفاضية (due to the fact that: because، in order to: to، at this point in time: now، has the ability to: can). وحطّ اللي بيعمل الحركة في الأول: The letter was written by the mayor: The mayor wrote the letter.",
+  "ex": [
+   {
+    "k": "no",
+    "tag": "WIND-UP",
+    "en": "The delay happened due to the fact that the road was closed.",
+    "why": "مقدمة فاضية بكلمة واحدة. الحل: The delay happened because the road was closed."
+   },
+   {
+    "k": "no",
+    "tag": "WORDY",
+    "en": "The manager made a decision to postpone the meeting.",
+    "why": "فعل مخفي جوه اسم. الحل: The manager postponed the meeting."
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The board decided.",
+    "why": "اللي عمل الحركة في الأول، وفعل واحد، ومفيش كلام زايد."
+   }
+  ],
+  "trap": "مش كل كلمة قصيرة صح: لو الاختصار شال معلومة، الاختيار الأطول هو الصح. والاختصار مش معناه تقطع جملة لسه محتاجة جزء منها.",
+  "pairs": [
+   {
+    "w": "return back · past history · each and every · combine together",
+    "r": "return · history · every · combine"
+   },
+   {
+    "w": "has the ability to",
+    "r": "can"
+   }
+  ],
+  "qs": [
+   {
+    "q": "There is a need for further study of the problem.",
+    "a": "أقصر وأوضح: The problem needs further study."
+   },
+   {
+    "q": "The bridge was built in 1890.",
+    "a": "دي مش طويلة ولا فيها تكرار، ومفيش فاعل معروف، فمفيش داعي تغيّرها. الاختصار مش لعبة."
+   }
+  ]
+ },
+ {
+  "ch": 12,
+  "block": "Block Four · Chapters 10–12",
+  "en": "Transitions and Order",
+  "ar": "الروابط والترتيب",
+  "idea": [
+   "سؤال الرابط مش عن الكلمة اللي صوتها أحلى، لكن عن اللي الجملة التانية بتعمله في الأولى.",
+   "سمّي العلاقة الأول، وبعدها الكلمة بتختار نفسها."
+  ],
+  "rule": "التضاد: however / nevertheless / on the other hand. السبب والنتيجة: therefore / as a result / consequently. المثال: for example / for instance. الإضافة: moreover / in addition. التنازل: although / even so. الترتيب: first / next / meanwhile / finally. however بتلف، و therefore بتتبع، و for example بتثبت.",
+  "ex": [
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The road was closed; therefore, the bus took longer.",
+    "why": "سبب ثم نتيجة، والفاصلة المنقوطة قبلها والفاصلة بعدها."
+   },
+   {
+    "k": "no",
+    "tag": "COMMA SPLICE",
+    "en": "The road was closed, however the bus took longer.",
+    "why": "however ظرف مش رابط، فالفاصلة لوحدها غلط. الصح: …closed; however, …"
+   },
+   {
+    "k": "ok",
+    "tag": "CORRECT",
+    "en": "The results were poor. For example, half the class failed the first test.",
+    "why": "الجملة التانية بتدي حالة تثبت اللي قبلها، فـ for example."
+   }
+  ],
+  "trap": "however و therefore مش بيتبدلوا، والاتنين مش روابط. وترتيب الفقرة مش تفضيل: الزمن مينفعش يتعكس، والعام قبل التفصيل، والادعاء قبل الدليل، والسبب قبل النتيجة.",
+  "pairs": [
+   {
+    "w": "The road was closed, however the bus took longer.",
+    "r": "The road was closed; however, the bus took longer."
+   },
+   {
+    "w": "The road was closed, therefore the bus took longer.",
+    "r": "The road was closed; therefore, the bus took longer."
+   }
+  ],
+  "qs": [
+   {
+    "q": "The company lost money. ______ , it opened two new branches.",
+    "a": "however: الجملة التانية عكس اتجاه الأولى. therefore تبقى غلط لأنها نتيجة مش عكس."
+   },
+   {
+    "q": "«العام قبل التفصيل» معناها إيه في ترتيب الفقرة؟",
+    "a": "لو الفقرة بتتكلم عن فكرة عامة وبعدين تفاصيلها، الجملة العامة بتيجي الأول. عكسها بيخلي الفقرة تتقرا بالمقلوب."
+   }
+  ]
+ }
+]

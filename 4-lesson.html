@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngLine · الدرس</title><link rel="stylesheet" href="app.css"><style>
+.wrap{padding:0 18px;display:grid;gap:10px}
+.stepnum{display:flex;align-items:center;gap:8px;margin-top:4px}
+.stepnum b{width:20px;height:20px;border-radius:50%;background:rgba(247,193,38,.16);border:1px solid rgba(247,193,38,.5);color:var(--yellow);font:700 10px/18px var(--sp);text-align:center}
+.stepnum span{font:700 11px/1 var(--ar);color:var(--yellow)}
+.src{font:400 9.5px/1.7 var(--ar);color:#8E7BA8;padding:4px 2px 10px}
+</style></head><body>
+<div class="bar"><a class="back" href="chapters.html">→</a><div class="tt" id="tt">…</div><div class="pill g" style="margin-inline-start:auto">الدرس</div></div>
+<div class="pad" style="padding-top:4px"><div class="kick">الشرح المبسط</div><div class="h2" style="margin-top:6px" id="h2">…</div></div>
+<div class="wrap" id="body" style="padding-top:12px"></div>
+<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a href="chapters.html"><b>▤</b>الدروس</a><a class="on"><b>◎</b>الدرس</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
+<script>
+const P=new URLSearchParams(location.search);const n=P.get('ch')||'1';
+if(P.get('flat'))document.head.insertAdjacentHTML('beforeend','<style>body{padding-bottom:0}.nav{position:static;transform:none;left:auto;width:100%;max-width:390px}</style>');
+const bdi=t=>String(t);
+const lines=t=>String(t).split(/\.\s+/).map((x,i,a)=>x+(i<a.length-1?'.':'')).map(x=>'<span style="display:block;margin-bottom:6px">'+x+'</span>').join('');
+fetch('lessons.json').then(r=>r.json()).then(list=>{
+  const L=list.find(x=>String(x.ch)===String(n));
+  if(!L){document.getElementById('body').innerHTML='<div class="tip"><p>الدرس مش موجود.</p></div>';return;}
+  document.title='Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en;
+  document.getElementById('tt').innerHTML=L.en+'<s>'+L.block+' · Chapter '+String(L.ch).padStart(2,'0')+'</s>';
+  document.getElementById('h2').textContent=L.ar;
+  const step=(i,t)=>'<div class="stepnum"><b>'+i+'</b><span>'+t+'</span></div>';
+  let h='';
+  h+=step(1,'الفكرة')+'<div class="paper">'+L.idea.map(x=>'<div class="pb">'+bdi(x)+'</div>').join('')+'</div>';
+  h+=step(2,'القاعدة')+'<div class="rule"><div class="rh">RULE</div><p>'+lines(L.rule)+'</p></div>';
+  h+=step(3,'تلات أمثلة')+L.ex.map(e=>'<div class="ex '+e.k+'"><div class="tag">'+e.tag+'</div><div class="en">'+e.en+'</div><div class="why">'+bdi(e.why)+'</div></div>').join('');
+  h+=step(4,'الفخ')+'<div class="tip"><div class="th">الفخ اللي الطالب بيقع فيه</div><p>'+lines(L.trap)+'</p>'+
+     L.pairs.map(p=>'<p style="direction:ltr;text-align:left;font-family:var(--en);font-size:11.5px;color:#F4ECFB;margin-top:8px">'+p.w+'<br>→ '+p.r+'</p>').join('')+'</div>';
+  h+=step(5,'اختبر نفسك')+L.qs.map((q,i)=>'<div class="q"><div style="font:700 11px/1 var(--ar);color:var(--yellow)">سؤال '+(i+1)+'</div><div class="en">'+q.q+'</div><div class="ans">'+bdi(q.a)+'</div></div>').join('');
+  h+='<div class="src">المصدر: Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en+' من كتاب EngLine Grammar، والأمثلة والاختبارات من نص الفصل نفسه.</div>';
+  document.getElementById('body').innerHTML=h;
+});
+</script>
+</body></html>

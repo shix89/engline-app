@@ -29,15 +29,18 @@ const VIDS={
  1:[{id:'UvKuPPj5-TE',t:'Run-on Sentence'}],
  2:[{id:'oBDtAkJclqU',t:'complex and the comma'},{id:'EP9Qh9CdWqk',t:'FANBOYS'}],
  5:[{id:'EYEdwIER85g',t:'Present Simple'},{id:'l8sVMaKW4gg',t:"I didn't went"}],
- 10:[{id:'3S3gOunitgM',t:'eight confusable words'}]
+ 10:[{id:'3S3gOunitgM',t:'eight confusable words'}],
+ 13:[{id:'wD4L8Pd1Occ',t:'The Eight Parts of Speech'}],
+ 14:[{id:'b6jmBNb4ZGU',t:'Simple, Compound and Complex Sentences'}]
 };
 const bdi=t=>String(t);
 const lines=t=>String(t).split(/\.\s+/).map((x,i,a)=>x+(i<a.length-1?'.':'')).map(x=>'<span style="display:block;margin-bottom:6px">'+x+'</span>').join('');
 fetch('lessons.json').then(r=>r.json()).then(list=>{
   const L=list.find(x=>String(x.ch)===String(n));
   if(!L){document.getElementById('body').innerHTML='<div class="tip"><p>الدرس مش موجود.</p></div>';return;}
-  document.title='Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en;
-  document.getElementById('tt').innerHTML=L.en+'<s>'+L.block+' · Chapter '+String(L.ch).padStart(2,'0')+'</s>';
+  const extra=Number(L.ch)>12;
+  document.title=(extra?L.en+' · '+L.block:'Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en);
+  document.getElementById('tt').innerHTML=L.en+'<s>'+(extra?L.block+' · الأساسيات'+(L.no?' · '+L.no:''):L.block+' · Chapter '+String(L.ch).padStart(2,'0'))+'</s>';
   document.getElementById('h2').textContent=L.ar;
   const step=(i,t)=>'<div class="stepnum"><b>'+i+'</b><span>'+t+'</span></div>';
   let h='';
@@ -53,7 +56,9 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   h+=step(4,'الفخ')+'<div class="tip"><div class="th">الفخ اللي الطالب بيقع فيه</div><p>'+lines(L.trap)+'</p>'+
      L.pairs.map(p=>'<p style="direction:ltr;text-align:left;font-family:var(--en);font-size:11.5px;color:#F4ECFB;margin-top:8px">'+p.w+'<br>→ '+p.r+'</p>').join('')+'</div>';
   h+=step(5,'اختبر نفسك')+L.qs.map((q,i)=>'<div class="q"><div style="font:700 11px/1 var(--ar);color:var(--yellow)">سؤال '+(i+1)+'</div><div class="en">'+q.q+'</div><div class="ans">'+bdi(q.a)+'</div></div>').join('');
-  h+='<div class="src">المصدر: Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en+' من كتاب EngLine Grammar، والأمثلة والاختبارات من نص الفصل نفسه.</div>';
+  h+=String(L.ch)>'12'
+   ? '<div class="src">درس على القناة · الشرح والأمثلة والاختبارات مكتوبين ليك هنا، مش صور من الكتاب.</div>'
+   : '<div class="src">المصدر: Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en+' من كتاب EngLine Grammar، والأمثلة والاختبارات من نص الفصل نفسه.</div>';
   document.getElementById('body').innerHTML=h;
   const vp=document.getElementById('vplay');
   if(vp){

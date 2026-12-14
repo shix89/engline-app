@@ -32,7 +32,7 @@ img{max-width:100%;display:block}
 @media(max-width:639px){.hd nav a.opt{display:none}}
 
 /* hero */
-.hero{padding:34px 0 10px;position:relative}
+.hero{padding-block:34px 10px;position:relative}
 .eyebrow{font-family:var(--en);font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--yellow);font-weight:600;margin:0 0 12px}
 h1{font-family:var(--ar);font-size:clamp(26px,7.2vw,34px);line-height:1.34;font-weight:800;margin:0 0 14px;letter-spacing:-.2px;overflow-wrap:anywhere}
 h1 .lat{font-family:var(--sp);letter-spacing:.4px}

@@ -64,7 +64,7 @@ main.detail{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .sub{color:var(--grey);font-size:14px;margin:0 0 18px}
 .eyebrow{
   font-family:var(--en);font-size:11px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--rust);font-weight:700;margin:0 0 6px;
+  color:var(--rust);font-weight:700;margin:0 0 6px;direction:ltr;text-align:left;
 }
 
 /* ---------- cards ---------- */
@@ -159,13 +159,13 @@ main.detail{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
   display:block;text-align:center;font-size:12px;color:var(--grey);margin:-6px 0 4px;
   text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px;line-height:24px;
 }
-.lesson-title{font-size:20px;font-weight:800;line-height:1.4;margin:0 0 2px}
+.lesson-title{font-size:20px;font-weight:800;line-height:1.4;margin:0 0 2px;direction:ltr;text-align:left}
 .lesson-en{
-  font-family:var(--en);font-size:12.5px;color:var(--grey);direction:ltr;text-align:right;
+  font-family:var(--en);font-size:12.5px;color:var(--grey);direction:ltr;text-align:left;
   margin:0 0 14px;
 }
 .sec-t{
-  display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;direction:ltr;text-align:left;font-size:13px;font-weight:800;
   letter-spacing:.2px;margin:22px 0 10px;color:var(--navy);
 }
 .sec-t:before{content:"";width:4px;height:16px;border-radius:2px;background:var(--rust)}
@@ -12271,7 +12271,7 @@ function viewChooseSec2(){
   var bac=gradeOf('sec2'), nat=gradeOf('sec2n');
   var h='';
   h+=detailHead('Secondary 2');
-  h+='<h1 class="h1">Secondary 2</h1>';
+  h+='<h1 class="h1" dir="ltr" style="text-align:left">Secondary 2</h1>';
   h+='<p class="sub">تانية ثانوي فيها نظامين. اختار النظام اللي الطالب بيدرسه، وكل واحد فيه وحداته وقواعده وكتابه لوحده.</p>';
   h+='<div class="grid g2">';
   h+='<button class="gcard" data-variant="bac">'
@@ -12298,8 +12298,8 @@ function viewGrade(gid,v){
   var tag=(gid==='sec2'&&v==='bac')?'Baccalaureate':((gid==='sec2'&&v==='nat')?'National':'');
   var h='';
   h+=detailHead('Grades'+(tag?' · '+tag:''));
-  h+='<h1 class="h1" dir="ltr" style="text-align:right">'+esc(n.en)+(tag?' · '+esc(tag):'')+'</h1>';
-  h+='<p class="sub" dir="ltr" style="text-align:right">'+esc(n.en)+' · '+gradeUnits(g)+' '+unitWord(gradeUnits(g))+(g.terms.length>1?' across both terms':'')+'</p>';
+  h+='<h1 class="h1" dir="ltr" style="text-align:left">'+esc(n.en)+(tag?' · '+esc(tag):'')+'</h1>';
+  h+='<p class="sub" dir="ltr" style="text-align:left">'+esc(n.en)+' · '+gradeUnits(g)+' '+unitWord(gradeUnits(g))+(g.terms.length>1?' across both terms':'')+'</p>';
   h+='<div class="grid g2">';
   g.terms.forEach(function(tm,i){
     var t=i+1, bk=bookOf(real,t);
@@ -12337,8 +12337,8 @@ function viewTerm(gid,t){
   var h='';
   var vt=variantTag(gid);
   h+=detailHead(n.en+' · '+termName(t)+(variantTagEn(gid)?' · '+variantTagEn(gid):''));
-  h+='<h1 class="h1" dir="ltr" style="text-align:right">'+esc(n.en)+'</h1>';
-  h+='<p class="sub" dir="ltr" style="text-align:right">'+termName(t)+' · '+tm.units.length+' '+unitWord(tm.units.length)+'</p>';
+  h+='<h1 class="h1" dir="ltr" style="text-align:left">'+esc(n.en)+'</h1>';
+  h+='<p class="sub" dir="ltr" style="text-align:left">'+termName(t)+' · '+tm.units.length+' '+unitWord(tm.units.length)+'</p>';
   h+=bookCard(gid,t);
   h+='<div class="empty"><b>الدروس لسه بتتجهز</b><p>الوحدات بترتيبها وقواعدها تحت، وأول ما ينزل درس هيتفتح من هنا.</p></div>';
   h+='<div class="grid">';
@@ -12366,14 +12366,14 @@ function viewUnit(gid,t,n){
   var vt=variantTag(gid);
   h+=detailHead('Unit '+u.n+' · '+gn.ar+(vt?' · '+vt:''));
   h+='<p class="eyebrow">'+termName(t)+' · '+esc(gn.en)+(variantTagEn(gid)?' · '+variantTagEn(gid):'')+'</p>';
-  h+='<h2 class="lesson-title" dir="ltr" style="text-align:right">'+esc(u.title)+'</h2>';
+  h+='<h2 class="lesson-title" dir="ltr" style="text-align:left">'+esc(u.title)+'</h2>';
   h+='<p class="lesson-en" dir="ltr">Unit '+esc(u.n)+'</p>';
 
   var v=VIDEO[key];
   var vHtml='';
   if(v){
     vHtml+='<div class="sec-t">Video lesson</div>';
-    vHtml+='<h3 class="lesson-title" dir="ltr" style="font-size:18px;margin:0 0 2px;text-align:right">'+esc(v.en)+'</h3>';
+    vHtml+='<h3 class="lesson-title" dir="ltr" style="font-size:18px;margin:0 0 2px;text-align:left">'+esc(v.en)+'</h3>';
     vHtml+='<a class="video vposter" style="margin-top:10px" href="https://www.youtube.com/watch?v='+v.vid+'" target="_blank" rel="noopener" aria-label="شغّل درس الفيديو على يوتيوب">'
       +'<img src="https://i.ytimg.com/vi/'+v.vid+'/maxresdefault.jpg" alt="'+esc(v.en)+'" loading="lazy">'
       +'<span class="vplay"><i>'+SVG_PLAY_BIG+'</i></span>'
@@ -12553,7 +12553,7 @@ function viewLesson(id){
   h+='<div class="detail-head"><button class="back" id="backLink" aria-label="رجوع">'+SVG_BACK+'</button><span class="dh-t">Lesson '+l.n+' · '+esc(l.dur)+'</span></div>';
   h+='<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/'+l.vid+'?rel=0&modestbranding=1" title="'+esc(l.en)+'" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';
   h+='<a class="vlink" href="https://www.youtube.com/watch?v='+l.vid+'" target="_blank" rel="noopener">لو الفيديو ما فتحش هنا، شوفه على يوتيوب</a>';
-  h+='<h2 class="lesson-title" dir="ltr" style="text-align:right">'+esc(l.en)+'</h2>';
+  h+='<h2 class="lesson-title" dir="ltr" style="text-align:left">'+esc(l.en)+'</h2>';
   h+=bookMatHtml(l.id);
   h+='<div class="sec-t">Summary</div>';
   h+='<div class="card"><div class="summary">';

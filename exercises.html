@@ -54,6 +54,19 @@
 .gcard .ct em{display:block;font:400 9px/1.2 var(--ar);color:var(--muted);font-style:normal;margin-top:3px}
 .done{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
 .miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
+.tbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:9px;background:rgba(43,26,62,.96);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:10px;backdrop-filter:blur(8px)}
+.tbar .tl{font:700 10px/1.2 var(--ar);color:var(--muted)}
+.tbar b{font:700 16px/1 var(--sp);color:var(--yellow);letter-spacing:.5px;min-width:44px;text-align:center}
+.tbar .tp{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.tbar .tp i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .3s linear}
+.tbar.low{border-color:rgba(255,90,90,.55)}
+.tbar.low b{color:#FF9A9A}
+.tbar.low .tp i{background:#FF7A7A}
+.tout{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:14px;margin-top:10px}
+.tout .th{font:700 12px/1 var(--ar);color:#FF9A9A}
+.tout p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:8px}
+.sum{background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-top:8px}
+.sum .sv{font:700 38px/1 var(--sp);color:var(--yellow);margin:10px 0 6px}
 </style></head><body>
 <div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">التمارين<s>كل تمارين الكتاب</s></div></div>
 <div class="pad" id="app"><p class="tiny">بيحمّل…</p></div>
@@ -75,6 +88,72 @@ function gkey(){ var g=Q.get('g')||'fin';
   return 'fin:1'; }
 function ik(k,n){ return k+':'+n; }
 function mark(k,n,ok,pick){ var p=prog(); p[ik(k,n)]={ok:ok?1:0,pick:pick,t:Date.now()}; saveProg(p); }
+/* الوقت: ٦٠ ثانية للسؤال في التدريبات الفردية، والوقت الكامل في الامتحانات.
+   دقايق كل امتحان مكتوبة في الكتاب جنب عنوانه. */
+var MINS={1:21,2:16,3:27,4:21,5:16,6:29,7:21,8:19,9:27,10:21};
+var FINMINS=44;
+var EKEY='engline_exam_v1', PTIME=60;
+function fmt(s){ s=Math.max(0,Math.round(s)); var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+function minsFor(){ var g=Q.get('g'); if(g==='ex') return MINS[+Q.get('e')||1]||21; if(g==='fin') return FINMINS; return 0; }
+function exState(){ try{ return JSON.parse(localStorage.getItem(EKEY)||'{}')||{}; }catch(e){ return {}; } }
+function exSave(o){ try{ localStorage.setItem(EKEY,JSON.stringify(o)); }catch(e){} }
+function examStart(k){ var o=exState(); if(!o[k]||!o[k].s){ o[k]={s:Date.now()}; exSave(o); } return o[k].s; }
+function examDone(k){ var o=exState(); return !!(o[k]&&o[k].f); }
+function examFinish(k){ var o=exState(); o[k]=o[k]||{}; o[k].f=1; exSave(o); }
+function examReset(k){ var o=exState(); delete o[k]; exSave(o); }
+function stopT(){ if(window.__t){ clearInterval(window.__t); window.__t=null; } }
+function startP(grp,n){
+  var end=Date.now()+PTIME*1000, tm=document.getElementById('tm'), tp=document.getElementById('tp'), bar=document.getElementById('tbar');
+  stopT();
+  window.__t=setInterval(function(){
+    var l=Math.max(0,(end-Date.now())/1000);
+    if(tm) tm.textContent=fmt(l);
+    if(tp) tp.style.width=(l/PTIME*100)+'%';
+    if(bar&&l<=10) bar.classList.add('low');
+    if(l<=0){ stopT(); timeUp(grp,n); }
+  },250);
+}
+function timeUp(grp,n){
+  var fb=document.getElementById('fb');
+  if(fb) fb.innerHTML='<div class="tout"><div class="th">الوقت خلص · ٦٠ ثانية</div><p>السؤال اتقفل وبنمشي للي بعده. تقدر ترجع له من «السابق» وتحله براحتك.</p></div>';
+  var G=getGroup();
+  setTimeout(function(){
+    if(n<grp.items.length) location.href=G.base+'&n='+(n+1);
+    else location.href=G.base;
+  },1800);
+}
+function startE(total){
+  var k=gkey(), start=examStart(k), end=start+total*60000;
+  var tm=document.getElementById('tm'), tp=document.getElementById('tp'), bar=document.getElementById('tbar');
+  function tick(){
+    var l=Math.max(0,(end-Date.now())/1000);
+    if(tm) tm.textContent=fmt(l);
+    if(tp) tp.style.width=(l/(total*60)*100)+'%';
+    if(bar&&l<=60) bar.classList.add('low');
+    if(l<=0){ stopT(); finish(true); }
+  }
+  stopT(); tick(); window.__t=setInterval(tick,500);
+}
+function finish(byTime){
+  var k=gkey(), total=minsFor(), o=exState(), st=(o[k]&&o[k].s)||Date.now();
+  var el=Math.round((Date.now()-st)/1000);
+  examFinish(k); stopT();
+  var G=getGroup();
+  location.href=G.base+'&done=1&el='+el+(byTime?'&out=1':'');
+}
+function summary(){
+  var G=getGroup(), grp=G.grp, total=minsFor(), el=+Q.get('el')||0, out=Q.get('out');
+  var p=prog(), gk=gkey(), dn=0, ok=0;
+  grp.items.forEach(function(it){ var st=p[ik(gk,it.n)]; if(st){ dn++; if(st.ok) ok++; } });
+  var h='<div class="kick" style="margin:6px 0 4px"><a href="exercises.html" style="color:var(--yellow)">التمارين</a> · '+G.name+'</div>';
+  h+='<div class="sum"><div class="pt">'+(out?'الوقت خلص':'خلصت الامتحان')+'</div><div class="sv">'+fmt(el)+'</div><div class="ps">الوقت اللي خدته · من أصل '+total+' دقيقة</div></div>';
+  h+='<div class="pbar" style="margin-top:16px"><i style="width:'+(grp.items.length?Math.round(dn*100/grp.items.length):0)+'%"></i></div>';
+  h+='<div class="pline"><b>'+dn+'</b> من '+grp.items.length+' سؤال محلول'+(dn?' · '+ok+' صح':'')+'</div>';
+  h+='<div class="prow2"><a class="go" href="'+G.base+'&n=1">راجع الأسئلة</a><button class="rst" onclick="again()">امتحان جديد</button></div>';
+  h+='<p class="tiny">الامتحان الجديد بيبدأ الوقت من أوله. المراجعة من غير وقت.</p>';
+  return h;
+}
+function again(){ var G=getGroup(); examReset(gkey()); location.href=G.base+'&n=1'; }
 function solved(){ var p=prog(), c={ch:0,rv:0,fin:0,ex:0};
   Object.keys(p).forEach(function(k){ var t=k.split(':')[0]; if(c[t]!==undefined) c[t]++; });
   return c; }
@@ -134,8 +213,8 @@ function list(kind){
     var label, sub;
     if(kind==='ch'){label='فصل '+g.ch; sub=g.title;}
     else if(kind==='rv'){label=g.title; sub=g.span;}
-    else if(kind==='ex'){label='امتحان '+g.n; sub=g.shape+' shape';}
-    else {label='الامتحان النهائي'; sub=g.items.length+' سؤال · مقالتين وأسئلة منفردة';}
+    else if(kind==='ex'){label='امتحان '+g.n; sub=g.shape+' shape · '+MINS[g.n]+' دقيقة';}
+    else {label='الامتحان النهائي'; sub=g.items.length+' سؤال · '+FINMINS+' دقيقة';}
     var gk=(kind==='ch'?'ch:'+g.ch:kind==='rv'?'rv:'+g.n:kind==='ex'?'ex:'+g.n:'fin:1');
     var p2=prog(), dn=0; g.items.forEach(function(it){ if(p2[ik(gk,it.n)]) dn++; });
     var nextU='n=1'; for(var q=0;q<g.items.length;q++){ if(!p2[ik(gk,g.items[q].n)]){ nextU='n='+g.items[q].n; break; } }
@@ -158,7 +237,12 @@ function item(){
   if(!it){location.href=G.base+'&n=1';return '';}
   document.getElementById('tt').innerHTML=G.name+'<s>'+G.sub+'</s>';
   var pv0=prog(), st=pv0[ik(gkey(),n)];
-  var h='<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+(st?'<span class="chip">'+(st.ok?'جاوبت صح':'جاوبت غلط')+'</span>':'')+
+  var isExam=(Q.get('g')==='ex'||Q.get('g')==='fin'), total=minsFor(), exF=isExam&&examDone(gkey());
+  var tbar='';
+  if(isExam && !exF) tbar='<div class="tbar" id="tbar"><span class="tl">فاضل من '+total+' دقيقة</span><b id="tm">--:--</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
+  else if(isExam && exF) tbar='<div class="tbar" id="tbar"><span class="tl">الامتحان خلص · مراجعة من غير وقت</span><b id="tm">✓</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
+  else if(!st) tbar='<div class="tbar" id="tbar"><span class="tl">وقت السؤال</span><b id="tm">1:00</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
+  var h=tbar+'<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+(st?'<span class="chip">'+(st.ok?'جاوبت صح':'جاوبت غلط')+'</span>':'')+
         (it.diff?'<span class="chip d">'+it.diff+'</span>':'')+
         (it.set?'<span class="chip set">'+SETS[it.set]+'</span>':'')+'</div>';
   var pv = it.passage || grp.passage;
@@ -167,10 +251,15 @@ function item(){
   }
   h+='<div class="stem">'+rich(it.stem)+'</div>';
   h+='<div id="opts"></div><div id="fb"></div>';
-  h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
-     '<button class="ghost" onclick="reveal()">شوف الحل</button>'+
-     '<a class="main" href="'+G.base+'&n='+Math.min(grp.items.length,n+1)+'">التالي</a></div>';
-  setTimeout(function(){ render(it,grp); var st2=prog()[ik(gkey(),n)]; if(st2){ setTimeout(function(){ answer(it,grp,st2.pick,null,true); },30); } },0);
+  if(isExam){
+    h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
+       (n>=grp.items.length?'<button class="main" onclick="finish()">خلّصت</button>':'<a class="main" href="'+G.base+'&n='+(n+1)+'">التالي</a>')+'</div>';
+  } else {
+    h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
+       '<button class="ghost" onclick="reveal()">شوف الحل</button>'+
+       '<a class="main" href="'+G.base+'&n='+Math.min(grp.items.length,n+1)+'">التالي</a></div>';
+  }
+  setTimeout(function(){ render(it,grp); if(isExam&&!exF) startE(total); var st2=prog()[ik(gkey(),n)]; if(st2){ setTimeout(function(){ answer(it,grp,st2.pick,null,true); },30); } else if(!isExam){ startP(grp,n); } },0);
   return h;
 }
 
@@ -188,6 +277,7 @@ function render(it,grp){
 }
 
 function answer(it,grp,pick,btn,restore){
+  if(Q.get('g')!=='ex'&&Q.get('g')!=='fin') stopT();
   var fb=document.getElementById('fb');
   var correct=(pick===it.key);
   if(!restore){ mark(gkey(), it.n, correct, pick); }
@@ -246,6 +336,7 @@ Promise.all([fetch('exercises.json').then(function(r){return r.json()}),fetch('e
   j.final=k.final; j.exams=k.exams;
   D=j; var app=document.getElementById('app'), g=Q.get('g');
   if(!g){app.innerHTML=home();return;}
+  if(Q.get('done')){var GG=getGroup();document.getElementById('tt').innerHTML=GG.name+'<s>'+GG.sub+'</s>';app.innerHTML=summary();return;}
   if(!Q.get('n')){app.innerHTML=list(g);return;}
   app.innerHTML=item();
   var pk=Q.get('pick');

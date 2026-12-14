@@ -1,6 +1,6 @@
 /* EngLine PWA service worker: caches the app shell so lessons and book pages open offline.
    YouTube embeds and thumbnails are left to the network on purpose. */
-var CACHE = 'engline-v27';
+var CACHE = 'engline-v28';
 var ASSETS = [
   './index.html',
   './manifest.webmanifest',
@@ -32,7 +32,7 @@ self.addEventListener('fetch', function (e) {
 
   /* صفحات مفاتيح الإجابة (keys/) بتتفتح من QR مطبوع، فلازم تروح للشبكة
      على طول. من غير السطر ده الـSW بيرجّع index.html لأي تنقّل جوه النطاق. */
-  if (url.pathname.indexOf('/keys/') !== -1) return;
+  if (url.pathname.indexOf('/keys/') !== -1 || url.pathname.indexOf('/preview/') !== -1) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(

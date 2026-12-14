@@ -5,6 +5,16 @@
 .stepnum b{width:20px;height:20px;border-radius:50%;background:rgba(247,193,38,.16);border:1px solid rgba(247,193,38,.5);color:var(--yellow);font:700 10px/18px var(--sp);text-align:center}
 .stepnum span{font:700 11px/1 var(--ar);color:var(--yellow)}
 .src{font:400 9.5px/1.7 var(--ar);color:#8E7BA8;padding:4px 2px 10px}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.vcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);color:#F1E8FA;text-align:start;font:inherit;cursor:pointer}
+.vcard .vp{width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#241038;font:700 10px/26px var(--sp);text-align:center}
+.vcard .vt{font:600 11.5px/1.35 var(--en);color:#F1E8FA}
+.vcard .vd{font:400 8.5px/1 var(--sp);color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+.vcard.on{border-color:var(--yellow);background:rgba(247,193,38,.12)}
+.vplay{display:flex;justify-content:center;margin-top:8px}
+.vplay:empty{display:none}
+.vplay iframe{width:100%;max-width:232px;aspect-ratio:9/16;border:0;border-radius:14px;background:#000}
+.vplay a{font:400 10px/1.5 var(--ar);color:var(--yellow);text-align:center}
 </style></head><body>
 <div class="bar"><a class="back" href="chapters.html">→</a><div class="tt" id="tt">…</div><div class="pill g" style="margin-inline-start:auto">الدرس</div></div>
 <div class="pad" style="padding-top:4px"><div class="kick">الشرح المبسط</div><div class="h2" style="margin-top:6px" id="h2">…</div></div>
@@ -13,6 +23,14 @@
 <script>
 const P=new URLSearchParams(location.search);const n=P.get('ch')||'1';
 if(P.get('flat'))document.head.insertAdjacentHTML('beforeend','<style>body{padding-bottom:0}.nav{position:static;transform:none;left:auto;width:100%;max-width:390px}</style>');
+/* فيديوهات القناة مربوطة بفصولها. الفصل اللي مش في القايمة دي مبيظهرش
+   فيه أي مشغّل فاضي. */
+const VIDS={
+ 1:[{id:'UvKuPPj5-TE',t:'Run-on Sentence'}],
+ 2:[{id:'oBDtAkJclqU',t:'complex and the comma'},{id:'EP9Qh9CdWqk',t:'FANBOYS'}],
+ 5:[{id:'EYEdwIER85g',t:'Present Simple'},{id:'l8sVMaKW4gg',t:"I didn't went"}],
+ 10:[{id:'3S3gOunitgM',t:'eight confusable words'}]
+};
 const bdi=t=>String(t);
 const lines=t=>String(t).split(/\.\s+/).map((x,i,a)=>x+(i<a.length-1?'.':'')).map(x=>'<span style="display:block;margin-bottom:6px">'+x+'</span>').join('');
 fetch('lessons.json').then(r=>r.json()).then(list=>{
@@ -23,6 +41,12 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   document.getElementById('h2').textContent=L.ar;
   const step=(i,t)=>'<div class="stepnum"><b>'+i+'</b><span>'+t+'</span></div>';
   let h='';
+  const vs=VIDS[String(L.ch)]||[];
+  if(vs.length){
+    h+='<div class="stepnum"><b>▶</b><span>فيديو الدرس</span></div>';
+    h+='<div class="vrow">'+vs.map((v,i)=>'<button class="vcard" type="button" data-i="'+i+'"><span class="vp">▶</span><span class="vt">'+v.t+'</span><span class="vd">Short</span></button>').join('')+'</div>';
+    h+='<div class="vplay" id="vplay"></div>';
+  }
   h+=step(1,'الفكرة')+'<div class="paper">'+L.idea.map(x=>'<div class="pb">'+bdi(x)+'</div>').join('')+'</div>';
   h+=step(2,'القاعدة')+'<div class="rule"><div class="rh">RULE</div><p>'+lines(L.rule)+'</p></div>';
   h+=step(3,'تلات أمثلة')+L.ex.map(e=>'<div class="ex '+e.k+'"><div class="tag">'+e.tag+'</div><div class="en">'+e.en+'</div><div class="why">'+bdi(e.why)+'</div></div>').join('');
@@ -31,6 +55,20 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   h+=step(5,'اختبر نفسك')+L.qs.map((q,i)=>'<div class="q"><div style="font:700 11px/1 var(--ar);color:var(--yellow)">سؤال '+(i+1)+'</div><div class="en">'+q.q+'</div><div class="ans">'+bdi(q.a)+'</div></div>').join('');
   h+='<div class="src">المصدر: Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en+' من كتاب EngLine Grammar، والأمثلة والاختبارات من نص الفصل نفسه.</div>';
   document.getElementById('body').innerHTML=h;
+  const vp=document.getElementById('vplay');
+  if(vp){
+    document.querySelectorAll('.vcard').forEach(function(b){
+      b.addEventListener('click',function(){
+        const i=+b.dataset.i, v=vs[i];
+        const open=b.classList.contains('on');
+        document.querySelectorAll('.vcard').forEach(function(x){x.classList.remove('on');});
+        if(open){vp.innerHTML='';return;}
+        b.classList.add('on');
+        vp.innerHTML='<div><iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&modestbranding=1" title="'+v.t+'" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>'
+          +'<a href="https://www.youtube.com/shorts/'+v.id+'" target="_blank" rel="noopener">لو الفيديو ما فتحش هنا، شوفه على يوتيوب</a></div>';
+      });
+    });
+  }
 });
 </script>
 </body></html>

@@ -25,6 +25,14 @@ body{padding-bottom:0}
 if(location.hash.indexOf('#/')===0){location.replace('app.html'+location.hash);}
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+if('serviceWorker' in navigator){
+  var hadWorker=!!navigator.serviceWorker.controller;
+  /* لما الـSW الجديد ياخد المكان، الصفحة تتحدّث مرة واحدة لوحدها بدل ما
+     المستخدم يقفل كل التابات القديمة الأول. */
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(hadWorker){hadWorker=false;location.reload();}
+  });
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
 </script>
 </body></html>

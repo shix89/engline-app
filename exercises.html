@@ -1,0 +1,205 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngLine · التمارين</title><link rel="stylesheet" href="app.css"><style>
+.bar .tt{max-width:190px}
+.gcard{display:flex;align-items:center;gap:11px;background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:9px}
+.gcard .badge{background:var(--yellow);color:var(--ink)}
+.gcard .badge.mut{background:rgba(255,255,255,.10);color:var(--muted)}
+.gcard .ct{margin-inline-start:auto;font:700 12px/1 var(--sp);color:var(--yellow)}
+.gcard .ct s{display:block;font:400 9px/1.6 var(--ar);color:var(--muted);text-decoration:none;margin-top:3px}
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.chip{font:700 9px/1 var(--en);border-radius:7px;padding:5px 7px;background:rgba(255,255,255,.09);color:#D9C8EE;border:1px solid rgba(255,255,255,.12)}
+.chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
+.chip.set{background:transparent;color:var(--muted)}
+.stem u{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:2px;background:rgba(247,193,38,.10);border-radius:3px;padding:0 1px}
+.stem{font:600 13px/1.75 var(--en);color:#F6EFFD;direction:ltr;text-align:left;background:var(--purple2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;direction:ltr;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;color:#EFE6FA;font:500 12.5px/1.6 var(--en);cursor:pointer}
+.opt .l{font:700 11px/1 var(--sp);color:var(--yellow);flex:0 0 14px;padding-top:3px}
+.opt.ok{background:rgba(70,200,120,.16);border-color:rgba(70,200,120,.55)}
+.opt.ok .l{color:#7BE3A6}
+.opt.no{background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.5)}
+.opt.no .l{color:#FF9A9A}
+.opt .mk{margin-inline-start:auto;font:700 10px/1 var(--ar);color:#7BE3A6;padding-top:3px}
+.opt.no .mk{color:#FF9A9A}
+.why{background:var(--cream);color:var(--ink);border-radius:16px;padding:13px;margin-top:11px}
+.why .wh{font:700 11px/1 var(--ar);color:#7A5E00}
+.why .wr{font:600 12px/1.7 var(--en);color:#2B1A3E;margin-top:7px;direction:ltr;text-align:left}
+.why .ar{font:600 12px/1.9 var(--ar);color:#3A2456;margin-top:8px;direction:rtl;text-align:right;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.why .ar i{font:400 9px/1 var(--ar);color:#8A6FBF;font-style:normal;display:block;margin-top:3px}
+.why .wn{font:400 11.5px/1.8 var(--ar);color:#4A3560;margin-top:8px;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.bad{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:12px;margin-top:11px}
+.bad .bh{font:700 11px/1 var(--ar);color:#FF9A9A}
+.bad p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:7px}
+.bad p b{color:#fff}
+.pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;font:700 10px/1 var(--ar);color:var(--yellow);cursor:pointer}
+.pass .pb{font:400 12px/1.85 var(--en);color:#E6DAF5;direction:ltr;text-align:left;margin-top:9px}
+.pass .pb mark{background:rgba(247,193,38,.28);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
+.pass.fold .pb{display:none}
+.judge{display:flex;gap:9px;margin-top:10px}
+.judge button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 12px/1 var(--ar);cursor:pointer}
+.judge button.ok{background:rgba(70,200,120,.18);border-color:rgba(70,200,120,.55);color:#9BEFC0}
+.judge button.no{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);color:#FFB3B3}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts a,.acts button{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 11.5px/1 var(--ar);cursor:pointer}
+.acts .main{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.acts .ghost{background:transparent;color:var(--yellow);border-color:rgba(247,193,38,.45)}
+.tiny{font:400 10px/1.7 var(--ar);color:var(--muted);margin-top:10px;text-align:center}
+</style></head><body>
+<div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">التمارين<s>كل تمارين الكتاب</s></div></div>
+<div class="pad" id="app"><p class="tiny">بيحمّل…</p></div>
+<div class="nav"><a href="index.html"><b>⌂</b>EngLine</a><a href="chapters.html"><b>◍</b>الدروس</a><a class="on" href="exercises.html"><b>✎</b>التمارين</a><a href="sections.html"><b>◈</b>الأقسام</a></div>
+<script>
+var D=null, Q=new URLSearchParams(location.search);
+var SETS={A:'جملة منفردة',B:'داخل قطعة',D:'صح أو غلط'};
+function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function arline(it){
+  if(!it.ar) return '';
+  return '<div class="ar">'+it.ar+'</div>';
+}
+function rich(s){return esc(s).replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>').replace(/\[(\d)\]/g,'<mark>$1</mark>')}
+function blanks(t){return esc(t).replace(/([A-Za-z])(\d{1,2})(?![0-9])/g,'$1 [$2]').replace(/\s+\[(\d{1,2})\]/g,' [$1]').replace(/\[(\d{1,2})\]/g,'<mark>$1</mark>').replace(/<\/mark>\s+([,.;:])/g,'</mark>$1').replace(/\s{2,}/g,' ')}
+
+function count(){
+  var c={ch:0,rv:0,fin:0,ex:0};
+  D.chapters.forEach(function(x){c.ch+=x.items.length});
+  D.reviews.forEach(function(x){c.rv+=x.items.length});
+  (D.final.items||[]).forEach(function(){}); c.fin=(D.final.items||[]).length;
+  D.exams.forEach(function(x){c.ex+=x.items.length});
+  return c;
+}
+
+function home(){
+  var c=count();
+  var h='<div class="kick" style="margin:6px 0 10px">تمارين الكتاب</div><div class="h1" style="margin-bottom:4px">'+ (c.ch+c.rv+c.fin+c.ex) +' سؤال</div><div class="ps" style="margin-bottom:12px">أربع مجموعات · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</div>';
+  h+='<div class="grid">';
+  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">1</div><div><div class="pt">الفصول</div><div class="ps">اثنا عشر فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'</div></a>';
+  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">2</div><div><div class="pt">المراجعات التراكمية</div><div class="ps">أربع مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'</div></a>';
+  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">3</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · مقالتين وأسئلة منفردة</div></div><div class="ct">'+c.fin+'</div></a>';
+  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">4</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">عشرة امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'</div></a>';
+  h+='</div><p class="tiny">اقرا الحل جاهز، أو حل بنفسك: الإجابة الصح بتظهر، والغلط بيتقالك ليه.</p>';
+  return h;
+}
+
+function list(kind){
+  var h='',arr,base;
+  if(kind==='ch'){arr=D.chapters;base='exercises.html?g=ch&c=';}
+  else if(kind==='rv'){arr=D.reviews;base='exercises.html?g=rv&r=';}
+  else if(kind==='ex'){arr=D.exams;base='exercises.html?g=ex&e=';}
+  else {arr=[D.final];base='exercises.html?g=fin&f=';}
+  var title={ch:'الفصول',rv:'المراجعات',ex:'الامتحانات المحاكية',fin:'الامتحان النهائي'}[kind];
+  h+='<div class="kick" style="margin:6px 0 4px"><a href="exercises.html" style="color:var(--yellow)">التمارين</a> · '+title+'</div>';
+  h+='<div class="h1" style="margin-bottom:12px">'+title+'</div>';
+  arr.forEach(function(g,i){
+    var label, sub;
+    if(kind==='ch'){label='فصل '+g.ch; sub=g.title;}
+    else if(kind==='rv'){label=g.title; sub=g.span;}
+    else if(kind==='ex'){label='امتحان '+g.n; sub=g.shape+' shape';}
+    else {label='الامتحان النهائي'; sub=g.items.length+' سؤال · مقالتين وأسئلة منفردة';}
+    h+='<a class="gcard" href="'+base+(kind==='ch'?g.ch:(kind==='rv'?g.n:(kind==='ex'?g.n:1)))+'&n=1"><div class="badge mut">'+(i+1)+'</div><div><div class="pt">'+label+'</div><div class="ps">'+sub+'</div></div><div class="ct">'+g.items.length+'<s>سؤال</s></div></a>';
+  });
+  return h;
+}
+
+function getGroup(){
+  var g=Q.get('g');
+  if(g==='ch'){var c=+Q.get('c')||1;var grp=D.chapters.filter(function(x){return x.ch===c})[0];return {grp:grp,base:'exercises.html?g=ch&c='+c,name:'فصل '+c,sub:grp.title};}
+  if(g==='rv'){var r=+Q.get('r')||1;var grp2=D.reviews.filter(function(x){return x.n===r})[0];return {grp:grp2,base:'exercises.html?g=rv&r='+r,name:'مراجعة '+r,sub:grp2.span};}
+  if(g==='ex'){var e=+Q.get('e')||1;var grp3=D.exams.filter(function(x){return x.n===e})[0];return {grp:grp3,base:'exercises.html?g=ex&e='+e,name:'امتحان '+e,sub:grp3.shape+' shape'};}
+  return {grp:D.final,base:'exercises.html?g=fin&f=1',name:'الامتحان النهائي',sub:D.final.items.length+' سؤال'};
+}
+
+function item(){
+  var G=getGroup(), grp=G.grp, n=+Q.get('n')||1;
+  var it=grp.items.filter(function(x){return x.n===n})[0];
+  if(!it){location.href=G.base+'&n=1';return '';}
+  document.getElementById('tt').innerHTML=G.name+'<s>'+G.sub+'</s>';
+  var h='<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+
+        (it.diff?'<span class="chip d">'+it.diff+'</span>':'')+
+        (it.set?'<span class="chip set">'+SETS[it.set]+'</span>':'')+'</div>';
+  var pv = it.passage || grp.passage;
+  if(pv && /at \d/.test(it.stem)){
+    h+='<div class="pass'+((pv.length>600&&!Q.get('open'))?' fold':'')+'" id="pass"><div class="ph" onclick="document.getElementById(\'pass\').classList.toggle(\'fold\')"><span>القطعة · اضغط تطويها</span><span>▾</span></div><div class="pb">'+blanks(pv)+'</div></div>';
+  }
+  h+='<div class="stem">'+rich(it.stem)+'</div>';
+  h+='<div id="opts"></div><div id="fb"></div>';
+  h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
+     '<button class="ghost" onclick="reveal()">شوف الحل</button>'+
+     '<a class="main" href="'+G.base+'&n='+Math.min(grp.items.length,n+1)+'">التالي</a></div>';
+  setTimeout(function(){render(it,grp);},0);
+  return h;
+}
+
+function render(it,grp){
+  var box=document.getElementById('opts');
+  if(it.type==='judge'){
+    box.innerHTML='<div class="judge"><button data-v="✓">صح ✓</button><button data-v="✗">فيها غلط ✗</button></div>';
+    box.querySelectorAll('button').forEach(function(b){b.onclick=function(){answer(it,grp,b.dataset.v,b)};});
+  } else {
+    box.innerHTML='ABCD'.split('').map(function(L){
+      return '<button class="opt" data-v="'+L+'"><span class="l">'+L+'</span><span>'+esc(it.opts[L]||'')+'</span></button>';
+    }).join('');
+    box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(it,grp,b.dataset.v,b)};});
+  }
+}
+
+function answer(it,grp,pick,btn){
+  var fb=document.getElementById('fb');
+  var correct=(pick===it.key);
+  if(it.type==='judge'){
+    document.querySelectorAll('.judge button').forEach(function(b){
+      if(b.dataset.v===it.key)b.classList.add('ok');
+      if(b.dataset.v===pick&&!correct)b.classList.add('no');
+    });
+  } else {
+    document.querySelectorAll('.opt').forEach(function(b){
+      if(b.dataset.v===it.key){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="mk">الصح</span>');}
+      if(b.dataset.v===pick&&!correct){b.classList.add('no');b.insertAdjacentHTML('beforeend','<span class="mk">اختيارك</span>');}
+    });
+  }
+  if(correct){
+    fb.innerHTML='<div class="why"><div class="wh">صح · '+(it.type==='judge'?'الجملة '+(it.key==='✓'?'سليمة':'مكسورة'):'الإجابة '+it.key)+'</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
+  } else if(it.type==='judge'){
+    fb.innerHTML='<div class="bad"><div class="bh">مش صح · الجملة '+(it.key==='✗'?'فيها غلط':'سليمة')+'</div><p>الكتاب بيقول: <b>'+esc(it.reason)+'</b></p></div>';
+  } else {
+    var nt=it.optNotes&&it.optNotes[pick];
+    var own=it.wrong&&it.wrong[pick];
+    var line;
+    if(own) line=esc(own);
+    else if(nt){
+      var grp = nt.group.length>1 ? nt.group.join(' و ') : pick;
+      line = nt.group.length>1
+        ? 'الكتاب بيقول إن '+grp+' فيهم نفس الغلط. الغلط هو <b>'+esc(nt.text)+'</b>.'
+        : 'الكتاب بيقول إن الغلط في الاختيار '+pick+' هو <b>'+esc(nt.text)+'</b>.';
+    } else line='';
+    fb.innerHTML='<div class="bad"><div class="bh">اختيارك '+pick+' مش صح · الإجابة الصح '+it.key+'</div>'+(line?'<p>'+line+'</p>':'')+'</div>'+
+                 '<div class="why"><div class="wh">ليه؟</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
+  }
+  document.getElementById('prev').scrollIntoView({block:'nearest'});
+}
+
+function reveal(){
+  var it=null,grp=null,G=getGroup();grp=G.grp;
+  var n=+Q.get('n')||1; it=grp.items.filter(function(x){return x.n===n})[0];
+  document.querySelectorAll('.opt').forEach(function(b){
+    if(b.dataset.v===it.key){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="mk">الصح</span>');}
+  });
+  document.querySelectorAll('.judge button').forEach(function(b){ if(b.dataset.v===it.key) b.classList.add('ok'); });
+  document.getElementById('fb').innerHTML='<div class="why"><div class="wh">الحل · '+it.key+'</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
+}
+
+Promise.all([fetch('exercises.json').then(function(r){return r.json()}),fetch('exercises2.json').then(function(r){return r.json()})]).then(function(parts){
+  var j=parts[0], k=parts[1];
+  j.final=k.final; j.exams=k.exams;
+  D=j; var app=document.getElementById('app'), g=Q.get('g');
+  if(!g){app.innerHTML=home();return;}
+  if(!Q.get('n')){app.innerHTML=list(g);return;}
+  app.innerHTML=item();
+  var pk=Q.get('pick');
+  if(pk){setTimeout(function(){
+    var G=getGroup(),n=+Q.get('n')||1,it=G.grp.items.filter(function(x){return x.n===n})[0];
+    var b=document.querySelector('[data-v="'+pk+'"]'); if(b&&it) answer(it,G.grp,pk,b);
+  },60);}
+  if(Q.get('reveal')){setTimeout(reveal,60);}
+});
+</script></body></html>

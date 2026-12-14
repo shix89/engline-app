@@ -44,6 +44,16 @@
 .acts .main{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
 .acts .ghost{background:transparent;color:var(--yellow);border-color:rgba(247,193,38,.45)}
 .tiny{font:400 10px/1.7 var(--ar);color:var(--muted);margin-top:10px;text-align:center}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:9px 0 5px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--yellow)}
+.pline{display:flex;align-items:baseline;gap:6px;font:400 10.5px/1.5 var(--ar);color:var(--muted)}
+.pline b{font:700 13px/1 var(--sp);color:var(--yellow)}
+.prow2{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
+.prow2 .go{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--yellow);color:var(--ink);font:700 12px/1 var(--ar);text-decoration:none}
+.prow2 .rst{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 10.5px/1 var(--ar);cursor:pointer}
+.gcard .ct em{display:block;font:400 9px/1.2 var(--ar);color:var(--muted);font-style:normal;margin-top:3px}
+.done{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
+.miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
 </style></head><body>
 <div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">التمارين<s>كل تمارين الكتاب</s></div></div>
 <div class="pad" id="app"><p class="tiny">بيحمّل…</p></div>
@@ -53,6 +63,31 @@ var D=null, Q=new URLSearchParams(location.search);
 var SETS={A:'جملة منفردة',B:'داخل قطعة',D:'صح أو غلط'};
 function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
 function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* تقدم الطالب محفوظ على الجهاز نفسه: مفتاح لكل سؤال، وفيه صح/غلط والاختيار اللي اتاختار. */
+var PKEY='engline_progress_v1';
+function prog(){ try{ return JSON.parse(localStorage.getItem(PKEY)||'{}')||{}; }catch(e){ return {}; } }
+function saveProg(p){ try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
+function gkey(){ var g=Q.get('g')||'fin';
+  if(g==='ch') return 'ch:'+(+Q.get('c')||1);
+  if(g==='rv') return 'rv:'+(+Q.get('r')||1);
+  if(g==='ex') return 'ex:'+(+Q.get('e')||1);
+  return 'fin:1'; }
+function ik(k,n){ return k+':'+n; }
+function mark(k,n,ok,pick){ var p=prog(); p[ik(k,n)]={ok:ok?1:0,pick:pick,t:Date.now()}; saveProg(p); }
+function solved(){ var p=prog(), c={ch:0,rv:0,fin:0,ex:0};
+  Object.keys(p).forEach(function(k){ var t=k.split(':')[0]; if(c[t]!==undefined) c[t]++; });
+  return c; }
+/* أول سؤال لسه مااتحلّش في مجموعة، عشان زر "كمّل من حيث وقفت". */
+function firstUnsolved(kind){
+  var p=prog(), list=[], base='';
+  if(kind==='ch'){ D.chapters.forEach(function(g){ g.items.forEach(function(it){ list.push({k:'ch:'+g.ch,n:it.n,u:'exercises.html?g=ch&c='+g.ch+'&n='+it.n}); }); }); }
+  else if(kind==='rv'){ D.reviews.forEach(function(g){ g.items.forEach(function(it){ list.push({k:'rv:'+g.n,n:it.n,u:'exercises.html?g=rv&r='+g.n+'&n='+it.n}); }); }); }
+  else if(kind==='ex'){ D.exams.forEach(function(g){ g.items.forEach(function(it){ list.push({k:'ex:'+g.n,n:it.n,u:'exercises.html?g=ex&e='+g.n+'&n='+it.n}); }); }); }
+  else { D.final.items.forEach(function(it){ list.push({k:'fin:1',n:it.n,u:'exercises.html?g=fin&f=1&n='+it.n}); }); }
+  for(var i=0;i<list.length;i++){ if(!p[ik(list[i].k,list[i].n)]) return list[i].u; }
+  return list.length?list[0].u:'exercises.html';
+}
 function arline(it){
   if(!it.ar) return '';
   return '<div class="ar">'+it.ar+'</div>';
@@ -72,11 +107,16 @@ function count(){
 function home(){
   var c=count();
   var h='<div class="kick" style="margin:6px 0 10px">تمارين الكتاب</div><div class="h1" style="margin-bottom:4px">'+ (c.ch+c.rv+c.fin+c.ex) +' سؤال</div><div class="ps" style="margin-bottom:12px">أربع مجموعات · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</div>';
-  h+='<div class="grid">';
-  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">1</div><div><div class="pt">الفصول</div><div class="ps">اثنا عشر فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'</div></a>';
-  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">2</div><div><div class="pt">المراجعات التراكمية</div><div class="ps">أربع مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'</div></a>';
-  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">3</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة ١٥٢</div></div><div class="ct">'+c.fin+'</div></a>';
-  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">4</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">عشرة امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'</div></a>';
+  var sp=solved(), tot=c.ch+c.rv+c.fin+c.ex, done=sp.ch+sp.rv+sp.fin+sp.ex;
+  var pct=tot?Math.round(done*100/tot):0;
+  h+='<div class="pbar"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="pline"><b>'+done+'</b> محلول من '+tot+' · '+pct+'%</div>';
+  h+='<div class="prow2"><a class="go" href="'+(function(){var a=['ch','rv','fin','ex'],best=null;for(var i=0;i<a.length;i++){if(sp[a[i]]<(a[i]==='ch'?c.ch:a[i]==='rv'?c.rv:a[i]==='fin'?c.fin:c.ex)){best=a[i];break;}}return firstUnsolved(best||'ch');})()+'">'+(done?'كمّل من حيث وقفت':'ابدأ من أول سؤال')+'</a><button class="rst" onclick="resetAll()">صفّر التقدم</button></div>';
+  h+='<div class="grid" style="margin-top:12px">';
+  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">1</div><div><div class="pt">الفصول</div><div class="ps">اثنا عشر فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'<s>سؤال</s><em>'+sp.ch+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">2</div><div><div class="pt">المراجعات التراكمية</div><div class="ps">أربع مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'<s>سؤال</s><em>'+sp.rv+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">3</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة ١٥٢</div></div><div class="ct">'+c.fin+'<s>سؤال</s><em>'+sp.fin+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">4</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">عشرة امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'<s>سؤال</s><em>'+sp.ex+' محلول</em></div></a>';
   h+='</div><p class="tiny">اقرا الحل جاهز، أو حل بنفسك: الإجابة الصح بتظهر، والغلط بيتقالك ليه.</p>';
   return h;
 }
@@ -96,7 +136,10 @@ function list(kind){
     else if(kind==='rv'){label=g.title; sub=g.span;}
     else if(kind==='ex'){label='امتحان '+g.n; sub=g.shape+' shape';}
     else {label='الامتحان النهائي'; sub=g.items.length+' سؤال · مقالتين وأسئلة منفردة';}
-    h+='<a class="gcard" href="'+base+(kind==='ch'?g.ch:(kind==='rv'?g.n:(kind==='ex'?g.n:1)))+'&n=1"><div class="badge mut">'+(i+1)+'</div><div><div class="pt">'+label+'</div><div class="ps">'+sub+'</div></div><div class="ct">'+g.items.length+'<s>سؤال</s></div></a>';
+    var gk=(kind==='ch'?'ch:'+g.ch:kind==='rv'?'rv:'+g.n:kind==='ex'?'ex:'+g.n:'fin:1');
+    var p2=prog(), dn=0; g.items.forEach(function(it){ if(p2[ik(gk,it.n)]) dn++; });
+    var nextU='n=1'; for(var q=0;q<g.items.length;q++){ if(!p2[ik(gk,g.items[q].n)]){ nextU='n='+g.items[q].n; break; } }
+    h+='<a class="gcard" href="'+base+(kind==='ch'?g.ch:(kind==='rv'?g.n:(kind==='ex'?g.n:1)))+'&'+nextU+'"><div class="badge mut">'+(i+1)+'</div><div><div class="pt">'+label+(dn?'<span class="done">'+dn+'/'+g.items.length+'</span>':'')+'</div><div class="ps">'+sub+'</div></div><div class="ct">'+g.items.length+'<s>سؤال</s><em>'+dn+' محلول</em></div></a>';
   });
   return h;
 }
@@ -114,7 +157,8 @@ function item(){
   var it=grp.items.filter(function(x){return x.n===n})[0];
   if(!it){location.href=G.base+'&n=1';return '';}
   document.getElementById('tt').innerHTML=G.name+'<s>'+G.sub+'</s>';
-  var h='<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+
+  var pv0=prog(), st=pv0[ik(gkey(),n)];
+  var h='<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+(st?'<span class="chip">'+(st.ok?'جاوبت صح':'جاوبت غلط')+'</span>':'')+
         (it.diff?'<span class="chip d">'+it.diff+'</span>':'')+
         (it.set?'<span class="chip set">'+SETS[it.set]+'</span>':'')+'</div>';
   var pv = it.passage || grp.passage;
@@ -126,7 +170,7 @@ function item(){
   h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
      '<button class="ghost" onclick="reveal()">شوف الحل</button>'+
      '<a class="main" href="'+G.base+'&n='+Math.min(grp.items.length,n+1)+'">التالي</a></div>';
-  setTimeout(function(){render(it,grp);},0);
+  setTimeout(function(){ render(it,grp); var st2=prog()[ik(gkey(),n)]; if(st2){ setTimeout(function(){ answer(it,grp,st2.pick,null,true); },30); } },0);
   return h;
 }
 
@@ -143,9 +187,10 @@ function render(it,grp){
   }
 }
 
-function answer(it,grp,pick,btn){
+function answer(it,grp,pick,btn,restore){
   var fb=document.getElementById('fb');
   var correct=(pick===it.key);
+  if(!restore){ mark(gkey(), it.n, correct, pick); }
   if(it.type==='judge'){
     document.querySelectorAll('.judge button').forEach(function(b){
       if(b.dataset.v===it.key)b.classList.add('ok');
@@ -176,6 +221,14 @@ function answer(it,grp,pick,btn){
                  '<div class="why"><div class="wh">ليه؟</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
   }
   document.getElementById('prev').scrollIntoView({block:'nearest'});
+}
+
+function resetAll(){
+  var p=prog(), n=Object.keys(p).length;
+  if(!n){ alert('مفيش تقدم محفوظ لحد دلوقتي.'); return; }
+  if(!confirm('هتتمسح كل الإجابات المحفوظة ('+n+' سؤال) وتبدأ من الأول. متأكد؟')) return;
+  try{ localStorage.removeItem(PKEY); }catch(e){}
+  location.reload();
 }
 
 function reveal(){

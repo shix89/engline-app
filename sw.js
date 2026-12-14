@@ -1,8 +1,9 @@
 /* EngLine PWA service worker: caches the app shell so lessons and book pages open offline.
    YouTube embeds and thumbnails are left to the network on purpose. */
-var CACHE = 'engline-v28';
+var CACHE = 'engline-v29';
 var ASSETS = [
   './index.html',
+  './app.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -35,6 +36,27 @@ self.addEventListener('fetch', function (e) {
   if (url.pathname.indexOf('/keys/') !== -1 || url.pathname.indexOf('/preview/') !== -1) return;
 
   if (req.mode === 'navigate') {
+    /* الصفحة الرئيسية (الغلاف) تتقدّم من الكاش. أي صفحة تانية جوه النطاق
+       (app.html المصري، sections، chapters، lesson) تروح للشبكة الأول
+       وترجع للكاش بس لو الشبكة وقعت. */
+    if (/\/app\.html$/.test(url.pathname)) {
+      e.respondWith(
+        fetch(req).then(function (res) {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (c) { c.put('./app.html', copy); });
+          }
+          return res;
+        }).catch(function () { return caches.match('./app.html'); })
+      );
+      return;
+    }
+    if (!/\/$|\/index\.html$/.test(url.pathname)) {
+      e.respondWith(
+        fetch(req).catch(function () { return caches.match('./index.html'); })
+      );
+      return;
+    }
     e.respondWith(
       caches.match('./index.html').then(function (hit) {
         return hit || fetch(req).then(function (res) {

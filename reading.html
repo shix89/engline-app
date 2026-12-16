@@ -37,6 +37,11 @@
 .blk{font:700 10px/1.7 var(--ar);color:#8E7BA8;letter-spacing:.12em;margin:20px 0 0}
 .gcard.rev{background:transparent;border-style:dashed}
 .gcard.rev .badge{background:rgba(255,255,255,.10);color:var(--muted)}
+.qrow{display:grid;gap:6px;margin-top:22px}
+.qrow a{display:flex;align-items:baseline;gap:8px;justify-content:space-between;border:1px dashed var(--line);border-radius:16px;padding:12px 13px;text-decoration:none}
+.qrow a b{font:700 12px/1.4 var(--ar);color:var(--yellow)}
+.qrow a s{font:400 10px/1.4 var(--ar);color:var(--muted);text-decoration:none}
+.qrow button{background:none;border:0;color:var(--muted);font:400 10.5px/1.5 var(--ar);text-decoration:underline;padding:8px 2px;cursor:pointer}
 
 /* the passage pane: same box on both sides, sized so the choices stay reachable */
 .pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
@@ -137,7 +142,7 @@
 </head><body>
 <div class="bar"><a class="back" href="american.html" aria-label="رجوع">→</a><div class="tt" id="tt">القراءة والمفردات<s>كل تمارين القراءة</s></div></div>
 <main class="pad" id="app"><p class="tiny">بيحمّل…</p><noscript>لازم تفعّل JavaScript عشان تحل التمارين.</noscript></main>
-<nav class="nav" aria-label="الأقسام"><a href="sections.html" data-online><b>◈</b>الأقسام</a><a href="reading.html?g=ch" data-online><b>▤</b>الدروس</a><a href="reading.html" data-online><b>✎</b>التمارين</a><a class="on" data-reading href="reading.html" aria-current="page"><b>◎</b>القراءة</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav>
+<nav class="nav" aria-label="الأقسام"><a href="sections.html" data-online><b>◈</b>الأقسام</a><a href="reading.html" data-online id="nav-lessons"><b>▤</b>الدروس</a><a href="reading.html?g=ex" data-online id="nav-drills"><b>✎</b>التمارين</a><a class="on" data-reading href="reading.html" aria-current="page"><b>◎</b>القراءة</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav><script>(function(){var g=new URLSearchParams(location.search).get('g');var t=document.getElementById(g==='ex'?'nav-drills':'nav-lessons');if(t){t.classList.add('on');var r=document.querySelector('[data-reading]');if(r)r.classList.remove('on');}})();</script>
 
 <script>
 /* Single-file public build. Reading app data is packed to keep this page self-contained. */
@@ -198,14 +203,17 @@
   },{count:0,done:0});}
   function progressBar(done,total){const pct=total?Math.round(100*done/total):0;return `<div class="pbar"><i style="width:${pct}%"></i></div><div class="pline"><b>${done}</b> محلول من ${total} · ${pct}%</div>`;}
   function nextQuestion(kind,g){const id=g[sets[kind].id];return g.items.find(q=>!(kind==='ex'?exams[id]?.picks:progress[pkey(kind,id)])?.[q.n])?.n||1;}
-  function home(){
-    const kinds=['ch','rv','ex']; const a=kinds.map(totals); const count=a.reduce((n,x)=>n+x.count,0),done=a.reduce((n,x)=>n+x.done,0);
-    const c=kinds.find((_,i)=>a[i].done<a[i].count)||'ch';const g=sets[c].groups.find(g=>result(c,g[sets[c].id],g).done<g.items.length)||sets[c].groups[0];
-    const resume=routeLink(c,g[sets[c].id],nextQuestion(c,g));
-    setTitle('القراءة والمفردات','كل تمارين القراءة');
-    root.innerHTML=`<div class="crumb">القراءة والمفردات</div><h1 class="h1">${count} سؤال</h1><p class="intro">تلات مجموعات · الفصول والمراجعات والامتحانات المحاكية</p>${progressBar(done,count)}<div class="prow2"><a class="go" href="${resume}">${done?'كمّل من حيث وقفت':'ابدأ من أول سؤال'}</a><button class="rst" id="reset">صفّر التقدم</button></div><div class="cards">${kinds.map((k,i)=>card(GLYPH[k],sets[k].name,structure[k],routeLink(k),a[i].count,a[i].done,false)).join('')}</div><p class="tiny">اقرا القطعة، راجع الحل، وحل الامتحان بالوقت.</p>`;
-    $('reset').onclick=()=>{if(window.confirm('هتتمسح إجابات القراءة والامتحانات المحفوظة على الجهاز ده. متأكد؟')){progress={};exams={};put(PKEY,progress);put(EKEY,exams);home();}};
+  function chapterMap(bad){
+    const s=sets.ch;
+    setTitle(s.name,'القراءة والمفردات');
+    root.innerHTML=frameLabel('ch')+'<h1 class="h1">'+s.name+'</h1>'
+      +(bad?'<p class="intro">الرابط مش بيفتح السؤال المطلوب. اختار من القائمة.</p>':'')
+      +'<p class="intro">10 فصول · أربع بلوكات · مراجعة في آخر كل بلوك</p>'
+      +'<div class="cards">'+[1,2,3,4].map(b=>`<div class="blk">البلوك ${b} · الفصول <bdi dir="ltr">${RB[b][0]}–${RB[b][1]}</bdi></div>`+s.groups.filter(g=>blockOf(g.ch)===b).map(chCard).join('')+rvRow(b)).join('')+'</div>'
+      +'<div class="qrow"><button type="button" id="reset">صفّر التقدم</button></div>';
+    $('reset').onclick=()=>{if(window.confirm('هتتمسح إجابات القراءة والامتحانات المحفوظة على الجهاز ده. متأكد؟')){progress={};exams={};put(PKEY,progress);put(EKEY,exams);chapterMap();}};
   }
+  function home(){chapterMap(false);}
   const RB={1:[1,4],2:[5,6],3:[7,8],4:[9,10]};
   const blockOf = ch => ch<=4?1:ch<=6?2:ch<=8?3:4;
   function chCard(g){
@@ -220,10 +228,7 @@
   function list(kind,bad){
     const s=sets[kind];setTitle(s.name,'القراءة والمفردات');
     const head=`${frameLabel(kind)}<h1 class="h1">${s.name}</h1>${bad?'<p class="intro">الرابط مش بيفتح السؤال المطلوب. اختار من القائمة.</p>':''}`;
-    if(kind==='ch'){
-      root.innerHTML=head+'<p class="intro">كل فصل شرحه الأول، وبعده تمارينه. وفي آخر كل بلوك مراجعته.</p><div class="cards">'+[1,2,3,4].map(b=>`<div class="blk">البلوك ${b} · الفصول <bdi dir="ltr">${RB[b][0]}–${RB[b][1]}</bdi></div>`+s.groups.filter(g=>blockOf(g.ch)===b).map(chCard).join('')+rvRow(b)).join('')+'</div>';
-      return;
-    }
+    if(kind==='ch'){chapterMap(bad);return;}
     root.innerHTML=`${head}<div class="cards">${s.groups.map((g,i)=>{const id=g[s.id];return card(i+1,groupLabel(kind,g),subtitle(kind,g),routeLink(kind,id,kind==='ex'?null:nextQuestion(kind,g)),g.items.length,result(kind,id,g).done,true);}).join('')}</div>`;
   }
   function timerMarkup(message,initial){return `<div class="tbar" id="tbar"><span class="tl">${message}</span><b id="tm" dir="ltr" role="timer">${initial}</b><div class="tp" aria-hidden="true"><i id="tp" style="width:100%"></i></div></div>`;}

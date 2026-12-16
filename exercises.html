@@ -226,16 +226,13 @@ function count(){
 }
 
 function home(){
-  var c=count();
-  var h='<div class="crumb">التمارين</div><h1 class="h1">'+ (c.ch+c.rv+c.fin+c.ex) +' سؤال</h1><p class="intro">أربع مجموعات · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</p>';
-  var sp=solved(), tot=c.ch+c.rv+c.fin+c.ex, done=sp.ch+sp.rv+sp.fin+sp.ex;
-  var pct=tot?Math.round(done*100/tot):0;
+  var c=count(), sp=solved();
+  var tot=c.fin+c.ex, done=sp.fin+sp.ex, pct=tot?Math.round(done*100/tot):0;
+  var h='<div class="crumb">التمارين</div><h1 class="h1">الامتحانات</h1><p class="intro">'+tot+' سؤال · الامتحان النهائي والامتحانات المحاكية</p>';
   h+='<div class="pbar"><i style="width:'+pct+'%"></i></div>';
   h+='<div class="pline"><b>'+done+'</b> محلول من '+tot+' · '+pct+'%</div>';
-  h+='<div class="prow2"><a class="go" href="'+(function(){var a=['ch','rv','fin','ex'],best=null;for(var i=0;i<a.length;i++){if(sp[a[i]]<(a[i]==='ch'?c.ch:a[i]==='rv'?c.rv:a[i]==='fin'?c.fin:c.ex)){best=a[i];break;}}return firstUnsolved(best||'ch');})()+'">'+(done?'كمّل من حيث وقفت':'ابدأ من أول سؤال')+'</a><button class="rst" onclick="resetAll()">صفّر التقدم</button></div>';
+  h+='<div class="prow2"><a class="go" href="'+(function(){var a=['fin','ex'],best='';for(var i=0;i<a.length;i++){if(sp[a[i]]<(a[i]==='fin'?c.fin:c.ex)){best=a[i];break;}}return firstUnsolved(best||'fin');})()+'">'+(done?'كمّل من حيث وقفت':'ابدأ من أول سؤال')+'</a></div>';
   h+='<div class="cards">';
-  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">▤</div><div><div class="pt">الفصول</div><div class="ps">12 فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'<s>سؤال</s><em>'+sp.ch+' محلول</em></div></a>';
-  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">↻</div><div><div class="pt">المراجعات</div><div class="ps">4 مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'<s>سؤال</s><em>'+sp.rv+' محلول</em></div></a>';
   h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">★</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة 152</div></div><div class="ct">'+c.fin+'<s>سؤال</s><em>'+sp.fin+' محلول</em></div></a>';
   h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">◆</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">10 امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'<s>سؤال</s><em>'+sp.ex+' محلول</em></div></a>';
   h+='</div><p class="tiny">اقرا الحل جاهز، أو حل بنفسك: الإجابة الصح بتظهر، والغلط بيتقالك ليه.</p>';

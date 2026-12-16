@@ -109,10 +109,13 @@
 .tbar.low .tp i{background:#FF7A7A}
 .sum{background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-top:8px}
 .sum .sv{font:700 38px/1 var(--head);color:var(--yellow);margin:10px 0 6px}
+.cards{margin-top:8px}
+.gcard .badge{font:700 13px/34px var(--head)}
+.gcard .chev{margin-inline-start:auto;color:var(--yellow);font:700 15px/1 var(--head)}
 </style></head><body>
 <div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">التمارين<s>كل تمارين الكتاب</s></div></div>
 <div class="pad" id="app"><p class="tiny">بيحمّل…</p></div>
-<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a href="chapters.html"><b>▤</b>الدروس</a><a class="on" href="exercises.html"><b>✎</b>التمارين</a><a href="reading.html"><b>◎</b>القراءة</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
+<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a class="on" href="exercises.html"><b>✎</b>التمارين</a><a href="reading.html"><b>◎</b>القراءة</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
 <script>
 var D=null, Q=new URLSearchParams(location.search);
 var SETS={A:'جملة منفردة',B:'داخل قطعة',D:'صح أو غلط'};
@@ -225,20 +228,40 @@ function count(){
   return c;
 }
 
+/* أرقام قسم القراءة من بيانات reading.html: 10 فصول × 10 أسئلة = 100،
+   و3 امتحانات محاكية (SAT 54 · ACT 36 · EST 85) = 175. مش بتتحسب من هنا. */
+var RD={chapters:10,chQuestions:100,exams:3,examQuestions:175};
+function rdProgress(prefix){
+  try{var p=JSON.parse(localStorage.getItem('engline_reading_progress_v1')||'{}'),n=0;
+    Object.keys(p).forEach(function(k){if(k.indexOf(prefix)===0)n+=Object.keys(p[k]||{}).length;});return n;}catch(e){return 0;}
+}
+function rdExamsDone(){
+  try{var x=JSON.parse(localStorage.getItem('engline_reading_exams_v1')||'{}'),n=0;
+    Object.keys(x).forEach(function(k){n+=Object.keys((x[k]&&x[k].picks)||{}).length;});return n;}catch(e){return 0;}
+}
+function hubCard(badge,title,sub,url,done,total){
+  return '<a class="gcard" href="'+url+'"><div class="badge">'+badge+'</div>'
+   +'<div><div class="pt">'+title+(done?'<span class="done">'+done+'/'+total+'</span>':'')+'</div>'
+   +'<div class="ps">'+sub+'</div></div><div class="chev">←</div></a>';
+}
 function home(){
-  var c=count(), sp=solved();
-  var tot=c.fin+c.ex, done=sp.fin+sp.ex, pct=tot?Math.round(done*100/tot):0;
-  var h='<div class="crumb">التمارين</div><h1 class="h1">الامتحانات</h1><p class="intro">'+tot+' سؤال · الامتحان النهائي والامتحانات المحاكية</p>';
-  h+='<div class="pbar"><i style="width:'+pct+'%"></i></div>';
-  h+='<div class="pline"><b>'+done+'</b> محلول من '+tot+' · '+pct+'%</div>';
-  h+='<div class="prow2"><a class="go" href="'+(function(){var a=['fin','ex'],best='';for(var i=0;i<a.length;i++){if(sp[a[i]]<(a[i]==='fin'?c.fin:c.ex)){best=a[i];break;}}return firstUnsolved(best||'fin');})()+'">'+(done?'كمّل من حيث وقفت':'ابدأ من أول سؤال')+'</a></div>';
-  h+='<div class="cards">';
-  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">★</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة 152</div></div><div class="ct">'+c.fin+'<s>سؤال</s><em>'+sp.fin+' محلول</em></div></a>';
-  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">◆</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">10 امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'<s>سؤال</s><em>'+sp.ex+' محلول</em></div></a>';
-  h+='</div><p class="tiny">اقرا الحل جاهز، أو حل بنفسك: الإجابة الصح بتظهر، والغلط بيتقالك ليه.</p>';
+  var c=count(), sp=solved(), rdCh=rdProgress('ch:'), rdEx=rdExamsDone();
+  var all=c.ch+RD.chQuestions+c.fin+c.ex+RD.examQuestions;
+  var h='<div class="crumb"><a href="sections.html">الأقسام</a> · التمارين</div>';
+  h+='<h1 class="h1">التمارين</h1>';
+  h+='<p class="intro">'+all+' سؤال في مكان واحد · أربع مجموعات، وكل تمرين جوه قسمه</p>';
+  h+='<div class="blk">تمارين فصول القواعد</div><div class="cards">'
+    +hubCard('▤','الفصول <bdi dir="ltr">1–12</bdi>','12 فصل · '+c.ch+' سؤال · مراجعة في آخر كل بلوك','exercises.html?g=ch',sp.ch,c.ch)+'</div>';
+  h+='<div class="blk">تمارين فصول القراءة</div><div class="cards">'
+    +hubCard('▤','الفصول <bdi dir="ltr">1–10</bdi>',RD.chapters+' فصول · '+RD.chQuestions+' سؤال · مراجعة في آخر كل بلوك','reading.html?g=ch&view=ex',rdCh,RD.chQuestions)+'</div>';
+  h+='<div class="blk">الامتحان النهائي</div><div class="cards">'
+    +hubCard('★','الامتحان النهائي',c.fin+' سؤال · القواعد · الامتحان اللي في آخر الكتاب','exercises.html?g=fin',sp.fin,c.fin)+'</div>';
+  h+='<div class="blk">الامتحانات المحاكية</div><div class="cards">'
+    +hubCard('◆','امتحانات القواعد المحاكية',D.exams.length+' امتحانات · '+c.ex+' سؤال · SAT · ACT · EST','exercises.html?g=ex',sp.ex,c.ex)
+    +hubCard('◆','امتحانات القراءة المحاكية',RD.exams+' امتحانات · '+RD.examQuestions+' سؤال · SAT · ACT · EST','reading.html?g=ex',rdEx,RD.examQuestions)+'</div>';
+  h+='<p class="tiny">الشرح في الدروس، والتمارين هنا. وفي آخر كل فصل وكل بلوك طريقها من خريطة القسم.</p>';
   return h;
 }
-
 var GB={1:[1,3],2:[4,6],3:[7,9],4:[10,12]};
 function chCard(g){
   var gk='ch:'+g.ch, p2=prog(), dn=0;

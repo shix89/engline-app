@@ -33,6 +33,9 @@
 .chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
 .chip.set{background:transparent;color:var(--muted)}
 .to-list{margin-inline-start:auto;font:700 10px/1.5 var(--ar);color:var(--yellow)}
+.blk{font:700 10px/1.7 var(--ar);color:#8E7BA8;letter-spacing:.12em;margin:20px 0 0}
+.gcard.rev{background:transparent;border-style:dashed}
+.gcard.rev .badge{background:rgba(255,255,255,.10);color:var(--muted)}
 
 /* the passage pane: same box on both sides, sized so the choices stay reachable */
 .pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
@@ -239,6 +242,24 @@ function home(){
   return h;
 }
 
+var GB={1:[1,3],2:[4,6],3:[7,9],4:[10,12]};
+function chCard(g){
+  var gk='ch:'+g.ch, p2=prog(), dn=0;
+  g.items.forEach(function(it){ if(p2[ik(gk,it.n)]) dn++; });
+  var nextU='n=1'; for(var q=0;q<g.items.length;q++){ if(!p2[ik(gk,g.items[q].n)]){ nextU='n='+g.items[q].n; break; } }
+  return '<a class="gcard" href="exercises.html?g=ch&c='+g.ch+'&'+nextU+'"><div class="badge mut">'+g.ch+'</div>'
+   +'<div><div class="pt">فصل '+g.ch+(dn?'<span class="done">'+dn+'/'+g.items.length+'</span>':'')+'</div>'
+   +'<div class="ps">'+g.title+'</div></div>'
+   +'<div class="ct">'+g.items.length+'<s>سؤال</s><em>'+dn+' محلول</em></div></a>';
+}
+function rvRow(b){
+  var rv=D.reviews.filter(function(r){return r.n===b;})[0], cnt=rv?rv.items.length:0;
+  var p2=prog(), dn=0; if(rv) rv.items.forEach(function(it){ if(p2[ik('rv:'+b,it.n)]) dn++; });
+  return '<a class="gcard rev" href="exercises.html?g=rv&r='+b+'&n=1"><div class="badge">↻</div>'
+   +'<div><div class="pt">مراجعة البلوك '+b+(dn?'<span class="done">'+dn+'/'+cnt+'</span>':'')+'</div>'
+   +'<div class="ps">الفصول '+GB[b][0]+'–'+GB[b][1]+' · '+cnt+' سؤال</div></div>'
+   +'<div class="ct">'+cnt+'<s>سؤال</s><em>'+dn+' محلول</em></div></a>';
+}
 function list(kind){
   var h='',arr,base;
   if(kind==='ch'){arr=D.chapters;base='exercises.html?g=ch&c=';}
@@ -248,11 +269,22 @@ function list(kind){
   var title={ch:'الفصول',rv:'المراجعات',ex:'الامتحانات المحاكية',fin:'الامتحان النهائي'}[kind];
   document.getElementById('tt').innerHTML=title+'<s>التمارين</s>';
   h+='<div class="crumb"><a href="exercises.html">التمارين</a> · '+title+'</div>';
-  h+='<h1 class="h1">'+title+'</h1><div class="cards">';
+  h+='<h1 class="h1">'+title+'</h1>';
+  if(kind==='ch'){
+    h+='<p class="intro">تمارين كل فصل في مكانها هنا. وفي آخر كل بلوك مراجعته.</p><div class="cards">';
+    [1,2,3,4].forEach(function(b){
+      h+='<div class="blk">البلوك '+b+' · الفصول '+GB[b][0]+'–'+GB[b][1]+'</div>';
+      D.chapters.filter(function(g){return g.ch>=GB[b][0]&&g.ch<=GB[b][1];}).forEach(function(g){ h+=chCard(g); });
+      h+=rvRow(b);
+    });
+    h+='</div>';
+    return h;
+  }
+  h+='<div class="cards">';
   arr.forEach(function(g,i){
     var label, sub;
     if(kind==='ch'){label='فصل '+g.ch; sub=g.title;}
-    else if(kind==='rv'){label=g.title; sub=g.span;}
+    else if(kind==='rv'){label='مراجعة البلوك '+g.n; sub=g.span+' · '+g.items.length+' سؤال';}
     else if(kind==='ex'){label='امتحان '+g.n; sub=g.shape+' shape · '+MINS[g.n]+' دقيقة';}
     else {label='الامتحان النهائي'; sub=g.items.length+' سؤال · '+FINMINS+' دقيقة';}
     var gk=(kind==='ch'?'ch:'+g.ch:kind==='rv'?'rv:'+g.n:kind==='ex'?'ex:'+g.n:'fin:1');
@@ -300,7 +332,7 @@ function item(){
   } else {
     h+='<div class="acts"><a class="ghost" id="prev" href="'+G.base+'&n='+Math.max(1,n-1)+'">السابق</a>'+
        '<button class="ghost" onclick="reveal()">شوف الحل</button>'+
-       '<a class="main" href="'+G.base+'&n='+Math.min(grp.items.length,n+1)+'">التالي</a></div>';
+       (n<grp.items.length ? '<a class="main" href="'+G.base+'&n='+(n+1)+'">التالي</a>' : (Q.get('g')==='ch'    ? '<a class="main" href="exercises.html?g=rv&r='+(Math.ceil((+Q.get('c')||1)/3))+'&n=1">مراجعة البلوك '+(Math.ceil((+Q.get('c')||1)/3))+'</a>'    : '<a class="main" href="exercises.html?g=ch">الفصول</a>'))+'</div>';
   }
   setTimeout(function(){ render(it,grp); if(isExam&&!exF) startE(total); var st2=prog()[ik(gkey(),n)]; if(st2){ setTimeout(function(){ answer(it,grp,st2.pick,null,true); },30); } else if(!isExam){ startP(grp,n); } },0);
   return h;

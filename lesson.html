@@ -138,6 +138,11 @@
 .q{border-radius:16px;padding:13px}
 .q .en{font:500 12.5px/1.6 var(--en)}
 .q .ans{font:400 11.5px/1.8 var(--ar)}
+.cta{margin:22px 0 8px;padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--purple2)}
+.ctat{font:700 15px/1.3 var(--head);color:#fff}
+.ctas{font:400 11.5px/1.7 var(--ar);color:var(--muted);margin:6px 0 12px}
+.mainbtn{display:block;text-align:center;background:var(--yellow);color:var(--ink);font:700 14px/1.2 var(--head);border-radius:14px;padding:14px 12px;text-decoration:none}
+.ghostbtn{display:block;text-align:center;margin-top:8px;border:1px solid var(--line);color:var(--yellow);font:700 11.5px/1.5 var(--ar);border-radius:14px;padding:11px 10px;text-decoration:none}
 </style></head><body>
 <div class="bar"><a class="back" href="chapters.html" aria-label="رجوع">→</a><div class="tt" id="tt">الدرس<s>…</s></div></div>
 <main class="pad" style="padding-top:4px"><div class="crumb" id="cr"><a href="chapters.html">الدروس</a> · الدرس</div><div class="kick">الشرح المبسط</div><h1 class="h1" style="margin-top:6px" id="ttl">…</h1></main>
@@ -182,6 +187,19 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   h+=step(4,'الفخ')+'<div class="tip"><div class="th">الفخ اللي الطالب بيقع فيه</div><p>'+lines(L.trap)+'</p>'+
      L.pairs.map(p=>'<p style="direction:ltr;text-align:left;font-family:var(--en);font-size:12.5px;line-height:1.6;color:#F4ECFB;margin-top:8px">'+p.w+'<br>→ '+p.r+'</p>').join('')+'</div>';
   h+=step(5,'اختبر نفسك')+L.qs.map((q,i)=>'<div class="q"><div style="font:700 11px/1 var(--ar);color:var(--yellow)">سؤال '+(i+1)+'</div><div class="en">'+q.q+'</div><div class="ans">'+bdi(q.a)+'</div></div>').join('');
+  var chN=Number(L.ch);
+  var blk=chN<=3?1:chN<=6?2:chN<=9?3:4;
+  var blkSpan={1:'١–٣',2:'٤–٦',3:'٧–٩',4:'١٠–١٢'}[blk];
+  if(chN<=12){
+    h+='<div class="cta"><div class="ctat">تمارين الفصل</div>'
+      +'<p class="ctas">18 سؤال على الفصل ده، في تلات مجموعات: جملة منفردة، داخل قطعة، صح أو غلط.</p>'
+      +'<a class="mainbtn" href="exercises.html?g=ch&c='+chN+'&n=1">ابدأ تمارين الفصل ←</a>'
+      +'<a class="ghostbtn" href="exercises.html?g=rv&r='+blk+'&n=1">مراجعة البلوك '+blk+' · الفصول '+blkSpan+'</a></div>';
+  } else {
+    h+='<div class="cta"><div class="ctat">مفيش تمارين للدرس ده</div>'
+      +'<p class="ctas">الأساسيات لسه شرح بس. تمارينها هتتضاف لما تتكتب.</p>'
+      +'<a class="ghostbtn" href="chapters.html">رجوع للفصول</a></div>';
+  }
   h+=String(L.ch)>'12'
    ? '<div class="src">درس على القناة · الشرح والأمثلة والاختبارات مكتوبين ليك هنا، مش صور من الكتاب.</div>'
    : '<div class="src">المصدر: Chapter '+String(L.ch).padStart(2,'0')+' · '+L.en+' من كتاب EngLine Grammar، والأمثلة والاختبارات من نص الفصل نفسه.</div>';

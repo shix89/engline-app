@@ -34,6 +34,9 @@
 .chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
 .chip.set{background:transparent;color:var(--muted)}
 .to-list{margin-inline-start:auto;font:700 10px/1.5 var(--ar);color:var(--yellow)}
+.blk{font:700 10px/1.7 var(--ar);color:#8E7BA8;letter-spacing:.12em;margin:20px 0 0}
+.gcard.rev{background:transparent;border-style:dashed}
+.gcard.rev .badge{background:rgba(255,255,255,.10);color:var(--muted)}
 
 /* the passage pane: same box on both sides, sized so the choices stay reachable */
 .pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
@@ -134,7 +137,7 @@
 </head><body>
 <div class="bar"><a class="back" href="american.html" aria-label="رجوع">→</a><div class="tt" id="tt">القراءة والمفردات<s>كل تمارين القراءة</s></div></div>
 <main class="pad" id="app"><p class="tiny">بيحمّل…</p><noscript>لازم تفعّل JavaScript عشان تحل التمارين.</noscript></main>
-<nav class="nav" aria-label="الأقسام"><a href="sections.html" data-online><b>◈</b>الأقسام</a><a href="chapters.html" data-online><b>▤</b>الدروس</a><a href="exercises.html" data-online><b>✎</b>التمارين</a><a class="on" data-reading href="reading.html" aria-current="page"><b>◎</b>القراءة</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav>
+<nav class="nav" aria-label="الأقسام"><a href="sections.html" data-online><b>◈</b>الأقسام</a><a href="reading.html?g=ch" data-online><b>▤</b>الدروس</a><a href="reading.html" data-online><b>✎</b>التمارين</a><a class="on" data-reading href="reading.html" aria-current="page"><b>◎</b>القراءة</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav>
 
 <script>
 /* Single-file public build. Reading app data is packed to keep this page self-contained. */
@@ -149,7 +152,7 @@
   const D = READING_DATA, root = document.getElementById('app'), title = document.getElementById('tt');
   const PKEY = 'engline_reading_progress_v1', EKEY = 'engline_reading_exams_v1';
   const sets = { ch:{groups:D.chapters,id:'ch',param:'c',name:'الفصول'}, rv:{groups:D.reviews,id:'n',param:'r',name:'المراجعات'}, ex:{groups:D.exams,id:'n',param:'e',name:'الامتحانات المحاكية'} };
-  const structure = {ch:'10 فصول · 6 أسئلة تدريب و4 تشخيص في كل فصل',rv:'4 مراجعات · 6 أسئلة و8 تدريبات مهارة في كل مراجعة',ex:'3 امتحانات كاملة بالوقت · SAT · ACT · EST'};
+  const structure = {ch:'10 فصول · 4 بلوكات · 6 تدريب و4 تشخيص في كل فصل',rv:'4 مراجعات · 14 سؤال في كل مراجعة',ex:'3 امتحانات كاملة بالوقت · SAT · ACT · EST'};
   const GLYPH = {ch:'▤',rv:'↻',ex:'◆'};
   const base = location.href.split(/[?#]/)[0];
   const offline = location.protocol === 'file:' || document.body.dataset.offline === 'yes';
@@ -185,7 +188,7 @@
     return {done:items.filter(q=>x?.[q.n]).length,correct:items.filter(q=>kind==='ex'?x?.[q.n]===q.key:x?.[q.n]?.ok).length};
   }
   const groupLabel = (kind,g) => kind==='ch' ? `فصل ${g.ch}` : kind==='rv' ? g.title : `امتحان ${g.shape}`;
-  const subtitle = (kind,g) => kind==='ch'?g.title:kind==='rv'?g.span:`${g.minutes} دقيقة · ${fmtCount(g.items.length)}`;
+  const subtitle = (kind,g) => kind==='ch'?g.title:kind==='rv'?`${g.span} · ${g.items.length} سؤال`:`${g.minutes} دقيقة · ${fmtCount(g.items.length)}`;
   function setTitle(h,s){title.replaceChildren(document.createTextNode(h),Object.assign(document.createElement('s'),{textContent:s}));}
   function frameLabel(kind){return '<div class="crumb"><a href="'+routeLink()+'">القراءة والمفردات</a>'+(kind?' · '+sets[kind].name:'')+'</div>';}
   function card(badge,label,desc,url,count,done,shown){return `<a class="gcard" href="${url}"><div class="badge${shown?' mut':''}">${badge}</div><div><div class="pt">${esc(label)}${done?`<span class="done">${done}/${count}</span>`:''}</div><div class="ps">${esc(desc)}</div></div><div class="ct">${count}<s>سؤال</s><em>${done} محلول</em></div></a>`;}
@@ -202,9 +205,25 @@
     root.innerHTML=`<div class="crumb">القراءة والمفردات</div><h1 class="h1">${count} سؤال</h1><p class="intro">تلات مجموعات · الفصول والمراجعات والامتحانات المحاكية</p>${progressBar(done,count)}<div class="prow2"><a class="go" href="${resume}">${done?'كمّل من حيث وقفت':'ابدأ من أول سؤال'}</a><button class="rst" id="reset">صفّر التقدم</button></div><div class="cards">${kinds.map((k,i)=>card(GLYPH[k],sets[k].name,structure[k],routeLink(k),a[i].count,a[i].done,false)).join('')}</div><p class="tiny">اقرا القطعة، راجع الحل، وحل الامتحان بالوقت.</p>`;
     $('reset').onclick=()=>{if(window.confirm('هتتمسح إجابات القراءة والامتحانات المحفوظة على الجهاز ده. متأكد؟')){progress={};exams={};put(PKEY,progress);put(EKEY,exams);home();}};
   }
+  const RB={1:[1,4],2:[5,6],3:[7,8],4:[9,10]};
+  const blockOf = ch => ch<=4?1:ch<=6?2:ch<=8?3:4;
+  function chCard(g){
+    const done=result('ch',g.ch,g).done, b=blockOf(g.ch);
+    return `<a class="gcard" href="reading-lesson.html?ch=${g.ch}"><div class="badge mut">${g.ch}</div><div><div class="pt">فصل ${g.ch}${done?`<span class="done">${done}/${g.items.length}</span>`:''}</div><div class="ps">${esc(g.title)} · بلوك ${b} (فصول ${RB[b][0]}–${RB[b][1]})</div></div><div class="ct">${g.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
+  }
+  function rvRow(b){
+    const rv=sets.rv.groups.find(r=>r.n===b); if(!rv)return '';
+    const done=result('rv',b,rv).done;
+    return `<a class="gcard rev" href="${routeLink('rv',b)}"><div class="badge">↻</div><div><div class="pt">مراجعة البلوك ${b}${done?`<span class="done">${done}/${rv.items.length}</span>`:''}</div><div class="ps">الفصول ${RB[b][0]}–${RB[b][1]} · ${rv.items.length} سؤال</div></div><div class="ct">${rv.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
+  }
   function list(kind,bad){
     const s=sets[kind];setTitle(s.name,'القراءة والمفردات');
-    root.innerHTML=`${frameLabel(kind)}<h1 class="h1">${s.name}</h1>${bad?'<p class="intro">الرابط مش بيفتح السؤال المطلوب. اختار من القائمة.</p>':''}<div class="cards">${s.groups.map((g,i)=>{const id=g[s.id];return card(i+1,groupLabel(kind,g),subtitle(kind,g),routeLink(kind,id,kind==='ex'?null:nextQuestion(kind,g)),g.items.length,result(kind,id,g).done,true);}).join('')}</div>`;
+    const head=`${frameLabel(kind)}<h1 class="h1">${s.name}</h1>${bad?'<p class="intro">الرابط مش بيفتح السؤال المطلوب. اختار من القائمة.</p>':''}`;
+    if(kind==='ch'){
+      root.innerHTML=head+'<p class="intro">كل فصل شرحه الأول، وبعده تمارينه. وفي آخر كل بلوك مراجعته.</p><div class="cards">'+[1,2,3,4].map(b=>`<div class="blk">البلوك ${b} · الفصول ${RB[b][0]}–${RB[b][1]}</div>`+s.groups.filter(g=>blockOf(g.ch)===b).map(chCard).join('')+rvRow(b)).join('')+'</div>';
+      return;
+    }
+    root.innerHTML=`${head}<div class="cards">${s.groups.map((g,i)=>{const id=g[s.id];return card(i+1,groupLabel(kind,g),subtitle(kind,g),routeLink(kind,id,kind==='ex'?null:nextQuestion(kind,g)),g.items.length,result(kind,id,g).done,true);}).join('')}</div>`;
   }
   function timerMarkup(message,initial){return `<div class="tbar" id="tbar"><span class="tl">${message}</span><b id="tm" dir="ltr" role="timer">${initial}</b><div class="tp" aria-hidden="true"><i id="tp" style="width:100%"></i></div></div>`;}
   function timerTick(end,seconds,onEnd){
@@ -284,7 +303,7 @@
       ${showPass(q.passage,kind,id)}<div class="stem" lang="en" id="prompt">${esc(q.stem)}</div>${opts}<div id="fb"></div>
       <div class="acts">${previous?`<a class="ghost" href="${previous}">السابق</a>`:'<span class="disabled">السابق</span>'}
       ${!isExam&&!q.drill?'<button class="ghost" id="reveal">شوف الحل</button>':''}${next?`<a class="main" href="${next}">التالي</a>`:
-        (isExam&&!show?'<button class="main" id="finish">خلّصت</button>':`<a class="main" href="${review?routeLink('ex',id,null,'results'):routeLink(kind)}">${review?'النتيجة':'تم'}</a>`)}</div>
+        (isExam&&!show?'<button class="main" id="finish">خلّصت</button>':`<a class="main" href="${review?routeLink('ex',id,null,'results'):(kind==='ch'?routeLink('rv',blockOf(g.ch)):kind==='rv'?routeLink('ch'):routeLink(kind))}">${review?'النتيجة':(kind==='ch'?'مراجعة البلوك '+blockOf(g.ch):kind==='rv'?'الفصول':'تم')}</a>`)}</div>
       ${isExam&&!show&&next?'<button class="end-link" id="finish">سلّم الامتحان</button>':''}${jumpGrid(kind,id,g,q.n,review)}`;
     if(q.passage&&$('passBody')){
       const pane=$('passBody'), old=savedPass[passState(q.passage,kind,id)];

@@ -1,30 +1,129 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EngLine American Series · السلسلة الأمريكية</title><link rel="stylesheet" href="app.css"><style>
-.cat{padding:14px 18px 0;display:grid;gap:10px}
-.feat{background:linear-gradient(165deg,#4B2A78,#31194F);border:1px solid rgba(247,193,38,.5);border-radius:18px;padding:13px}
-.feat .fhead{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-.feat .fhead .badge{background:#fff}
-.fname{font:700 13.5px/1.2 var(--sp);color:#fff}
-.fsub{font:400 10px/1.4 var(--ar);color:var(--muted);margin-top:3px}
-.prow{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.06);margin-top:6px}
-.prow .n{font:700 10px/1 var(--sp);color:var(--yellow);width:12px}
-.prow .t{font:600 11.5px/1.3 var(--sp);color:#F1E8FA}
-.prow .t s{display:block;font:400 9.5px/1.3 var(--ar);color:var(--muted);text-decoration:none;margin-top:2px}
-.prow .c{font:600 9px/1 var(--en);color:var(--yellow);margin-inline-start:auto}
-.counters{display:flex;background:var(--purple2);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
-.counters div{flex:1;padding:11px 6px;text-align:center;border-inline-start:1px solid var(--line)}
-.counters div:first-child{border:0}
-.counters b{display:block;font:700 18px/1 var(--sp);color:var(--yellow)}
-.counters i{display:block;font:400 9.5px/1.3 var(--ar);color:var(--muted);margin-top:4px;font-style:normal}
+/* the block below is the same one exercises.html and reading.html carry - keep it byte-identical */
+
+/* ===== EngLine shared UI layer =====
+   This block is byte-identical in exercises.html and reading.html.
+   Any change here must be made in the other file in the same commit,
+   otherwise the two sections drift apart again. */
+:root{--head:'Space Grotesk','Noto Sans Arabic',sans-serif}
+.bar .tt{max-width:190px}
+
+/* headings and page intro */
+.h1{font:700 24px/1.2 var(--head);color:#fff;letter-spacing:-.4px;margin:0 0 4px}
+.crumb{font:700 10px/1.7 var(--ar);letter-spacing:.12em;color:var(--yellow);margin:6px 0 10px}
+.crumb a{color:var(--yellow)}
+.intro{font:400 11.5px/1.7 var(--ar);color:var(--muted);margin:0 0 12px}
+
+/* section and item cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.gcard{display:flex;align-items:center;gap:11px;background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:13px}
+.gcard .badge{background:var(--yellow);color:var(--ink);font-size:16px}
+.gcard .badge.mut{background:rgba(255,255,255,.10);color:var(--muted)}
+.gcard .pt{font:700 14px/1.25 var(--head)}
+.gcard .ps{font:400 11px/1.5 var(--ar);color:var(--muted);margin-top:3px}
+.gcard .ct{margin-inline-start:auto;text-align:center;font:700 12px/1 var(--head);color:var(--yellow)}
+.gcard .ct s{display:block;font:400 9px/1.5 var(--ar);color:var(--muted);text-decoration:none;margin-top:3px}
+.gcard .ct em{display:block;font:400 9px/1.4 var(--ar);color:var(--muted);font-style:normal;margin-top:1px}
+.done,.miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);border-radius:999px;padding:3px 7px;vertical-align:middle}
+.done{color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4)}
+.miss{color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4)}
+
+/* question chrome */
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:22px;margin-bottom:9px}
+.chip{font:700 9px/1 var(--en);border-radius:7px;padding:5px 7px;background:rgba(255,255,255,.09);color:#D9C8EE;border:1px solid rgba(255,255,255,.12)}
+.chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
+.chip.set{background:transparent;color:var(--muted)}
+.to-list{margin-inline-start:auto;font:700 10px/1.5 var(--ar);color:var(--yellow)}
+
+/* the passage pane: same box on both sides, sized so the choices stay reachable */
+.pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:10px 12px;font:700 11px/1.4 var(--ar);color:var(--yellow);cursor:pointer;list-style:none}
+.pass .ph::-webkit-details-marker{display:none}
+.pass .ph small{font:400 10px/1.4 var(--ar);color:var(--muted)}
+.pass .pchev{transition:transform .2s}
+.pass[open] .pchev,.pass.fold .pchev{transform:rotate(180deg)}
+.pass .pb{font:400 14px/1.7 var(--en);color:#E6DAF5;direction:ltr;text-align:left;margin:0;padding:2px 13px 12px;max-height:min(34dvh,300px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--muted) transparent}
+.pass.fold .pb{display:none}
+.pass .pb mark{background:rgba(247,193,38,.28);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
+.pass .pb u{text-decoration-thickness:2px;text-decoration-color:var(--yellow);text-underline-offset:3px}
+
+/* question stem and choices */
+.stem{font:600 13px/1.75 var(--en);color:#F6EFFD;direction:ltr;text-align:left;background:var(--purple2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.stem u{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:2px;background:rgba(247,193,38,.10);border-radius:3px;padding:0 1px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;min-height:44px;text-align:left;direction:ltr;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;color:#EFE6FA;font:500 12.5px/1.6 var(--en);cursor:pointer}
+.opt .l{font:700 11px/1 var(--head);color:var(--yellow);flex:0 0 14px;padding-top:3px}
+.opt .mk{margin-inline-start:auto;font:700 9px/1.6 var(--ar);color:#7BE3A6;padding-top:2px;flex-shrink:0}
+.opt.ok{background:rgba(70,200,120,.16);border-color:rgba(70,200,120,.55)}
+.opt.ok .l{color:#7BE3A6}
+.opt.no{background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.5)}
+.opt.no .l{color:#FF9A9A}
+.opt.no .mk{color:#FF9A9A}
+.opt.selected{background:rgba(247,193,38,.15);border-color:rgba(247,193,38,.65)}
+.opt.selected .mk{color:var(--yellow)}
+.opt:disabled{cursor:default}
+.judge{display:flex;gap:9px;margin-top:10px}
+.judge button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 12px/1 var(--ar);cursor:pointer}
+.judge button.ok{background:rgba(70,200,120,.18);border-color:rgba(70,200,120,.55);color:#9BEFC0}
+.judge button.no{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);color:#FFB3B3}
+
+/* feedback: red line for the wrong pick, cream card for the reason */
+.bad{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:12px;margin-top:11px}
+.bad .bh{font:700 11px/1.5 var(--ar);color:#FF9A9A}
+.bad p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:7px}
+.bad p b{color:#fff}
+.why{background:var(--cream);color:var(--ink);border-radius:16px;padding:13px;margin-top:11px}
+.why .wh{font:700 11px/1.4 var(--ar);color:#7A5E00}
+.why .wr{font:600 12px/1.7 var(--en);color:#2B1A3E;margin-top:7px;direction:ltr;text-align:left}
+.why .ar{font:600 12px/1.9 var(--ar);color:#3A2456;margin-top:8px;direction:rtl;text-align:right;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.why .ar i{font:400 9px/1 var(--ar);color:#8A6FBF;font-style:normal;display:block;margin-top:3px}
+.why .wn{font:400 11.5px/1.8 var(--ar);color:#4A3560;margin-top:8px;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.tout{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:14px;margin-top:10px}
+.tout .th{font:700 12px/1.4 var(--ar);color:#FF9A9A}
+.tout p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:8px}
+
+/* actions */
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts a,.acts button,.acts .disabled{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 11.5px/1 var(--ar);cursor:pointer}
+.acts .main{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.acts .ghost{background:transparent;color:var(--yellow);border-color:rgba(247,193,38,.45)}
+.acts .disabled{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.10);opacity:.6;cursor:default}
+
+/* progress, timer, result */
+.tiny{font:400 10px/1.7 var(--ar);color:var(--muted);margin-top:10px;text-align:center}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:9px 0 5px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--yellow)}
+.pline{display:flex;align-items:baseline;gap:6px;font:400 10.5px/1.5 var(--ar);color:var(--muted)}
+.pline b{font:700 13px/1 var(--head);color:var(--yellow)}
+.prow2{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
+.prow2 .go{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--yellow);color:var(--ink);font:700 12px/1 var(--ar);text-decoration:none}
+.prow2 .rst{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 10.5px/1 var(--ar);cursor:pointer}
+.tbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:9px;background:rgba(43,26,62,.96);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:10px;backdrop-filter:blur(8px)}
+.tbar .tl{font:700 10px/1.4 var(--ar);color:var(--muted)}
+.tbar b{font:700 16px/1 var(--head);color:var(--yellow);letter-spacing:.5px;min-width:44px;text-align:center}
+.tbar .tp{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.tbar .tp i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .3s linear}
+.tbar.low{border-color:rgba(255,90,90,.55)}
+.tbar.low b{color:#FF9A9A}
+.tbar.low .tp i{background:#FF7A7A}
+.sum{background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-top:8px}
+.sum .sv{font:700 38px/1 var(--head);color:var(--yellow);margin:10px 0 6px}
+
+/* series hub */
+.gcard .chev{margin-inline-start:auto;color:var(--yellow);font:700 15px/1 var(--head)}
+.pad .tiny{margin-top:16px}
 </style></head><body>
-<div class="bar"><a class="back" href="sections.html">→</a><div class="tt">EngLine American Series<s>السلسلة الأمريكية · SAT · ACT · EST</s></div></div>
-<div class="cat">
-  <div class="feat">
-    <div class="fhead"><div class="badge">★</div><div><div class="fname">EngLine American Series</div><div class="fsub">الدروس والتمارين في مكان واحد</div></div><div class="chev">←</div></div>
-    <a class="prow" href="chapters.html"><div class="n">1</div><div class="t">Grammar<s>القواعد</s></div><div class="c">12 فصل</div></a>
-    <a class="prow" href="reading.html"><div class="n">2</div><div class="t">Reading and Vocabulary<s>القراءة والمفردات</s></div><div class="c">قسم جديد</div></a>
-    <a class="prow" href="exercises.html"><div class="n">3</div><div class="t">Practice<s>كل التمارين · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</s></div><div class="c">536 سؤال</div></a>
+<div class="bar"><a class="back" href="sections.html" aria-label="رجوع">→</a><div class="tt">السلسلة الأمريكية<s>SAT · ACT · EST · دروس وتمارين</s></div></div>
+<main class="pad" style="padding-top:4px">
+  <div class="crumb"><a href="sections.html">الأقسام</a> · السلسلة الأمريكية</div>
+  <h1 class="h1">3 أقسام</h1>
+  <p class="intro">الدروس والتمارين في مكان واحد</p>
+  <div class="cards">
+    <a class="gcard" href="chapters.html"><div class="badge">▤</div><div><div class="pt">القواعد</div><div class="ps"><span dir="ltr">Grammar</span> · 12 فصل</div></div><div class="chev">←</div></a>
+    <a class="gcard" href="reading.html"><div class="badge">◎</div><div><div class="pt">القراءة والمفردات</div><div class="ps"><span dir="ltr">Reading and Vocabulary</span> · قسم جديد</div></div><div class="chev">←</div></a>
+    <a class="gcard" href="exercises.html"><div class="badge">✎</div><div><div class="pt">التمارين</div><div class="ps"><span dir="ltr">Practice</span> · 536 سؤال · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</div></div><div class="chev">←</div></a>
   </div>
-</div>
-<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a href="chapters.html"><b>▤</b>الدروس</a><a href="exercises.html"><b>✎</b>التمارين</a><a href="lesson.html"><b>◎</b>الدرس</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
+  <p class="tiny">كل قسم جواه دروسه وتمارينه.</p>
+</main>
+<nav class="nav"><a class="on" href="sections.html"><b>◈</b>الأقسام</a><a href="chapters.html"><b>▤</b>الدروس</a><a href="exercises.html"><b>✎</b>التمارين</a><a href="reading.html"><b>◎</b>القراءة</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
 </body></html>

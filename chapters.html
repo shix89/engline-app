@@ -1,42 +1,160 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grammar · الفصول</title><link rel="stylesheet" href="app.css"><style>
-.wrap{padding:0 18px;display:grid;gap:10px}
-.ph{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px dashed rgba(255,255,255,.22);border-radius:13px;color:#8E7BA8;font:400 10.5px/1.45 var(--ar)}
-.ph b{font:700 10px/1 var(--sp);color:#8E7BA8}
+<title>الدروس · الفصول</title><link rel="stylesheet" href="app.css"><style>
+/* the block below is the same one exercises.html and reading.html carry - keep it byte-identical */
+
+/* ===== EngLine shared UI layer =====
+   This block is byte-identical in exercises.html and reading.html.
+   Any change here must be made in the other file in the same commit,
+   otherwise the two sections drift apart again. */
+:root{--head:'Space Grotesk','Noto Sans Arabic',sans-serif}
+.bar .tt{max-width:190px}
+
+/* headings and page intro */
+.h1{font:700 24px/1.2 var(--head);color:#fff;letter-spacing:-.4px;margin:0 0 4px}
+.crumb{font:700 10px/1.7 var(--ar);letter-spacing:.12em;color:var(--yellow);margin:6px 0 10px}
+.crumb a{color:var(--yellow)}
+.intro{font:400 11.5px/1.7 var(--ar);color:var(--muted);margin:0 0 12px}
+
+/* section and item cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.gcard{display:flex;align-items:center;gap:11px;background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:13px}
+.gcard .badge{background:var(--yellow);color:var(--ink);font-size:16px}
+.gcard .badge.mut{background:rgba(255,255,255,.10);color:var(--muted)}
+.gcard .pt{font:700 14px/1.25 var(--head)}
+.gcard .ps{font:400 11px/1.5 var(--ar);color:var(--muted);margin-top:3px}
+.gcard .ct{margin-inline-start:auto;text-align:center;font:700 12px/1 var(--head);color:var(--yellow)}
+.gcard .ct s{display:block;font:400 9px/1.5 var(--ar);color:var(--muted);text-decoration:none;margin-top:3px}
+.gcard .ct em{display:block;font:400 9px/1.4 var(--ar);color:var(--muted);font-style:normal;margin-top:1px}
+.done,.miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);border-radius:999px;padding:3px 7px;vertical-align:middle}
+.done{color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4)}
+.miss{color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4)}
+
+/* question chrome */
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:22px;margin-bottom:9px}
+.chip{font:700 9px/1 var(--en);border-radius:7px;padding:5px 7px;background:rgba(255,255,255,.09);color:#D9C8EE;border:1px solid rgba(255,255,255,.12)}
+.chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
+.chip.set{background:transparent;color:var(--muted)}
+.to-list{margin-inline-start:auto;font:700 10px/1.5 var(--ar);color:var(--yellow)}
+
+/* the passage pane: same box on both sides, sized so the choices stay reachable */
+.pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:10px 12px;font:700 11px/1.4 var(--ar);color:var(--yellow);cursor:pointer;list-style:none}
+.pass .ph::-webkit-details-marker{display:none}
+.pass .ph small{font:400 10px/1.4 var(--ar);color:var(--muted)}
+.pass .pchev{transition:transform .2s}
+.pass[open] .pchev,.pass.fold .pchev{transform:rotate(180deg)}
+.pass .pb{font:400 14px/1.7 var(--en);color:#E6DAF5;direction:ltr;text-align:left;margin:0;padding:2px 13px 12px;max-height:min(34dvh,300px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--muted) transparent}
+.pass.fold .pb{display:none}
+.pass .pb mark{background:rgba(247,193,38,.28);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
+.pass .pb u{text-decoration-thickness:2px;text-decoration-color:var(--yellow);text-underline-offset:3px}
+
+/* question stem and choices */
+.stem{font:600 13px/1.75 var(--en);color:#F6EFFD;direction:ltr;text-align:left;background:var(--purple2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.stem u{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:2px;background:rgba(247,193,38,.10);border-radius:3px;padding:0 1px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;min-height:44px;text-align:left;direction:ltr;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;color:#EFE6FA;font:500 12.5px/1.6 var(--en);cursor:pointer}
+.opt .l{font:700 11px/1 var(--head);color:var(--yellow);flex:0 0 14px;padding-top:3px}
+.opt .mk{margin-inline-start:auto;font:700 9px/1.6 var(--ar);color:#7BE3A6;padding-top:2px;flex-shrink:0}
+.opt.ok{background:rgba(70,200,120,.16);border-color:rgba(70,200,120,.55)}
+.opt.ok .l{color:#7BE3A6}
+.opt.no{background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.5)}
+.opt.no .l{color:#FF9A9A}
+.opt.no .mk{color:#FF9A9A}
+.opt.selected{background:rgba(247,193,38,.15);border-color:rgba(247,193,38,.65)}
+.opt.selected .mk{color:var(--yellow)}
+.opt:disabled{cursor:default}
+.judge{display:flex;gap:9px;margin-top:10px}
+.judge button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 12px/1 var(--ar);cursor:pointer}
+.judge button.ok{background:rgba(70,200,120,.18);border-color:rgba(70,200,120,.55);color:#9BEFC0}
+.judge button.no{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);color:#FFB3B3}
+
+/* feedback: red line for the wrong pick, cream card for the reason */
+.bad{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:12px;margin-top:11px}
+.bad .bh{font:700 11px/1.5 var(--ar);color:#FF9A9A}
+.bad p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:7px}
+.bad p b{color:#fff}
+.why{background:var(--cream);color:var(--ink);border-radius:16px;padding:13px;margin-top:11px}
+.why .wh{font:700 11px/1.4 var(--ar);color:#7A5E00}
+.why .wr{font:600 12px/1.7 var(--en);color:#2B1A3E;margin-top:7px;direction:ltr;text-align:left}
+.why .ar{font:600 12px/1.9 var(--ar);color:#3A2456;margin-top:8px;direction:rtl;text-align:right;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.why .ar i{font:400 9px/1 var(--ar);color:#8A6FBF;font-style:normal;display:block;margin-top:3px}
+.why .wn{font:400 11.5px/1.8 var(--ar);color:#4A3560;margin-top:8px;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.tout{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:14px;margin-top:10px}
+.tout .th{font:700 12px/1.4 var(--ar);color:#FF9A9A}
+.tout p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:8px}
+
+/* actions */
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts a,.acts button,.acts .disabled{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 11.5px/1 var(--ar);cursor:pointer}
+.acts .main{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.acts .ghost{background:transparent;color:var(--yellow);border-color:rgba(247,193,38,.45)}
+.acts .disabled{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.10);opacity:.6;cursor:default}
+
+/* progress, timer, result */
+.tiny{font:400 10px/1.7 var(--ar);color:var(--muted);margin-top:10px;text-align:center}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:9px 0 5px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--yellow)}
+.pline{display:flex;align-items:baseline;gap:6px;font:400 10.5px/1.5 var(--ar);color:var(--muted)}
+.pline b{font:700 13px/1 var(--head);color:var(--yellow)}
+.prow2{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
+.prow2 .go{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--yellow);color:var(--ink);font:700 12px/1 var(--ar);text-decoration:none}
+.prow2 .rst{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 10.5px/1 var(--ar);cursor:pointer}
+.tbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:9px;background:rgba(43,26,62,.96);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:10px;backdrop-filter:blur(8px)}
+.tbar .tl{font:700 10px/1.4 var(--ar);color:var(--muted)}
+.tbar b{font:700 16px/1 var(--head);color:var(--yellow);letter-spacing:.5px;min-width:44px;text-align:center}
+.tbar .tp{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.tbar .tp i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .3s linear}
+.tbar.low{border-color:rgba(255,90,90,.55)}
+.tbar.low b{color:#FF9A9A}
+.tbar.low .tp i{background:#FF7A7A}
+.sum{background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-top:8px}
+.sum .sv{font:700 38px/1 var(--head);color:var(--yellow);margin:10px 0 6px}
+
+/* lessons index */
+.blk{font:700 10px/1.7 var(--ar);color:#8E7BA8;letter-spacing:.12em;margin:20px 0 0}
+.blk em{font-style:normal;font-weight:400;color:var(--muted);letter-spacing:0}
+.blken{direction:ltr;text-align:right}
+.cards{margin-top:8px}
+.gcard .badge{font:700 13px/34px var(--head)}
+.gcard .chev{margin-inline-start:auto;color:var(--yellow);font:700 15px/1 var(--head)}
+.pad .tiny{margin-top:16px}
 </style></head><body>
-<div class="bar"><a class="back" href="sections.html">→</a><div class="tt">Grammar<s>القواعد · SAT · ACT · EST</s></div><div class="pill" style="margin-inline-start:auto">12 فصل</div></div>
-<div class="wrap">
-  <div class="part">
-    <div class="band" style="margin:0 0 4px">Block One · Chapters 1–3 <em>sentence</em></div>
-    <a class="row" href="lesson.html?ch=1"><div class="n">01</div><div class="t">Sentence Boundaries<s>حدود الجملة · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=2"><div class="n">02</div><div class="t">The Comma<s>الفاصلة · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=3"><div class="n">03</div><div class="t">The Other Marks<s>باقي العلامات · الدرس جاهز</s></div><div class="pill">افتح</div></a>
+<div class="bar"><a class="back" href="sections.html" aria-label="رجوع">→</a><div class="tt">الدروس<s>القواعد · SAT · ACT · EST</s></div></div>
+<main class="pad" style="padding-top:4px">
+  <div class="crumb"><a href="sections.html">الأقسام</a> · الدروس</div>
+  <h1 class="h1">الفصول</h1>
+  <p class="intro">12 فصل · أربع بلوكات · درسان في الأساسيات</p>
+  <div class="blk blken">Block One · Chapters 1–3 <em>· sentence</em></div>
+  <div class="cards">
+    <a class="gcard" href="lesson.html?ch=1"><div class="badge mut">1</div><div><div class="pt">حدود الجملة<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Sentence Boundaries</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=2"><div class="badge mut">2</div><div><div class="pt">الفاصلة<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">The Comma</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=3"><div class="badge mut">3</div><div><div class="pt">باقي العلامات<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">The Other Marks</span></div></div><div class="chev">←</div></a>
   </div>
-  <div class="part">
-    <div class="band" style="margin:0 0 4px;background:transparent;border:1px solid rgba(247,193,38,.4);color:var(--yellow)">Block Two · Chapters 4–6 <em style="color:var(--yellow)">verbs</em></div>
-    <a class="row" href="lesson.html?ch=4"><div class="n">04</div><div class="t">The Apostrophe<s>الفاصلة العليا · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=5"><div class="n">05</div><div class="t">Verbs and Time<s>الأفعال والزمن · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=6"><div class="n">06</div><div class="t">Subjects and Verbs<s>الفاعل والفعل · الدرس جاهز</s></div><div class="pill">افتح</div></a>
+  <div class="blk blken">Block Two · Chapters 4–6 <em>· verbs</em></div>
+  <div class="cards">
+    <a class="gcard" href="lesson.html?ch=4"><div class="badge mut">4</div><div><div class="pt">الفاصلة العليا<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">The Apostrophe</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=5"><div class="badge mut">5</div><div><div class="pt">الأفعال والزمن<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Verbs and Time</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=6"><div class="badge mut">6</div><div><div class="pt">الفاعل والفعل<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Subjects and Verbs</span></div></div><div class="chev">←</div></a>
   </div>
-  <div class="part">
-    <div class="band" style="margin:0 0 4px;background:transparent;border:1px solid rgba(247,193,38,.4);color:var(--yellow)">Block Three · Chapters 7–9 <em style="color:var(--yellow)">modifiers</em></div>
-    <a class="row" href="lesson.html?ch=7"><div class="n">07</div><div class="t">Pronouns and Their Nouns<s>الضمائر والاسم اللي بترجع له · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=8"><div class="n">08</div><div class="t">Modifiers in Place<s>الوصف في مكانه · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=9"><div class="n">09</div><div class="t">Parallel and Compared<s>التوازي والمقارنة · الدرس جاهز</s></div><div class="pill">افتح</div></a>
+  <div class="blk blken">Block Three · Chapters 7–9 <em>· modifiers</em></div>
+  <div class="cards">
+    <a class="gcard" href="lesson.html?ch=7"><div class="badge mut">7</div><div><div class="pt">الضمائر والاسم اللي بترجع له<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Pronouns and Their Nouns</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=8"><div class="badge mut">8</div><div><div class="pt">الوصف في مكانه<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Modifiers in Place</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=9"><div class="badge mut">9</div><div><div class="pt">التوازي والمقارنة<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Parallel and Compared</span></div></div><div class="chev">←</div></a>
   </div>
-  <div class="part">
-    <div class="band" style="margin:0 0 4px;background:transparent;border:1px solid rgba(247,193,38,.4);color:var(--yellow)">Block Four · Chapters 10–12 <em style="color:var(--yellow)">style</em></div>
-    <a class="row" href="lesson.html?ch=10"><div class="n">10</div><div class="t">Diction and Idiom<s>الكلمة الصح وحرف الجر الصح · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=11"><div class="n">11</div><div class="t">Concision and Style<s>الاختصار والأسلوب · الدرس جاهز</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=12"><div class="n">12</div><div class="t">Transitions and Order<s>الروابط والترتيب · الدرس جاهز</s></div><div class="pill">افتح</div></a>
+  <div class="blk blken">Block Four · Chapters 10–12 <em>· style</em></div>
+  <div class="cards">
+    <a class="gcard" href="lesson.html?ch=10"><div class="badge mut">10</div><div><div class="pt">الكلمة الصح وحرف الجر الصح<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Diction and Idiom</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=11"><div class="badge mut">11</div><div><div class="pt">الاختصار والأسلوب<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Concision and Style</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=12"><div class="badge mut">12</div><div><div class="pt">الروابط والترتيب<span class="done">جاهز</span></div><div class="ps"><span dir="ltr">Transitions and Order</span></div></div><div class="chev">←</div></a>
   </div>
-  <div class="part">
-    <div class="top"><div class="badge">▶</div><div><div class="pt">الأساسيات · Foundations</div><div class="ps">درسان قبل الكتاب، فيهم فيديو وشرح وأمثلة وتدريبات</div></div></div>
-    <a class="row" href="lesson.html?ch=13"><div class="n">1.1</div><div class="t">The Eight Parts of Speech<s>أجزاء الكلام الثمانية</s></div><div class="pill">افتح</div></a>
-    <a class="row" href="lesson.html?ch=14"><div class="n">1.2</div><div class="t">Simple, Compound and Complex Sentences<s>أنواع الجمل</s></div><div class="pill">افتح</div></a>
+  <div class="blk">الأساسيات · Foundations</div>
+  <p class="intro" style="margin:8px 0 0">درسان قبل الكتاب، فيهم فيديو وشرح وأمثلة وتدريبات</p>
+  <div class="cards">
+    <a class="gcard" href="lesson.html?ch=13"><div class="badge mut">1.1</div><div><div class="pt">أجزاء الكلام الثمانية</div><div class="ps"><span dir="ltr">The Eight Parts of Speech</span></div></div><div class="chev">←</div></a>
+    <a class="gcard" href="lesson.html?ch=14"><div class="badge mut">1.2</div><div><div class="pt">أنواع الجمل</div><div class="ps"><span dir="ltr">Simple, Compound and Complex Sentences</span></div></div><div class="chev">←</div></a>
   </div>
-</div>
-</div>
-<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a class="on"><b>▤</b>الدروس</a><a href="exercises.html"><b>✎</b>التمارين</a><a href="lesson.html?ch=1"><b>◎</b>الدرس</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
+  <p class="tiny">كل فصل شرحه في «الدرس»، وتمارينه في «التمارين».</p>
+</main>
+<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a class="on" href="chapters.html"><b>▤</b>الدروس</a><a href="exercises.html"><b>✎</b>التمارين</a><a href="reading.html"><b>◎</b>القراءة</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
 <script>if(new URLSearchParams(location.search).get('flat')){document.body.insertAdjacentHTML('beforeend','<style>body{padding-bottom:0}.nav{position:static;transform:none;left:auto;width:100%;max-width:390px}</style>');}</script>
 </body></html>

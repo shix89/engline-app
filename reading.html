@@ -145,7 +145,7 @@
 </head><body>
 <div class="bar"><a class="back" href="american.html" aria-label="رجوع">→</a><div class="tt" id="tt">الدروس<s>القراءة والمفردات · SAT · ACT · EST</s></div></div>
 <main class="pad" id="app"><p class="tiny">بيحمّل…</p><noscript>لازم تفعّل JavaScript عشان تحل التمارين.</noscript></main>
-<nav class="nav" aria-label="الأقسام"><a href="sections.html" data-online><b>◈</b>الأقسام</a><a href="exercises.html" data-online id="nav-drills"><b>✎</b>التمارين</a><a class="on" data-reading href="reading.html" aria-current="page"><b>◎</b>القراءة</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav><script>(function(){var q=new URLSearchParams(location.search);if(q.get("g")==="ex"||q.get("view")==="ex"){var t=document.getElementById("nav-drills");if(t)t.classList.add("on");var r=document.querySelector("[data-reading]");if(r){r.classList.remove("on");r.removeAttribute("aria-current");}}})();</script>
+<nav class="nav" aria-label="الأقسام"><a class="on" href="sections.html" data-online id="nav-sections"><b>◈</b>الأقسام</a><a href="exercises.html" data-online id="nav-drills"><b>✎</b>التمارين</a><a href="index.html" data-online><b>⌂</b>EngLine</a></nav><script>(function(){var q=new URLSearchParams(location.search);if(q.get("g")==="ex"||q.get("view")==="ex"){var t=document.getElementById("nav-drills"),u=document.getElementById("nav-sections");if(t)t.classList.add("on");if(u)u.classList.remove("on");}})();</script>
 
 <script>
 /* Single-file public build. Reading app data is packed to keep this page self-contained. */
@@ -389,7 +389,6 @@
   });
   window.addEventListener('popstate',()=>{rememberPass();render();});
   if(offline){document.querySelector('.back').href=route();document.querySelectorAll('[data-online]').forEach(a=>a.hidden=true);}
-  document.querySelector('[data-reading]').href=route();
   render();
 })();
 

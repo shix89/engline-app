@@ -1,76 +1,115 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EngLine · التمارين</title><link rel="stylesheet" href="app.css"><style>
+/* ===== EngLine shared UI layer =====
+   This block is byte-identical in exercises.html and reading.html.
+   Any change here must be made in the other file in the same commit,
+   otherwise the two sections drift apart again. */
+:root{--head:'Space Grotesk','Noto Sans Arabic',sans-serif}
 .bar .tt{max-width:190px}
-.gcard{display:flex;align-items:center;gap:11px;background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:9px}
-.gcard .badge{background:var(--yellow);color:var(--ink)}
+
+/* headings and page intro */
+.h1{font:700 24px/1.2 var(--head);color:#fff;letter-spacing:-.4px;margin:0 0 4px}
+.crumb{font:700 10px/1.7 var(--ar);letter-spacing:.12em;color:var(--yellow);margin:6px 0 10px}
+.crumb a{color:var(--yellow)}
+.intro{font:400 11.5px/1.7 var(--ar);color:var(--muted);margin:0 0 12px}
+
+/* section and item cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.gcard{display:flex;align-items:center;gap:11px;background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:13px}
+.gcard .badge{background:var(--yellow);color:var(--ink);font-size:16px}
 .gcard .badge.mut{background:rgba(255,255,255,.10);color:var(--muted)}
-.gcard .ct{margin-inline-start:auto;font:700 12px/1 var(--sp);color:var(--yellow)}
-.gcard .ct s{display:block;font:400 9px/1.6 var(--ar);color:var(--muted);text-decoration:none;margin-top:3px}
-.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.gcard .pt{font:700 14px/1.25 var(--head)}
+.gcard .ps{font:400 11px/1.5 var(--ar);color:var(--muted);margin-top:3px}
+.gcard .ct{margin-inline-start:auto;text-align:center;font:700 12px/1 var(--head);color:var(--yellow)}
+.gcard .ct s{display:block;font:400 9px/1.5 var(--ar);color:var(--muted);text-decoration:none;margin-top:3px}
+.gcard .ct em{display:block;font:400 9px/1.4 var(--ar);color:var(--muted);font-style:normal;margin-top:1px}
+.done,.miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);border-radius:999px;padding:3px 7px;vertical-align:middle}
+.done{color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4)}
+.miss{color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4)}
+
+/* question chrome */
+.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:22px;margin-bottom:9px}
 .chip{font:700 9px/1 var(--en);border-radius:7px;padding:5px 7px;background:rgba(255,255,255,.09);color:#D9C8EE;border:1px solid rgba(255,255,255,.12)}
 .chip.d{background:rgba(247,193,38,.16);color:var(--yellow);border-color:rgba(247,193,38,.4)}
 .chip.set{background:transparent;color:var(--muted)}
-.stem u{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:2px;background:rgba(247,193,38,.10);border-radius:3px;padding:0 1px}
+.to-list{margin-inline-start:auto;font:700 10px/1.5 var(--ar);color:var(--yellow)}
+
+/* the passage pane: same box on both sides, sized so the choices stay reachable */
+.pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;margin:0 0 10px}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:10px 12px;font:700 11px/1.4 var(--ar);color:var(--yellow);cursor:pointer;list-style:none}
+.pass .ph::-webkit-details-marker{display:none}
+.pass .ph small{font:400 10px/1.4 var(--ar);color:var(--muted)}
+.pass .pchev{transition:transform .2s}
+.pass[open] .pchev,.pass.fold .pchev{transform:rotate(180deg)}
+.pass .pb{font:400 14px/1.7 var(--en);color:#E6DAF5;direction:ltr;text-align:left;margin:0;padding:2px 13px 12px;max-height:min(34dvh,300px);overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--muted) transparent}
+.pass.fold .pb{display:none}
+.pass .pb mark{background:rgba(247,193,38,.28);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
+.pass .pb u{text-decoration-thickness:2px;text-decoration-color:var(--yellow);text-underline-offset:3px}
+
+/* question stem and choices */
 .stem{font:600 13px/1.75 var(--en);color:#F6EFFD;direction:ltr;text-align:left;background:var(--purple2);border:1px solid var(--line);border-radius:16px;padding:13px}
-.opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;direction:ltr;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;color:#EFE6FA;font:500 12.5px/1.6 var(--en);cursor:pointer}
-.opt .l{font:700 11px/1 var(--sp);color:var(--yellow);flex:0 0 14px;padding-top:3px}
+.stem u{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:2px;background:rgba(247,193,38,.10);border-radius:3px;padding:0 1px}
+.opt{display:flex;gap:9px;align-items:flex-start;width:100%;min-height:44px;text-align:left;direction:ltr;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;color:#EFE6FA;font:500 12.5px/1.6 var(--en);cursor:pointer}
+.opt .l{font:700 11px/1 var(--head);color:var(--yellow);flex:0 0 14px;padding-top:3px}
+.opt .mk{margin-inline-start:auto;font:700 9px/1.6 var(--ar);color:#7BE3A6;padding-top:2px;flex-shrink:0}
 .opt.ok{background:rgba(70,200,120,.16);border-color:rgba(70,200,120,.55)}
 .opt.ok .l{color:#7BE3A6}
 .opt.no{background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.5)}
 .opt.no .l{color:#FF9A9A}
-.opt .mk{margin-inline-start:auto;font:700 10px/1 var(--ar);color:#7BE3A6;padding-top:3px}
 .opt.no .mk{color:#FF9A9A}
-.why{background:var(--cream);color:var(--ink);border-radius:16px;padding:13px;margin-top:11px}
-.why .wh{font:700 11px/1 var(--ar);color:#7A5E00}
-.why .wr{font:600 12px/1.7 var(--en);color:#2B1A3E;margin-top:7px;direction:ltr;text-align:left}
-.why .ar{font:600 12px/1.9 var(--ar);color:#3A2456;margin-top:8px;direction:rtl;text-align:right;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
-.why .ar i{font:400 9px/1 var(--ar);color:#8A6FBF;font-style:normal;display:block;margin-top:3px}
-.why .wn{font:400 11.5px/1.8 var(--ar);color:#4A3560;margin-top:8px;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
-.bad{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:12px;margin-top:11px}
-.bad .bh{font:700 11px/1 var(--ar);color:#FF9A9A}
-.bad p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:7px}
-.bad p b{color:#fff}
-.pass{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-.pass .ph{display:flex;justify-content:space-between;align-items:center;font:700 10px/1 var(--ar);color:var(--yellow);cursor:pointer}
-.pass .pb{font:400 12px/1.85 var(--en);color:#E6DAF5;direction:ltr;text-align:left;margin-top:9px}
-.pass .pb mark{background:rgba(247,193,38,.28);color:#fff;border-radius:4px;padding:0 3px;font-weight:700}
-.pass.fold .pb{display:none}
+.opt.selected{background:rgba(247,193,38,.15);border-color:rgba(247,193,38,.65)}
+.opt.selected .mk{color:var(--yellow)}
+.opt:disabled{cursor:default}
 .judge{display:flex;gap:9px;margin-top:10px}
 .judge button{flex:1;padding:13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 12px/1 var(--ar);cursor:pointer}
 .judge button.ok{background:rgba(70,200,120,.18);border-color:rgba(70,200,120,.55);color:#9BEFC0}
 .judge button.no{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.5);color:#FFB3B3}
+
+/* feedback: red line for the wrong pick, cream card for the reason */
+.bad{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:12px;margin-top:11px}
+.bad .bh{font:700 11px/1.5 var(--ar);color:#FF9A9A}
+.bad p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:7px}
+.bad p b{color:#fff}
+.why{background:var(--cream);color:var(--ink);border-radius:16px;padding:13px;margin-top:11px}
+.why .wh{font:700 11px/1.4 var(--ar);color:#7A5E00}
+.why .wr{font:600 12px/1.7 var(--en);color:#2B1A3E;margin-top:7px;direction:ltr;text-align:left}
+.why .ar{font:600 12px/1.9 var(--ar);color:#3A2456;margin-top:8px;direction:rtl;text-align:right;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.why .ar i{font:400 9px/1 var(--ar);color:#8A6FBF;font-style:normal;display:block;margin-top:3px}
+.why .wn{font:400 11.5px/1.8 var(--ar);color:#4A3560;margin-top:8px;border-top:1px dashed rgba(0,0,0,.14);padding-top:7px}
+.tout{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:14px;margin-top:10px}
+.tout .th{font:700 12px/1.4 var(--ar);color:#FF9A9A}
+.tout p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:8px}
+
+/* actions */
 .acts{display:flex;gap:8px;margin-top:12px}
-.acts a,.acts button{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 11.5px/1 var(--ar);cursor:pointer}
+.acts a,.acts button,.acts .disabled{flex:1;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#EFE6FA;font:700 11.5px/1 var(--ar);cursor:pointer}
 .acts .main{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
 .acts .ghost{background:transparent;color:var(--yellow);border-color:rgba(247,193,38,.45)}
+.acts .disabled{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.10);opacity:.6;cursor:default}
+
+/* progress, timer, result */
 .tiny{font:400 10px/1.7 var(--ar);color:var(--muted);margin-top:10px;text-align:center}
 .pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:9px 0 5px}
 .pbar i{display:block;height:100%;border-radius:99px;background:var(--yellow)}
 .pline{display:flex;align-items:baseline;gap:6px;font:400 10.5px/1.5 var(--ar);color:var(--muted)}
-.pline b{font:700 13px/1 var(--sp);color:var(--yellow)}
+.pline b{font:700 13px/1 var(--head);color:var(--yellow)}
 .prow2{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
 .prow2 .go{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--yellow);color:var(--ink);font:700 12px/1 var(--ar);text-decoration:none}
 .prow2 .rst{padding:12px 13px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--muted);font:700 10.5px/1 var(--ar);cursor:pointer}
-.gcard .ct em{display:block;font:400 9px/1.2 var(--ar);color:var(--muted);font-style:normal;margin-top:3px}
-.done{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#9BEFC0;background:rgba(70,200,120,.14);border:1px solid rgba(70,200,120,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
-.miss{display:inline-block;margin-inline-start:6px;font:700 9px/1 var(--ar);color:#FFB3B3;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);border-radius:999px;padding:3px 7px;vertical-align:middle}
 .tbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:9px;background:rgba(43,26,62,.96);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:10px;backdrop-filter:blur(8px)}
-.tbar .tl{font:700 10px/1.2 var(--ar);color:var(--muted)}
-.tbar b{font:700 16px/1 var(--sp);color:var(--yellow);letter-spacing:.5px;min-width:44px;text-align:center}
+.tbar .tl{font:700 10px/1.4 var(--ar);color:var(--muted)}
+.tbar b{font:700 16px/1 var(--head);color:var(--yellow);letter-spacing:.5px;min-width:44px;text-align:center}
 .tbar .tp{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
 .tbar .tp i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .3s linear}
 .tbar.low{border-color:rgba(255,90,90,.55)}
 .tbar.low b{color:#FF9A9A}
 .tbar.low .tp i{background:#FF7A7A}
-.tout{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:14px;margin-top:10px}
-.tout .th{font:700 12px/1 var(--ar);color:#FF9A9A}
-.tout p{font:400 11.5px/1.8 var(--ar);color:#F3D9D9;margin-top:8px}
 .sum{background:var(--purple2);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;margin-top:8px}
-.sum .sv{font:700 38px/1 var(--sp);color:var(--yellow);margin:10px 0 6px}
+.sum .sv{font:700 38px/1 var(--head);color:var(--yellow);margin:10px 0 6px}
 </style></head><body>
 <div class="bar"><a class="back" href="sections.html">→</a><div class="tt" id="tt">التمارين<s>كل تمارين الكتاب</s></div></div>
 <div class="pad" id="app"><p class="tiny">بيحمّل…</p></div>
-<div class="nav"><a href="index.html"><b>⌂</b>EngLine</a><a href="chapters.html"><b>◍</b>الدروس</a><a class="on" href="exercises.html"><b>✎</b>التمارين</a><a href="sections.html"><b>◈</b>الأقسام</a></div>
+<nav class="nav"><a href="sections.html"><b>◈</b>الأقسام</a><a href="chapters.html"><b>▤</b>الدروس</a><a class="on" href="exercises.html"><b>✎</b>التمارين</a><a href="reading.html"><b>◎</b>القراءة</a><a href="index.html"><b>⌂</b>EngLine</a></nav>
 <script>
 var D=null, Q=new URLSearchParams(location.search);
 var SETS={A:'جملة منفردة',B:'داخل قطعة',D:'صح أو غلط'};
@@ -145,7 +184,7 @@ function summary(){
   var G=getGroup(), grp=G.grp, total=minsFor(), el=Math.min(+Q.get('el')||0,total*60), out=Q.get('out');
   var p=prog(), gk=gkey(), dn=0, ok=0;
   grp.items.forEach(function(it){ var st=p[ik(gk,it.n)]; if(st){ dn++; if(st.ok) ok++; } });
-  var h='<div class="kick" style="margin:6px 0 4px"><a href="exercises.html" style="color:var(--yellow)">التمارين</a> · '+G.name+'</div>';
+  var h='<div class="crumb"><a href="exercises.html">التمارين</a> · '+G.name+'</div>';
   h+='<div class="sum"><div class="pt">'+(out?'الوقت خلص':'خلصت الامتحان')+'</div><div class="sv">'+fmt(el)+'</div><div class="ps">الوقت اللي خدته · من أصل '+total+' دقيقة</div></div>';
   h+='<div class="pbar" style="margin-top:16px"><i style="width:'+(grp.items.length?Math.round(dn*100/grp.items.length):0)+'%"></i></div>';
   h+='<div class="pline"><b>'+dn+'</b> من '+grp.items.length+' سؤال محلول'+(dn?' · '+ok+' صح':'')+'</div>';
@@ -185,17 +224,17 @@ function count(){
 
 function home(){
   var c=count();
-  var h='<div class="kick" style="margin:6px 0 10px">تمارين الكتاب</div><div class="h1" style="margin-bottom:4px">'+ (c.ch+c.rv+c.fin+c.ex) +' سؤال</div><div class="ps" style="margin-bottom:12px">أربع مجموعات · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</div>';
+  var h='<div class="crumb">التمارين</div><h1 class="h1">'+ (c.ch+c.rv+c.fin+c.ex) +' سؤال</h1><p class="intro">أربع مجموعات · الفصول والمراجعات والامتحان النهائي والامتحانات المحاكية</p>';
   var sp=solved(), tot=c.ch+c.rv+c.fin+c.ex, done=sp.ch+sp.rv+sp.fin+sp.ex;
   var pct=tot?Math.round(done*100/tot):0;
   h+='<div class="pbar"><i style="width:'+pct+'%"></i></div>';
   h+='<div class="pline"><b>'+done+'</b> محلول من '+tot+' · '+pct+'%</div>';
   h+='<div class="prow2"><a class="go" href="'+(function(){var a=['ch','rv','fin','ex'],best=null;for(var i=0;i<a.length;i++){if(sp[a[i]]<(a[i]==='ch'?c.ch:a[i]==='rv'?c.rv:a[i]==='fin'?c.fin:c.ex)){best=a[i];break;}}return firstUnsolved(best||'ch');})()+'">'+(done?'كمّل من حيث وقفت':'ابدأ من أول سؤال')+'</a><button class="rst" onclick="resetAll()">صفّر التقدم</button></div>';
-  h+='<div class="grid" style="margin-top:12px">';
-  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">1</div><div><div class="pt">الفصول</div><div class="ps">اثنا عشر فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'<s>سؤال</s><em>'+sp.ch+' محلول</em></div></a>';
-  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">2</div><div><div class="pt">المراجعات التراكمية</div><div class="ps">أربع مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'<s>سؤال</s><em>'+sp.rv+' محلول</em></div></a>';
-  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">3</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة ١٥٢</div></div><div class="ct">'+c.fin+'<s>سؤال</s><em>'+sp.fin+' محلول</em></div></a>';
-  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">4</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">عشرة امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'<s>سؤال</s><em>'+sp.ex+' محلول</em></div></a>';
+  h+='<div class="cards">';
+  h+='<a class="gcard" href="exercises.html?g=ch"><div class="badge">▤</div><div><div class="pt">الفصول</div><div class="ps">12 فصل · 18 سؤال لكل فصل</div></div><div class="ct">'+c.ch+'<s>سؤال</s><em>'+sp.ch+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=rv"><div class="badge">↻</div><div><div class="pt">المراجعات</div><div class="ps">4 مراجعات · 12 سؤال لكل واحدة</div></div><div class="ct">'+c.rv+'<s>سؤال</s><em>'+sp.rv+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=fin"><div class="badge">★</div><div><div class="pt">الامتحان النهائي</div><div class="ps">'+c.fin+' سؤال · الامتحان اللي في آخر الكتاب صفحة 152</div></div><div class="ct">'+c.fin+'<s>سؤال</s><em>'+sp.fin+' محلول</em></div></a>';
+  h+='<a class="gcard" href="exercises.html?g=ex"><div class="badge">◆</div><div><div class="pt">الامتحانات المحاكية</div><div class="ps">10 امتحانات · SAT · ACT · EST</div></div><div class="ct">'+c.ex+'<s>سؤال</s><em>'+sp.ex+' محلول</em></div></a>';
   h+='</div><p class="tiny">اقرا الحل جاهز، أو حل بنفسك: الإجابة الصح بتظهر، والغلط بيتقالك ليه.</p>';
   return h;
 }
@@ -207,8 +246,9 @@ function list(kind){
   else if(kind==='ex'){arr=D.exams;base='exercises.html?g=ex&e=';}
   else {arr=[D.final];base='exercises.html?g=fin&f=';}
   var title={ch:'الفصول',rv:'المراجعات',ex:'الامتحانات المحاكية',fin:'الامتحان النهائي'}[kind];
-  h+='<div class="kick" style="margin:6px 0 4px"><a href="exercises.html" style="color:var(--yellow)">التمارين</a> · '+title+'</div>';
-  h+='<div class="h1" style="margin-bottom:12px">'+title+'</div>';
+  document.getElementById('tt').innerHTML=title+'<s>التمارين</s>';
+  h+='<div class="crumb"><a href="exercises.html">التمارين</a> · '+title+'</div>';
+  h+='<h1 class="h1">'+title+'</h1><div class="cards">';
   arr.forEach(function(g,i){
     var label, sub;
     if(kind==='ch'){label='فصل '+g.ch; sub=g.title;}
@@ -220,6 +260,7 @@ function list(kind){
     var nextU='n=1'; for(var q=0;q<g.items.length;q++){ if(!p2[ik(gk,g.items[q].n)]){ nextU='n='+g.items[q].n; break; } }
     h+='<a class="gcard" href="'+base+(kind==='ch'?g.ch:(kind==='rv'?g.n:(kind==='ex'?g.n:1)))+'&'+nextU+'"><div class="badge mut">'+(i+1)+'</div><div><div class="pt">'+label+(dn?'<span class="done">'+dn+'/'+g.items.length+'</span>':'')+'</div><div class="ps">'+sub+'</div></div><div class="ct">'+g.items.length+'<s>سؤال</s><em>'+dn+' محلول</em></div></a>';
   });
+  h+='</div>';
   return h;
 }
 
@@ -242,12 +283,14 @@ function item(){
   if(isExam && !exF) tbar='<div class="tbar" id="tbar"><span class="tl">فاضل من '+total+' دقيقة</span><b id="tm">--:--</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
   else if(isExam && exF) tbar='<div class="tbar" id="tbar"><span class="tl">الامتحان خلص · مراجعة من غير وقت</span><b id="tm">✓</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
   else if(!st) tbar='<div class="tbar" id="tbar"><span class="tl">وقت السؤال</span><b id="tm">1:00</b><div class="tp"><i id="tp" style="width:100%"></i></div></div>';
-  var h=tbar+'<div class="meta"><span class="chip">'+n+' / '+grp.items.length+'</span>'+(st?'<span class="chip">'+(st.ok?'جاوبت صح':'جاوبت غلط')+'</span>':'')+
+  var listName={ch:'الفصول',rv:'المراجعات',ex:'الامتحانات المحاكية',fin:'الامتحان النهائي'}[Q.get('g')];
+  var h=tbar+'<div class="meta"><span class="chip" dir="ltr">'+n+' / '+grp.items.length+'</span>'+(st?'<span class="chip">'+(st.ok?'جاوبت صح':'جاوبت غلط')+'</span>':'')+
         (it.diff?'<span class="chip d">'+it.diff+'</span>':'')+
-        (it.set?'<span class="chip set">'+SETS[it.set]+'</span>':'')+'</div>';
+        (it.set?'<span class="chip set">'+SETS[it.set]+'</span>':'')+
+        '<a class="to-list" href="'+G.base+'">'+listName+'</a></div>';
   var pv = it.passage || grp.passage;
   if(pv && /at \d/.test(it.stem)){
-    h+='<div class="pass'+((pv.length>600&&!Q.get('open'))?' fold':'')+'" id="pass"><div class="ph" onclick="document.getElementById(\'pass\').classList.toggle(\'fold\')"><span>القطعة · اضغط تطويها</span><span>▾</span></div><div class="pb">'+blanks(pv)+'</div></div>';
+    h+='<div class="pass'+((pv.length>600&&!Q.get('open'))?' fold':'')+'" id="pass"><div class="ph" onclick="document.getElementById(\'pass\').classList.toggle(\'fold\')"><span>القطعة <small>· اضغط تطويها</small></span><span class="pchev">▾</span></div><div class="pb">'+blanks(pv)+'</div></div>';
   }
   h+='<div class="stem">'+rich(it.stem)+'</div>';
   h+='<div id="opts"></div><div id="fb"></div>';
@@ -328,7 +371,7 @@ function reveal(){
     if(b.dataset.v===it.key){b.classList.add('ok');b.insertAdjacentHTML('beforeend','<span class="mk">الصح</span>');}
   });
   document.querySelectorAll('.judge button').forEach(function(b){ if(b.dataset.v===it.key) b.classList.add('ok'); });
-  document.getElementById('fb').innerHTML='<div class="why"><div class="wh">الحل · '+it.key+'</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
+  document.getElementById('fb').innerHTML='<div class="why"><div class="wh">الحل · الإجابة '+it.key+'</div><div class="wr">'+esc(it.reason)+'</div>'+arline(it)+'</div>';
 }
 
 Promise.all([fetch('exercises.json').then(function(r){return r.json()}),fetch('exercises2.json').then(function(r){return r.json()})]).then(function(parts){

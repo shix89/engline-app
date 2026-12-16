@@ -199,7 +199,7 @@ const ch=Number(P.get('ch'))||1;
 const b=blockOf(ch), span=RB[b][0]+'–'+RB[b][1];
 document.title=(TITLES[ch]||'')+' · فصل '+ch;
 document.getElementById('tt').innerHTML='فصل '+ch+'<s>'+(TITLES[ch]||'')+'</s>';
-document.getElementById('cr').innerHTML='<a href="reading.html?g=ch">الفصول</a> · البلوك '+b+' · الفصول '+span;
+document.getElementById('cr').innerHTML='<a href="reading.html?g=ch">الفصول</a> · البلوك '+b+' · الفصول <bdi dir="ltr">'+span+'</bdi>';
 document.getElementById('ttl').textContent=TITLES[ch]||('فصل '+ch);
 function solved(){
   try{const p=JSON.parse(localStorage.getItem(PKEY)||'{}');return Object.keys(p['ch:'+ch]||{}).length;}catch(e){return 0;}
@@ -221,7 +221,7 @@ fetch('reading-lessons.json').then(r=>r.json()).then(function(D){
   h+='<div class="cta"><div class="ctat">تمارين الفصل</div>'
     +'<p class="ctas">10 أسئلة على الفصل ده: 6 تدريب و4 تشخيص.</p>'
     +'<a class="mainbtn" href="reading.html?g=ch&c='+ch+'&n=1">'+(done?'كمّل التمارين ('+done+'/10 محلول)':'ابدأ تمارين الفصل ←')+'</a>'
-    +'<a class="ghostbtn" href="reading.html?g=rv&r='+b+'&n=1">مراجعة البلوك '+b+' · الفصول '+span+'</a></div>';
+    +'<a class="ghostbtn" href="reading.html?g=rv&r='+b+'&n=1">مراجعة البلوك '+b+' · الفصول <bdi dir="ltr">'+span+'</bdi></a></div>';
   if(L) h+='<div class="src">الشرح من كتاب EngLine Reading and Vocabulary، بنصه.</div>';
   document.getElementById('body').innerHTML=h;
 });

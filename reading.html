@@ -188,7 +188,8 @@
     return {done:items.filter(q=>x?.[q.n]).length,correct:items.filter(q=>kind==='ex'?x?.[q.n]===q.key:x?.[q.n]?.ok).length};
   }
   const groupLabel = (kind,g) => kind==='ch' ? `فصل ${g.ch}` : kind==='rv' ? g.title : `امتحان ${g.shape}`;
-  const subtitle = (kind,g) => kind==='ch'?g.title:kind==='rv'?`${g.span} · ${g.items.length} سؤال`:`${g.minutes} دقيقة · ${fmtCount(g.items.length)}`;
+  const subtitle = (kind,g) => kind==='ch'?g.title:kind==='rv'?`${rng(g.span)} · ${g.items.length} سؤال`:`${g.minutes} دقيقة · ${fmtCount(g.items.length)}`;
+  const rng=s=>String(s).replace(/([0-9]+)\s*[\u2013-]\s*([0-9]+)/g,'<bdi dir="ltr">$1–$2</bdi>');
   function setTitle(h,s){title.replaceChildren(document.createTextNode(h),Object.assign(document.createElement('s'),{textContent:s}));}
   function frameLabel(kind){return '<div class="crumb"><a href="'+routeLink()+'">القراءة والمفردات</a>'+(kind?' · '+sets[kind].name:'')+'</div>';}
   function card(badge,label,desc,url,count,done,shown){return `<a class="gcard" href="${url}"><div class="badge${shown?' mut':''}">${badge}</div><div><div class="pt">${esc(label)}${done?`<span class="done">${done}/${count}</span>`:''}</div><div class="ps">${esc(desc)}</div></div><div class="ct">${count}<s>سؤال</s><em>${done} محلول</em></div></a>`;}
@@ -209,18 +210,18 @@
   const blockOf = ch => ch<=4?1:ch<=6?2:ch<=8?3:4;
   function chCard(g){
     const done=result('ch',g.ch,g).done, b=blockOf(g.ch);
-    return `<a class="gcard" href="reading-lesson.html?ch=${g.ch}"><div class="badge mut">${g.ch}</div><div><div class="pt">فصل ${g.ch}${done?`<span class="done">${done}/${g.items.length}</span>`:''}</div><div class="ps">${esc(g.title)} · بلوك ${b} (فصول ${RB[b][0]}–${RB[b][1]})</div></div><div class="ct">${g.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
+    return `<a class="gcard" href="reading-lesson.html?ch=${g.ch}"><div class="badge mut">${g.ch}</div><div><div class="pt">فصل ${g.ch}${done?`<span class="done">${done}/${g.items.length}</span>`:''}</div><div class="ps">${esc(g.title)} · بلوك ${b} (فصول <bdi dir="ltr">${RB[b][0]}–${RB[b][1]}</bdi>)</div></div><div class="ct">${g.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
   }
   function rvRow(b){
     const rv=sets.rv.groups.find(r=>r.n===b); if(!rv)return '';
     const done=result('rv',b,rv).done;
-    return `<a class="gcard rev" href="${routeLink('rv',b)}"><div class="badge">↻</div><div><div class="pt">مراجعة البلوك ${b}${done?`<span class="done">${done}/${rv.items.length}</span>`:''}</div><div class="ps">الفصول ${RB[b][0]}–${RB[b][1]} · ${rv.items.length} سؤال</div></div><div class="ct">${rv.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
+    return `<a class="gcard rev" href="${routeLink('rv',b)}"><div class="badge">↻</div><div><div class="pt">مراجعة البلوك ${b}${done?`<span class="done">${done}/${rv.items.length}</span>`:''}</div><div class="ps">الفصول <bdi dir="ltr">${RB[b][0]}–${RB[b][1]}</bdi> · ${rv.items.length} سؤال</div></div><div class="ct">${rv.items.length}<s>سؤال</s><em>${done} محلول</em></div></a>`;
   }
   function list(kind,bad){
     const s=sets[kind];setTitle(s.name,'القراءة والمفردات');
     const head=`${frameLabel(kind)}<h1 class="h1">${s.name}</h1>${bad?'<p class="intro">الرابط مش بيفتح السؤال المطلوب. اختار من القائمة.</p>':''}`;
     if(kind==='ch'){
-      root.innerHTML=head+'<p class="intro">كل فصل شرحه الأول، وبعده تمارينه. وفي آخر كل بلوك مراجعته.</p><div class="cards">'+[1,2,3,4].map(b=>`<div class="blk">البلوك ${b} · الفصول ${RB[b][0]}–${RB[b][1]}</div>`+s.groups.filter(g=>blockOf(g.ch)===b).map(chCard).join('')+rvRow(b)).join('')+'</div>';
+      root.innerHTML=head+'<p class="intro">كل فصل شرحه الأول، وبعده تمارينه. وفي آخر كل بلوك مراجعته.</p><div class="cards">'+[1,2,3,4].map(b=>`<div class="blk">البلوك ${b} · الفصول <bdi dir="ltr">${RB[b][0]}–${RB[b][1]}</bdi></div>`+s.groups.filter(g=>blockOf(g.ch)===b).map(chCard).join('')+rvRow(b)).join('')+'</div>';
       return;
     }
     root.innerHTML=`${head}<div class="cards">${s.groups.map((g,i)=>{const id=g[s.id];return card(i+1,groupLabel(kind,g),subtitle(kind,g),routeLink(kind,id,kind==='ex'?null:nextQuestion(kind,g)),g.items.length,result(kind,id,g).done,true);}).join('')}</div>`;

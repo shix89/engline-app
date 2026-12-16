@@ -189,12 +189,12 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   h+=step(5,'اختبر نفسك')+L.qs.map((q,i)=>'<div class="q"><div style="font:700 11px/1 var(--ar);color:var(--yellow)">سؤال '+(i+1)+'</div><div class="en">'+q.q+'</div><div class="ans">'+bdi(q.a)+'</div></div>').join('');
   var chN=Number(L.ch);
   var blk=chN<=3?1:chN<=6?2:chN<=9?3:4;
-  var blkSpan={1:'١–٣',2:'٤–٦',3:'٧–٩',4:'١٠–١٢'}[blk];
+  var blkSpan={1:'1–3',2:'4–6',3:'7–9',4:'10–12'}[blk];
   if(chN<=12){
     h+='<div class="cta"><div class="ctat">تمارين الفصل</div>'
       +'<p class="ctas">18 سؤال على الفصل ده، في تلات مجموعات: جملة منفردة، داخل قطعة، صح أو غلط.</p>'
       +'<a class="mainbtn" href="exercises.html?g=ch&c='+chN+'&n=1">ابدأ تمارين الفصل ←</a>'
-      +'<a class="ghostbtn" href="exercises.html?g=rv&r='+blk+'&n=1">مراجعة البلوك '+blk+' · الفصول '+blkSpan+'</a></div>';
+      +'<a class="ghostbtn" href="exercises.html?g=rv&r='+blk+'&n=1">مراجعة البلوك '+blk+' · الفصول <bdi dir="ltr">'+blkSpan+'</bdi></a></div>';
   } else {
     h+='<div class="cta"><div class="ctat">مفيش تمارين للدرس ده</div>'
       +'<p class="ctas">الأساسيات لسه شرح بس. تمارينها هتتضاف لما تتكتب.</p>'

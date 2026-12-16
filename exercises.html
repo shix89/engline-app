@@ -257,7 +257,7 @@ function rvRow(b){
   var p2=prog(), dn=0; if(rv) rv.items.forEach(function(it){ if(p2[ik('rv:'+b,it.n)]) dn++; });
   return '<a class="gcard rev" href="exercises.html?g=rv&r='+b+'&n=1"><div class="badge">↻</div>'
    +'<div><div class="pt">مراجعة البلوك '+b+(dn?'<span class="done">'+dn+'/'+cnt+'</span>':'')+'</div>'
-   +'<div class="ps">الفصول '+GB[b][0]+'–'+GB[b][1]+' · '+cnt+' سؤال</div></div>'
+   +'<div class="ps">الفصول <bdi dir="ltr">'+GB[b][0]+'–'+GB[b][1]+'</bdi> · '+cnt+' سؤال</div></div>'
    +'<div class="ct">'+cnt+'<s>سؤال</s><em>'+dn+' محلول</em></div></a>';
 }
 function list(kind){
@@ -273,7 +273,7 @@ function list(kind){
   if(kind==='ch'){
     h+='<p class="intro">تمارين كل فصل في مكانها هنا. وفي آخر كل بلوك مراجعته.</p><div class="cards">';
     [1,2,3,4].forEach(function(b){
-      h+='<div class="blk">البلوك '+b+' · الفصول '+GB[b][0]+'–'+GB[b][1]+'</div>';
+      h+='<div class="blk">البلوك '+b+' · الفصول <bdi dir="ltr">'+GB[b][0]+'–'+GB[b][1]+'</bdi></div>';
       D.chapters.filter(function(g){return g.ch>=GB[b][0]&&g.ch<=GB[b][1];}).forEach(function(g){ h+=chCard(g); });
       h+=rvRow(b);
     });

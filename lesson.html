@@ -193,6 +193,20 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   document.getElementById('cr').innerHTML='<a href="chapters.html">الدروس</a> · '+lab;
   document.getElementById('ttl').textContent=L.ar;
   const step=(i,t)=>'<div class="stepnum"><b>'+i+'</b><span>'+t+'</span></div>';
+  const vblock=(list,label)=>{
+    if(!list.length)return '';
+    var o='<div class="stepnum"><b>▶</b><span>'+label+'</span></div>';
+    o+=list.map(function(v){
+      var dims=v.wide?'width="1280" height="720"':'width="1080" height="1920"';
+      return '<div class="lvid'+(v.wide?' wide':'')+'"><video controls playsinline preload="metadata" '+dims+' poster="'+v.poster+'">'
+      +'<source src="'+v.src+'" type="video/mp4">'
+      +'</video></div>'
+      +'<p class="lvidcap">'+v.t+'</p>'
+      +(v.yt?'<a class="lvidyt" href="'+v.yt+'" target="_blank" rel="noopener">شوف الفيديو على يوتيوب ←</a>':'');
+    }).join('');
+    return o;
+  };
+  const allVids=LOCALVID[String(L.ch)]||[];
   let h='';
   const vs=VIDS[String(L.ch)]||[];
   if(vs.length){
@@ -200,20 +214,10 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
     h+='<div class="vrow">'+vs.map((v,i)=>'<button class="vcard" type="button" data-i="'+i+'"><span class="vp">▶</span><span class="vt">'+v.t+'</span><span class="vd">Short</span></button>').join('')+'</div>';
     h+='<div class="vplay" id="vplay"></div>';
   }
+  h+=vblock(allVids.filter(function(v){return v.top}),'الدرس بالفيديو');
   h+=step(1,'الفكرة')+'<div class="paper">'+L.idea.map(x=>'<div class="pb">'+bdi(x)+'</div>').join('')+'</div>';
   h+=step(2,'القاعدة')+'<div class="rule"><div class="rh">RULE</div><p>'+lines(L.rule)+'</p></div>';
-  const lvs=LOCALVID[String(L.ch)]||[];
-  if(lvs.length){
-    h+='<div class="stepnum"><b>▶</b><span>القاعدة بالفيديو</span></div>';
-    h+=lvs.map(function(v,i){
-      var dims=v.wide?'width="1280" height="720"':'width="1080" height="1920"';
-      return '<div class="lvid'+(v.wide?' wide':'')+'"><video id="lvid'+i+'" controls playsinline preload="metadata" '+dims+' poster="'+v.poster+'">'
-      +'<source src="'+v.src+'" type="video/mp4">'
-      +'</video></div>'
-      +'<p class="lvidcap">'+v.t+'</p>'
-      +(v.yt?'<a class="lvidyt" href="'+v.yt+'" target="_blank" rel="noopener">شوف الفيديو على يوتيوب ←</a>':'');
-    }).join('');
-  }
+  h+=vblock(allVids.filter(function(v){return !v.top}),'القاعدة بالفيديو');
   h+=step(3,'تلات أمثلة')+L.ex.map(e=>'<div class="ex '+e.k+'"><div class="tag">'+e.tag+'</div><div class="en">'+e.en+'</div><div class="why">'+bdi(e.why)+'</div></div>').join('');
   h+=step(4,'الفخ')+'<div class="tip"><div class="th">الفخ اللي الطالب بيقع فيه</div><p>'+lines(L.trap)+'</p>'+
      L.pairs.map(p=>'<p style="direction:ltr;text-align:left;font-family:var(--en);font-size:12.5px;line-height:1.6;color:#F4ECFB;margin-top:8px">'+p.w+'<br>→ '+p.r+'</p>').join('')+'</div>';

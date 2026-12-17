@@ -127,6 +127,7 @@
 .vplay a{font:400 10.5px/1.6 var(--ar);color:var(--yellow);text-align:center}
 .lvid{margin:10px 0 2px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000}
 .lvid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border:0}
+.lvid.wide video{aspect-ratio:16/9}
 .lvidcap{font:400 10.5px/1.6 var(--ar);color:var(--muted);text-align:center;margin:6px 0 0}
 .lvidyt{display:block;text-align:center;margin-top:10px;padding:12px 10px;border-radius:14px;
   border:1px solid rgba(247,193,38,.45);color:var(--yellow);font:700 12px/1.5 var(--ar);text-decoration:none}
@@ -170,14 +171,14 @@ const VIDS={
 /* الفيديو المحلي بيدخل جوه الدرس نفسه، مش لينك بره.
    المفتاح رقم الفصل، والموضع بعد القاعدة على طول. */
 const LOCALVID={
- 1:{src:'media/ch1-comma-splice-v2.mp4',poster:'media/ch1-comma-splice-v2.jpg',t:'القاعدة في ٢٠ ثانية',
-    yt:'https://youtube.com/shorts/yRroNToGsfg' /* النسخة المصححة: ترتيب الكلام العربي اتظبط */},
- 6:{src:'media/ch6-subjects-verbs.mp4',poster:'media/ch6-subjects-verbs.jpg',t:'القاعدة في ٣٧ ثانية',
-    yt:'https://youtube.com/shorts/RyVwyp_cRFE' /* لينك اليوتيوب الرسمي للشورت */},
- 8:{src:'media/ch8-dangling.mp4',poster:'media/ch8-dangling.jpg',t:'القاعدة في ٢٥ ثانية',
-    yt:'https://youtube.com/shorts/oRWI3loXkJg' /* لينك الشورت الرسمي */},
- 9:{src:'media/ch9-faulty-comparison.mp4',poster:'media/ch9-faulty-comparison.jpg',t:'القاعدة في ٢٥ ثانية',
-    yt:'https://youtube.com/shorts/UqPu-nM97pQ' /* لينك الشورت الرسمي */}
+ 1:[{src:'media/ch1-comma-splice-v2.mp4',poster:'media/ch1-comma-splice-v2.jpg',t:'القاعدة في ٢٠ ثانية',
+    yt:'https://youtube.com/shorts/yRroNToGsfg' /* النسخة المصححة: ترتيب الكلام العربي اتظبط */}],
+ 6:[{src:'media/ch6-subjects-verbs.mp4',poster:'media/ch6-subjects-verbs.jpg',t:'القاعدة في ٣٧ ثانية',
+    yt:'https://youtube.com/shorts/RyVwyp_cRFE' /* لينك اليوتيوب الرسمي للشورت */}],
+ 8:[{src:'media/ch8-dangling.mp4',poster:'media/ch8-dangling.jpg',t:'القاعدة في ٢٥ ثانية',
+    yt:'https://youtube.com/shorts/oRWI3loXkJg' /* لينك الشورت الرسمي */}],
+ 9:[{src:'media/ch9-faulty-comparison.mp4',poster:'media/ch9-faulty-comparison.jpg',t:'القاعدة في ٢٥ ثانية',
+    yt:'https://youtube.com/shorts/UqPu-nM97pQ' /* لينك الشورت الرسمي */}]
 };
 const bdi=t=>String(t);
 const lines=t=>String(t).split(/\.\s+/).map((x,i,a)=>x+(i<a.length-1?'.':'')).map(x=>'<span style="display:block;margin-bottom:6px">'+x+'</span>').join('');
@@ -201,14 +202,17 @@ fetch('lessons.json').then(r=>r.json()).then(list=>{
   }
   h+=step(1,'الفكرة')+'<div class="paper">'+L.idea.map(x=>'<div class="pb">'+bdi(x)+'</div>').join('')+'</div>';
   h+=step(2,'القاعدة')+'<div class="rule"><div class="rh">RULE</div><p>'+lines(L.rule)+'</p></div>';
-  const lv=LOCALVID[String(L.ch)];
-  if(lv){
-    h+='<div class="stepnum"><b>▶</b><span>القاعدة بالفيديو</span></div>'
-      +'<div class="lvid"><video id="lvid" controls playsinline preload="metadata" width="1080" height="1920" poster="'+lv.poster+'">'
-      +'<source src="'+lv.src+'" type="video/mp4">'
+  const lvs=LOCALVID[String(L.ch)]||[];
+  if(lvs.length){
+    h+='<div class="stepnum"><b>▶</b><span>القاعدة بالفيديو</span></div>';
+    h+=lvs.map(function(v,i){
+      var dims=v.wide?'width="1280" height="720"':'width="1080" height="1920"';
+      return '<div class="lvid'+(v.wide?' wide':'')+'"><video id="lvid'+i+'" controls playsinline preload="metadata" '+dims+' poster="'+v.poster+'">'
+      +'<source src="'+v.src+'" type="video/mp4">'
       +'</video></div>'
-      +'<p class="lvidcap">'+lv.t+'</p>'
-      +(lv.yt?'<a class="lvidyt" href="'+lv.yt+'" target="_blank" rel="noopener">شوف الفيديو على يوتيوب ←</a>':'');
+      +'<p class="lvidcap">'+v.t+'</p>'
+      +(v.yt?'<a class="lvidyt" href="'+v.yt+'" target="_blank" rel="noopener">شوف الفيديو على يوتيوب ←</a>':'');
+    }).join('');
   }
   h+=step(3,'تلات أمثلة')+L.ex.map(e=>'<div class="ex '+e.k+'"><div class="tag">'+e.tag+'</div><div class="en">'+e.en+'</div><div class="why">'+bdi(e.why)+'</div></div>').join('');
   h+=step(4,'الفخ')+'<div class="tip"><div class="th">الفخ اللي الطالب بيقع فيه</div><p>'+lines(L.trap)+'</p>'+
